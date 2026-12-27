@@ -15,7 +15,7 @@
   "eyeHeight": 1.807,
   "tris": 7594,
   "verts": 6044,
-  "bytes": 525540
+  "bytes": 521076
  },
  "carrel": {
   "file": "carrel.glb",
@@ -64,12 +64,12 @@
  },
  "garde": {
   "file": "garde.glb",
-  "height": 1.867,
+  "height": 1.883,
   "legScale": 0.9865,
   "eyeHeight": 1.694,
   "tris": 7597,
-  "verts": 5962,
-  "bytes": 510164
+  "verts": 6019,
+  "bytes": 509580
  },
  "garde_lourd": {
   "file": "garde_lourd.glb",
@@ -78,7 +78,7 @@
   "eyeHeight": 1.752,
   "tris": 7592,
   "verts": 6422,
-  "bytes": 545800
+  "bytes": 540488
  },
  "ilan": {
   "file": "ilan.glb",
@@ -131,16 +131,16 @@
   "legScale": 1.0967,
   "eyeHeight": 1.809,
   "tris": 7594,
-  "verts": 5641,
-  "bytes": 392616
+  "verts": 5733,
+  "bytes": 398348
  },
  "voss": {
   "file": "voss.glb",
   "height": 2.086,
   "legScale": 1.1638,
   "eyeHeight": 1.902,
-  "tris": 7596,
-  "verts": 6117,
-  "bytes": 468156
+  "tris": 7595,
+  "verts": 6130,
+  "bytes": 475012
  }
 }

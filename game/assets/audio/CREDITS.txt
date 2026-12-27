@@ -1,0 +1,14 @@
+PERSONNE NE SAIT - credits audio (Super Essence Studio)
+
+MUSIQUES, AMBIANCES, BRUITAGES
+Compositions et synthese originales, generees par calcul (tools/audio), sans echantillon externe.
+Les foules et les grognements sont fabriques a partir des voix de synthese ci-dessous.
+
+VOIX DE SYNTHESE (modeles Piper, https://huggingface.co/rhasspy/piper-voices), traitees et modifiees :
+- fr_FR-siwis-medium : corpus SIWIS French Speech Synthesis Database, Universite d'Edimbourg / Idiap,
+  https://datashare.is.ed.ac.uk/handle/10283/2353 - licence CC BY 4.0. Modele affine a partir du modele
+  Hi-Fi TTS (lectrice 92, Cori Samuel), https://www.openslr.org/109/ - licence CC BY 4.0.
+- fr_FR-mls-medium : corpus Multilingual LibriSpeech (MLS), francais,
+  https://www.openslr.org/94/ - licence CC BY 4.0.
+Licence : https://creativecommons.org/licenses/by/4.0/deed.fr
+Modifications : hauteur, timbre, egalisation, compression, reverberation, effets radio, masque et haut-parleur.

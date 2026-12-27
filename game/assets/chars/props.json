@@ -1,0 +1,39 @@
+{
+ "_frame": "hand bone local axes: +Y fingers, +Z thumb side, palm +X (hand_l) / -X (hand_r); attach with identity transform",
+ "baton": {
+  "bone": "hand_r",
+  "grip": [
+   -0.042,
+   0.13,
+   0
+  ],
+  "axis": "+Z towards the tip"
+ },
+ "flashlight": {
+  "bone": "hand_l",
+  "grip": [
+   0.041,
+   0.128,
+   0
+  ],
+  "axis": "+Z = beam, lens at z=0.166"
+ },
+ "tuning_fork": {
+  "bone": "hand_r",
+  "grip": [
+   -0.041,
+   0.126,
+   0
+  ],
+  "axis": "+Z towards the prongs"
+ },
+ "shield": {
+  "bone": "hand_l",
+  "grip": [
+   0.046,
+   0.146,
+   0
+  ],
+  "axis": "outer face -X, up +Z (upright and facing forward in shield_idle)"
+ }
+}

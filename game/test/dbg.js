@@ -1,0 +1,1 @@
+const L=require('./lib');(async()=>{const[,,id,pre,ex,st]=process.argv;const t=await L.start({});try{await L.lvl(t.p,id,pre||'',+(st||30));console.log(await t.p.evaluate(ex=>JSON.stringify(new Function('G','a','return '+ex)(__app.stage,__app)),ex));}catch(e){console.log('ERR',e.message.slice(0,700));}console.log([...new Set(t.err)].slice(0,8).join('\n'));await t.end();})();

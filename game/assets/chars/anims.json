@@ -1,0 +1,402 @@
+{
+ "idle": {
+  "duration": 2.5,
+  "loop": true
+ },
+ "idle_talk": {
+  "duration": 2.933,
+  "loop": true
+ },
+ "idle_torch": {
+  "duration": 1.267,
+  "loop": true
+ },
+ "idle_fold": {
+  "duration": 2.5,
+  "loop": true
+ },
+ "idle_no": {
+  "duration": 2.5,
+  "loop": true
+ },
+ "idle_yes": {
+  "duration": 2.5,
+  "loop": true
+ },
+ "idle_phone": {
+  "duration": 2.933,
+  "loop": true
+ },
+ "idle_rail": {
+  "duration": 2.5,
+  "loop": true
+ },
+ "walk": {
+  "duration": 1.333,
+  "loop": true,
+  "foot_speed_mps": 1.02
+ },
+ "walk_formal": {
+  "duration": 1.333,
+  "loop": true,
+  "foot_speed_mps": 1.03
+ },
+ "jog": {
+  "duration": 0.933,
+  "loop": true,
+  "foot_speed_mps": 5.9
+ },
+ "sprint": {
+  "duration": 0.667,
+  "loop": true,
+  "foot_speed_mps": 8.9
+ },
+ "crouch_idle": {
+  "duration": 2.933,
+  "loop": true
+ },
+ "crouch_walk": {
+  "duration": 2.0,
+  "loop": true,
+  "foot_speed_mps": 0.7
+ },
+ "push": {
+  "duration": 2.667,
+  "loop": true,
+  "foot_speed_mps": 0.36
+ },
+ "roll": {
+  "duration": 1.467,
+  "loop": false
+ },
+ "jab": {
+  "duration": 0.867,
+  "loop": false,
+  "hit_time": 0.2
+ },
+ "cross": {
+  "duration": 1.0,
+  "loop": false,
+  "hit_time": 0.3
+ },
+ "hook": {
+  "duration": 0.467,
+  "loop": false,
+  "hit_time": 0.267
+ },
+ "melee_hook": {
+  "duration": 0.467,
+  "loop": false,
+  "hit_time": 0.267
+ },
+ "punch_enter": {
+  "duration": 0.867,
+  "loop": false
+ },
+ "hit_chest": {
+  "duration": 0.333,
+  "loop": false
+ },
+ "hit_head": {
+  "duration": 0.433,
+  "loop": false
+ },
+ "knockback": {
+  "duration": 0.833,
+  "loop": false
+ },
+ "death": {
+  "duration": 2.4,
+  "loop": false
+ },
+ "get_up": {
+  "duration": 1.533,
+  "loop": false
+ },
+ "sit_idle": {
+  "duration": 1.667,
+  "loop": true
+ },
+ "sit_talk": {
+  "duration": 2.933,
+  "loop": true
+ },
+ "sit_enter": {
+  "duration": 1.3,
+  "loop": false
+ },
+ "sit_exit": {
+  "duration": 1.033,
+  "loop": false
+ },
+ "spell_enter": {
+  "duration": 0.533,
+  "loop": false
+ },
+ "spell_idle": {
+  "duration": 2.1,
+  "loop": true
+ },
+ "spell_shoot": {
+  "duration": 0.5,
+  "loop": false,
+  "hit_time": 0.13
+ },
+ "spell_exit": {
+  "duration": 0.433,
+  "loop": false
+ },
+ "throw": {
+  "duration": 1.333,
+  "loop": false,
+  "hit_time": 0.4
+ },
+ "interact": {
+  "duration": 2.0,
+  "loop": false,
+  "hit_time": 0.733
+ },
+ "pickup": {
+  "duration": 0.833,
+  "loop": false
+ },
+ "eat": {
+  "duration": 1.333,
+  "loop": false
+ },
+ "fix_kneel": {
+  "duration": 5.2,
+  "loop": true
+ },
+ "jump_start": {
+  "duration": 1.333,
+  "loop": false
+ },
+ "jump_loop": {
+  "duration": 2.5,
+  "loop": true
+ },
+ "jump_land": {
+  "duration": 1.267,
+  "loop": false
+ },
+ "slide_start": {
+  "duration": 0.833,
+  "loop": false
+ },
+ "slide_loop": {
+  "duration": 2.0,
+  "loop": true
+ },
+ "slide_exit": {
+  "duration": 0.5,
+  "loop": false
+ },
+ "shield_idle": {
+  "duration": 2.5,
+  "loop": true
+ },
+ "shield_bash": {
+  "duration": 0.833,
+  "loop": false,
+  "hit_time": 0.27
+ },
+ "shield_break": {
+  "duration": 1.067,
+  "loop": false
+ },
+ "sword_a": {
+  "duration": 0.433,
+  "loop": false,
+  "root_motion": [
+   0.0,
+   0.0,
+   0.825
+  ],
+  "hit_time": 0.233
+ },
+ "sword_b": {
+  "duration": 0.533,
+  "loop": false,
+  "root_motion": [
+   0.0,
+   0.0,
+   -0.053
+  ],
+  "hit_time": 0.233
+ },
+ "sword_c": {
+  "duration": 2.0,
+  "loop": false,
+  "root_motion": [
+   0.0,
+   0.0,
+   1.556
+  ],
+  "hit_time": 0.567
+ },
+ "climb": {
+  "duration": 0.667,
+  "loop": false,
+  "root_motion": [
+   0.0,
+   1.0,
+   1.676
+  ]
+ },
+ "zombie_idle": {
+  "duration": 1.333,
+  "loop": true
+ },
+ "dance": {
+  "duration": 1.0,
+  "loop": true
+ },
+ "chest_open": {
+  "duration": 1.367,
+  "loop": false
+ },
+ "carry_walk": {
+  "duration": 2.0,
+  "loop": true,
+  "foot_speed_mps": 0.61
+ },
+ "ninja_land": {
+  "duration": 1.267,
+  "loop": false
+ },
+ "pullup_hang": {
+  "duration": 2.6,
+  "loop": true,
+  "bar": [
+   2.45,
+   0.0
+  ],
+  "for_char": "ilan"
+ },
+ "pullup": {
+  "duration": 1.2,
+  "loop": false,
+  "rep_top": 0.6,
+  "bar": [
+   2.45,
+   0.0
+  ],
+  "for_char": "ilan"
+ },
+ "muscleup": {
+  "duration": 1.4,
+  "loop": false,
+  "bar": [
+   2.45,
+   0.0
+  ],
+  "for_char": "ilan"
+ },
+ "arm_neutral": {
+  "duration": 1.0,
+  "loop": true,
+  "table": 0.765,
+  "seat": 0.47,
+  "facing_distance": 1.36,
+  "for_char": "ilan"
+ },
+ "arm_win": {
+  "duration": 1.0,
+  "loop": true,
+  "table": 0.765,
+  "seat": 0.47,
+  "facing_distance": 1.36,
+  "for_char": "ilan"
+ },
+ "arm_lose": {
+  "duration": 1.0,
+  "loop": true,
+  "table": 0.765,
+  "seat": 0.47,
+  "facing_distance": 1.36,
+  "for_char": "ilan"
+ },
+ "arm_neutral_louis": {
+  "duration": 1.0,
+  "loop": true,
+  "table": 0.765,
+  "seat": 0.47,
+  "facing_distance": 1.36,
+  "for_char": "louis"
+ },
+ "arm_win_louis": {
+  "duration": 1.0,
+  "loop": true,
+  "table": 0.765,
+  "seat": 0.47,
+  "facing_distance": 1.36,
+  "for_char": "louis"
+ },
+ "arm_lose_louis": {
+  "duration": 1.0,
+  "loop": true,
+  "table": 0.765,
+  "seat": 0.47,
+  "facing_distance": 1.36,
+  "for_char": "louis"
+ },
+ "choke_attacker": {
+  "duration": 1.6,
+  "loop": false,
+  "partner_offset": [
+   0,
+   0,
+   0.55
+  ],
+  "lock_time": 0.2,
+  "release_time": 1.05
+ },
+ "choke_victim": {
+  "duration": 1.6,
+  "loop": false,
+  "partner_offset": [
+   0,
+   0,
+   -0.55
+  ],
+  "ends_like": "death"
+ },
+ "smash": {
+  "duration": 0.8,
+  "loop": false,
+  "hit_time": 0.36
+ },
+ "cower": {
+  "duration": 2.0,
+  "loop": true
+ },
+ "hands_up": {
+  "duration": 2.0,
+  "loop": true
+ },
+ "float_idle": {
+  "duration": 4.0,
+  "loop": true,
+  "floor_offset": 0.0
+ },
+ "lean_wall": {
+  "duration": 3.0,
+  "loop": true,
+  "wall_z": -0.21
+ },
+ "guard_radio": {
+  "duration": 3.0,
+  "loop": true,
+  "hand": "right hand on the left shoulder radio"
+ },
+ "power_burst": {
+  "duration": 1.2,
+  "loop": false,
+  "hit_time": 0.48
+ },
+ "look_around": {
+  "duration": 2.5,
+  "loop": false
+ }
+}

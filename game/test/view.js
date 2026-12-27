@@ -1,0 +1,2 @@
+// node view.js out.png niveau "code" steps w h
+const L=require('./lib');(async()=>{const[,,out,id,fn,st,w,h]=process.argv;const t=await L.start({w:+(w||844),h:+(h||390)});try{await L.lvl(t.p,id,fn||'',+(st||30));await t.p.waitForTimeout(450);await t.p.screenshot({path:out});console.log(await t.p.evaluate(()=>JSON.stringify(__app.gfx.r.info.render)));}catch(e){console.log('ERR',e.message.slice(0,500));}console.log([...new Set(t.err)].slice(0,8).join('\n'));await t.end();})();

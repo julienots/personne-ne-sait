@@ -1,0 +1,146 @@
+{
+ "basile": {
+  "file": "basile.glb",
+  "height": 1.837,
+  "legScale": 0.9503,
+  "eyeHeight": 1.671,
+  "tris": 7591,
+  "verts": 5996,
+  "bytes": 580360
+ },
+ "brack": {
+  "file": "brack.glb",
+  "height": 1.998,
+  "legScale": 1.0387,
+  "eyeHeight": 1.807,
+  "tris": 7594,
+  "verts": 6044,
+  "bytes": 525540
+ },
+ "carrel": {
+  "file": "carrel.glb",
+  "height": 1.91,
+  "legScale": 1.0186,
+  "eyeHeight": 1.719,
+  "tris": 7591,
+  "verts": 6131,
+  "bytes": 520620
+ },
+ "detenu_a": {
+  "file": "detenu_a.glb",
+  "height": 1.839,
+  "legScale": 0.9548,
+  "eyeHeight": 1.667,
+  "tris": 7599,
+  "verts": 5771,
+  "bytes": 508828
+ },
+ "detenu_b": {
+  "file": "detenu_b.glb",
+  "height": 1.905,
+  "legScale": 0.9955,
+  "eyeHeight": 1.698,
+  "tris": 7592,
+  "verts": 5825,
+  "bytes": 531536
+ },
+ "detenu_c": {
+  "file": "detenu_c.glb",
+  "height": 1.83,
+  "legScale": 0.9345,
+  "eyeHeight": 1.646,
+  "tris": 7596,
+  "verts": 5857,
+  "bytes": 522620
+ },
+ "emeri": {
+  "file": "emeri.glb",
+  "height": 1.878,
+  "legScale": 0.9796,
+  "eyeHeight": 1.7,
+  "tris": 7598,
+  "verts": 6115,
+  "bytes": 543876
+ },
+ "garde": {
+  "file": "garde.glb",
+  "height": 1.867,
+  "legScale": 0.9865,
+  "eyeHeight": 1.694,
+  "tris": 7597,
+  "verts": 5962,
+  "bytes": 510164
+ },
+ "garde_lourd": {
+  "file": "garde_lourd.glb",
+  "height": 1.952,
+  "legScale": 1.0194,
+  "eyeHeight": 1.752,
+  "tris": 7592,
+  "verts": 6422,
+  "bytes": 545800
+ },
+ "ilan": {
+  "file": "ilan.glb",
+  "height": 1.904,
+  "legScale": 0.9751,
+  "eyeHeight": 1.684,
+  "tris": 7589,
+  "verts": 5920,
+  "bytes": 530480
+ },
+ "louis": {
+  "file": "louis.glb",
+  "height": 1.989,
+  "legScale": 1.0268,
+  "eyeHeight": 1.819,
+  "tris": 7596,
+  "verts": 5942,
+  "bytes": 520636
+ },
+ "milo": {
+  "file": "milo.glb",
+  "height": 1.767,
+  "legScale": 0.9091,
+  "eyeHeight": 1.573,
+  "tris": 7593,
+  "verts": 6106,
+  "bytes": 581416
+ },
+ "nour": {
+  "file": "nour.glb",
+  "height": 1.909,
+  "legScale": 0.9624,
+  "eyeHeight": 1.652,
+  "tris": 7596,
+  "verts": 6133,
+  "bytes": 585112
+ },
+ "soline": {
+  "file": "soline.glb",
+  "height": 1.832,
+  "legScale": 0.9378,
+  "eyeHeight": 1.619,
+  "tris": 7595,
+  "verts": 5991,
+  "bytes": 545692
+ },
+ "traqueur": {
+  "file": "traqueur.glb",
+  "height": 1.973,
+  "legScale": 1.0967,
+  "eyeHeight": 1.809,
+  "tris": 7594,
+  "verts": 5641,
+  "bytes": 392616
+ },
+ "voss": {
+  "file": "voss.glb",
+  "height": 2.086,
+  "legScale": 1.1638,
+  "eyeHeight": 1.902,
+  "tris": 7596,
+  "verts": 6117,
+  "bytes": 468156
+ }
+}

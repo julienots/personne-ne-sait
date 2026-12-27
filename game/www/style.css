@@ -29,7 +29,7 @@ h1,h2,h3,.bt,.num{font-family:Bric,sans-serif;font-weight:800;font-stretch:80%;l
 .ab{position:absolute;border-radius:50%;pointer-events:auto;display:grid;place-items:center;color:var(--pap);background:radial-gradient(circle at 40% 28%,#2c5a5e,#12302f 72%);box-shadow:0 .2rem .55rem rgba(0,0,0,.5),inset 0 0 0 .13rem rgba(244,232,208,.28);transition:transform .08s,filter .15s,opacity .2s;transform:translate(50%,50%)}
 .ab.dn{transform:translate(50%,50%) scale(.9);filter:brightness(1.35)}.ab svg{width:58%;height:58%;pointer-events:none}
 .ab.main{width:5.7rem;height:5.7rem;color:var(--nuit);background:radial-gradient(circle at 40% 26%,#ffbd7c,var(--sod) 60%,#c9641c);box-shadow:0 .35rem .9rem rgba(0,0,0,.5),inset 0 .15rem 0 rgba(255,255,255,.4),inset 0 0 0 .14rem rgba(13,35,38,.25)}.ab.main.weak{filter:saturate(.45) brightness(.72)}
-.ab.main span{position:absolute;right:50%;bottom:calc(100% + .35rem);transform:translateX(50%);white-space:nowrap;font:700 .86rem/1 Atk;color:var(--nuit);background:var(--pap);padding:.32rem .6rem .36rem;border-radius:.8rem;box-shadow:0 .15rem .4rem rgba(0,0,0,.4)}
+.ab.main span{position:absolute;right:0;min-width:100%;text-align:center;box-sizing:border-box;bottom:calc(100% + .35rem);white-space:nowrap;font:700 .86rem/1 Atk;color:var(--nuit);background:var(--pap);padding:.32rem .6rem .36rem;border-radius:.8rem;box-shadow:0 .15rem .4rem rgba(0,0,0,.4)}
 .ab.main.weak span,.ab.main span:empty{display:none}
 .ab.sm{width:3.75rem;height:3.75rem}.ab.on{color:var(--nuit);background:radial-gradient(circle at 40% 28%,#fff6df,#d9c9a4)}
 .ab.pw{width:3.5rem;height:3.5rem;min-width:50px;min-height:50px;color:var(--c);box-shadow:0 .2rem .55rem rgba(0,0,0,.5),inset 0 0 0 .15rem color-mix(in srgb,var(--c) 70%,transparent)}
@@ -110,3 +110,5 @@ h1,h2,h3,.bt,.num{font-family:Bric,sans-serif;font-weight:800;font-stretch:80%;l
 @media (prefers-reduced-motion:reduce){#splash.go #wd,#splash.go #pt{animation:st0 .4s both}#splash.go .ring,#splash.go b{animation:none}@keyframes st0{to{opacity:1}}}
 #rot{display:none;position:fixed;inset:0;z-index:80;background:var(--nuit);place-content:center;justify-items:center;gap:1rem;font:800 1.4rem Bric}#rot div{width:4rem;height:6.6rem;border:.3rem solid var(--sod);border-radius:.9rem;animation:ro 2s infinite}@keyframes ro{50%,100%{transform:rotate(90deg)}}
 @media (orientation:portrait){#rot{display:grid}}
+
+#hud.boss #tuto{bottom:auto;top:calc(var(--t) + 4.6rem);left:var(--l);transform:none;width:15.5rem;animation:none}

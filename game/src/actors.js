@@ -142,7 +142,7 @@ export class Guard{
 }
 // ---------- allié (émeute)
 export class Ally{
-  constructor(G,e){this.G=G;this.f=new Fig(e.char);this.x=e.x;this.z=e.z;this.h=Math.PI;this.vx=this.vz=0;this.r=.34;this.cool=rnd(1);this.off=rnd(TAU);G.group.add(this.f.root);this.walkTo=Guard.prototype.walkTo;}
+  constructor(G,e){this.G=G;this.f=new Fig(e.char);this.x=e.x;this.z=e.z;this.h=Math.PI;this.vx=this.vz=0;this.r=.34;this.cool=rnd(1);this.off=rnd(TAU);this.f.play('idle',{fade:0});G.group.add(this.f.root);this.walkTo=Guard.prototype.walkTo;}
   update(dt){const G=this.G,P=G.P,f=this.f;let t=null,bd=9;for(const g of G.guards)if(g.alive){const d=dist(g,this);if(d<bd){bd=d;t=g;}}this.cool-=dt;let v=0;
     if(this.hitT>0){this.hitT-=dt;if(this.hitT<=0&&this.tg&&this.tg.alive&&dist(this.tg,this)<1.9){this.tg.hit(f.id==='louis'?2:1,this,{pierce:f.id==='louis',ally:1});A.sfx('punch_hit',{x:this.x,z:this.z,v:.6});}this.vx*=.7;this.vz*=.7;}
     else if(t){if(bd<1.45){this.vx*=.7;this.vz*=.7;this.h=turn(this.h,hd(this,t),dt*9);if(this.cool<=0){this.cool=rnd(1.2,2);this.tg=t;this.hitT=.32;f.play(pick(['jab','cross','hook']),{re:true,fade:.08});}else if(this.cool<.7)f.play('idle');}else this.walkTo(t.x,t.z,3.6,dt,1.2);}

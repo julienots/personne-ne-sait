@@ -5,8 +5,8 @@
   "legScale": 0.9503,
   "eyeHeight": 1.671,
   "tris": 7591,
-  "verts": 5996,
-  "bytes": 580360
+  "verts": 5947,
+  "bytes": 572616
  },
  "brack": {
   "file": "brack.glb",
@@ -24,7 +24,7 @@
   "eyeHeight": 1.719,
   "tris": 7591,
   "verts": 6131,
-  "bytes": 520620
+  "bytes": 516760
  },
  "detenu_a": {
   "file": "detenu_a.glb",
@@ -60,7 +60,7 @@
   "eyeHeight": 1.7,
   "tris": 7598,
   "verts": 6115,
-  "bytes": 543876
+  "bytes": 539064
  },
  "garde": {
   "file": "garde.glb",
@@ -105,7 +105,7 @@
   "eyeHeight": 1.573,
   "tris": 7593,
   "verts": 6106,
-  "bytes": 581416
+  "bytes": 573684
  },
  "nour": {
   "file": "nour.glb",
@@ -114,7 +114,7 @@
   "eyeHeight": 1.652,
   "tris": 7596,
   "verts": 6133,
-  "bytes": 585112
+  "bytes": 579276
  },
  "soline": {
   "file": "soline.glb",
@@ -123,7 +123,7 @@
   "eyeHeight": 1.619,
   "tris": 7595,
   "verts": 5991,
-  "bytes": 545692
+  "bytes": 539096
  },
  "traqueur": {
   "file": "traqueur.glb",

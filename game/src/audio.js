@@ -7,7 +7,7 @@ export async function init(){try{const r=await fetch(B+'audio.json');const j=awa
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC({latencyHint:'interactive'});A.ctx=ctx;
   const c=ctx.createDynamicsCompressor();c.threshold.value=-10;c.ratio.value=5;c.connect(ctx.destination);A.out=c;
   duckN=ctx.createGain();duckN.connect(c);gM=ctx.createGain();gM.connect(duckN);A.lp=ctx.createBiquadFilter();A.lp.type='lowpass';A.lp.frequency.value=20000;A.lp.connect(c);gS=ctx.createGain();gS.connect(A.lp);gA=ctx.createGain();gA.connect(A.lp);gV=ctx.createGain();gV.connect(c);vols();A.ready=true;}
-export function vols(){if(!ctx)return;const s=S.d.set,m=A.muted?0:1;gM.gain.value=s.mus*.62*m;gA.gain.value=s.sfx*.55*m;gS.gain.value=s.sfx*m;gV.gain.value=s.voc*1.15*m;}
+export function vols(){if(!ctx)return;const s=S.d.set,m=A.muted?0:1;gM.gain.value=s.mus*1.7*m;gA.gain.value=s.sfx*1.1*m;gS.gain.value=s.sfx*m;gV.gain.value=s.voc*1.15*m;}
 export function unlock(){if(ctx&&ctx.state!=='running'&&!A.hold)ctx.resume().catch(()=>{});}
 export function pause(p){A.hold=p;if(!ctx)return;if(p)ctx.suspend().catch(()=>{});else ctx.resume().catch(()=>{});}
 export function preload(f){const L=[];for(const n in M){if(/^(m_|a_)/.test(n)||n==='voices')continue;const m=M[n];const v=m.variants&&m.variants.length?m.variants.map(p=>p.file||p):[m.file];L.push(...v);}
@@ -24,12 +24,13 @@ function kill(m,t){m.forEach(l=>{l.g.gain.setTargetAtTime(0,ctx.currentTime,t/3)
 export async function music(n,t=1.4){if(!A.ready||A.cur===n)return;A.cur=n;if(A.mus){kill(A.mus,t);A.mus=null;A.layers=null;}if(!n)return;
   const names=n==='night'?['m_night_calm','m_night_suspect','m_night_alert']:[n];const bs=await Promise.all(names.map(x=>M[x]?get(M[x].file,32000):null));
   for(const f of[...buf.keys()])if(/m_/.test(f)&&!names.some(x=>M[x]&&M[x].file===f))buf.delete(f);
+  {const on=new Set([...A.loops.values()].map(e=>e.n));for(const f of[...buf.keys()])if(f.startsWith('a_')&&![...on].some(k=>M[k]&&M[k].file===f))buf.delete(f);}
   if(A.cur!==n||bs.some(b=>!b))return;const T=ctx.currentTime+.06;A.mus=bs.map((b,i)=>{const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.loop=n!=='m_end';s.connect(g);g.connect(gM);g.gain.value=0;g.gain.setTargetAtTime((n==='night'?A.mix[i]:1)*(M[names[i]].gain??1),T,t/2.5);s.start(T);return{s,g,k:M[names[i]].gain??1};});if(n==='night')A.layers=A.mus;}
 export function mix(a,b,c){A.mix=[a,b,c];if(A.layers)A.layers.forEach((l,i)=>l.g.gain.setTargetAtTime(A.mix[i]*l.k,ctx.currentTime,.7));}
 export function duck(v){if(ctx)duckN.gain.setTargetAtTime(v,ctx.currentTime,.18);}
 export function slow(k){if(ctx)A.lp.frequency.setTargetAtTime(k?700:20000,ctx.currentTime,.12);}
 let vs=null;
-export async function voice(id,o={}){if(!A.ready)return 0;const e=V[id];if(!e)return 0;const b=await get(e.file||('v/'+id+'.ogg'));if(!b)return 0;if(o.main){hush();}const k=node(gV),s=ctx.createBufferSource();s.buffer=b;s.connect(k.g);k.g.gain.value=pos({...o,r:o.r||16},k)*(o.v??1);s.start();if(o.main){vs=s;duck(.42);}if(buf.size>260){const f=[...buf.keys()].find(x=>x.startsWith('v/'));f&&buf.delete(f);}return b.duration;}
+export async function voice(id,o={}){if(!A.ready)return 0;const e=V[id];if(!e)return 0;const b=await get(e.file||('v/'+id+'.ogg'));if(!b)return 0;if(o.main){hush();}const k=node(gV),s=ctx.createBufferSource();s.buffer=b;s.connect(k.g);k.g.gain.value=pos({...o,r:o.r||16},k)*(o.v??1);s.start();if(o.main){vs=s;duck(.42);}{const f=[...buf.keys()].filter(x=>x.startsWith('v/'));while(f.length>18)buf.delete(f.shift());}return b.duration;}
 export function hush(){if(vs){try{vs.stop();}catch(e){}vs=null;duck(1);}}
 export const vdur=id=>V[id]?.dur||0;
 export function buzz(p){if(S.d.set.vib)try{if(window.Natif){Natif.vibre(Array.isArray(p)?p.reduce((a,b)=>a+b,0):p);return;}if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}

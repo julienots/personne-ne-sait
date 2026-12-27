@@ -37,7 +37,7 @@ export class Hud{
   witness(){const w=this.warnw;w.classList.remove('on');void w.offsetWidth;w.classList.add('on');}
   noen(){const e=this.en;e.classList.remove('no');void e.offsetWidth;e.classList.add('no');}
   susp(v,n,why){this.sg.style.strokeDashoffset=110-110*v/100;this.sg.style.stroke=v>70?'#E23D3D':v>40?'#F08A3C':'#cbbd9d';$('b',this.eye).textContent=Math.round(v);this.eye.classList.toggle('hot',v>70);if(this.eyI!==(v>40)){this.eyI=v>40;$('.ic',this.eye).innerHTML=this.eyI?I.eye:I.shut;}if(n&&why)this.toast(`${why}  ${n>0?'+':'−'}${Math.abs(Math.round(n))} soupçon`,n>0?'alert':'don');}
-  boss(n,k){this.bossb.classList.toggle('on',!!n);if(n){$('h3',this.bossb).textContent=n;$('i',this.bossb).style.transform=`scaleX(${k})`;}}
+  boss(n,k){this.bossb.classList.toggle('on',!!n);this.r.classList.toggle('boss',!!n);if(n){$('h3',this.bossb).textContent=n;$('i',this.bossb).style.transform=`scaleX(${k})`;}}
   dark(k){const f=$('#fxdark');const v=k>0?'inset 0 0 0 '+(.2+k*.7)+'rem rgba(88,245,198,.75)':'';if(this.dk!==v){this.dk=v;f.style.boxShadow=v;}}
   say(a,t){if(this.app.cine)return;const e=el('div','say');e.textContent=t;this.mks.append(e);this.says.push({a,e,t:2.6});}
   // repères au-dessus des têtes

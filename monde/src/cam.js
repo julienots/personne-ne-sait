@@ -20,7 +20,7 @@ export class Cam{
     const rs=ph.ray(this.t.x,this.t.y,this.t.z,Math.sign(this.sx)*cy,0,-Math.sign(this.sx)*sy,Math.abs(this.sx)+.25,2);if(rs){const k=Math.max(0,rs.t-.25)/Math.abs(this.sx||1);ex*=k;ez*=k;}
     const ox=this.t.x+ex,oy=this.t.y,oz=this.t.z+ez;let m=this.d;for(const[a,b]of[[0,0],[.22,0],[-.22,0],[0,.2],[0,-.2]]){const r=ph.ray(ox+cy*a,oy+b,oz-sy*a,dx,dy,dz,this.d+.3,2);if(r)m=Math.min(m,Math.max(.35,r.t-.28));}
     this.dz=m<this.dz?damp(this.dz,m,28,dt):damp(this.dz,m,4,dt);if(this.dz>m+.6)this.dz=m+.6;const q=this.dz;let X=ox+dx*q,Y=oy+dy*q,Z=oz+dz*q;if(!ph.sans(X,Z)&&!P.under){const g=ph.terr(X,Z)+.3;if(Y<g)Y=g;}
-    if(!P.under&&P.st!=='nage'&&Y<ph.eau+.25&&P.y>ph.eau-1.5)Y=ph.eau+.25;
+    if(!P.under&&Y<ph.eau+.35&&P.y>ph.eau-2.6&&!ph.sans(P.x,P.z))Y=ph.eau+.35;
     this.shk=Math.max(0,this.shk-dt*2.2);const s=this.shk*this.shk*(M.S.d.set.shake===false?0:1),T=performance.now()*.001;X+=Math.sin(T*47)*.09*s;Y+=Math.sin(T*59+2)*.11*s;const vib=v>14&&P.sol?Math.min(1,(v-14)/12)*.012:0;Y+=Math.sin(T*38)*vib;
     c.position.set(X,Y,Z);this.p.set(ox-dx*6,oy-dy*6+Math.sin(T*53)*.05*s,oz-dz*6);c.up.set(0,1,0);c.lookAt(this.p);const f=(ds?66:60)+sm(9,26,V)*17+(st==='plane'?6:0);this.fov=damp(this.fov,f,3.5,dt);if(Math.abs(c.fov-this.fov)>.02){c.fov=this.fov;}c.updateProjectionMatrix();c.updateMatrixWorld();P.f.u.uFade.value=damp(P.f.u.uFade.value,q<.75?.12:q<1.2?.45:P.fant||1,14,dt);}
 }

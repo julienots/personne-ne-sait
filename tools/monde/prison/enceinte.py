@@ -242,11 +242,11 @@ def eclairage(k):
     """rempart la nuit : réglettes sodium au pied du mur (deux faces) et veilleuses au ras du chemin de ronde"""
     k.flou=1.6;k.MORC=dict(ext=4,int=1,gros=2,petit=4,verre=1)
     def reglette(x,y,z,a,lar,c,e,d,lot='petit'):
-        p=L();p.box(lar,.12,.16,0,-.06,0,PETD,b=0);p.box(lar-.1,.04,.09,0,-.13,.03,c,b=0,emit=1);k.put(lot,p,x,y,z,a+90);q=pol(d,a);k.lampe(x+q[0],y+q[1],z+.08,e,c,1,.12)
+        p=L();lar<.7 or p.box(lar,.12,.16,0,-.06,0,PETD,b=0);p.box(lar-.1,.04,.09,0,-.13 if lar>.7 else -.02,.03,c,b=0,emit=1);k.put(lot,p,x,y,z,a+90);q=pol(d,a);k.lampe(x+q[0],y+q[1],z+.08,e,c,1,.12)
     for i in range(8):
         for a in(45*i,45*i+22.5-7,45*i+22.5+7):
             if da(a,270)>9 and da(a,45)>3 and da(a,205.5)>2: reglette(*pol(RW-1.5,a),5.4,a+180,.9,SOD,230,.7)
-            if da(a,270)>9 and da(a,45)>3: reglette(*pol(RW+1.5,a),5.4,a,.9,SOD,230,.7)
+            if da(a,270)>9 and da(a,45)>3 and a!=45*i+22.5-7: reglette(*pol(RW+1.5,a),5.4,a,.9,SOD,230,.7)
     for i in range(24):
         a=i*15+7.5
         if da(a,270)>6 and min(da(a,m) for m in MIR)>4: reglette(*pol(RW+1.2,a),ZW+.55,a+180,.6,SOD,60,.35)

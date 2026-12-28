@@ -156,3 +156,4 @@ h1,h2,h3,.bt,.num{font-family:Bric,sans-serif;font-weight:800;font-stretch:80%;l
 #hud.bs #toast,#hud.cr #toast{top:calc(var(--t) + 6.9rem)}#hud.bs.cr #chr{top:calc(var(--t) + 6.6rem)}#hud.bs.cr #toast{top:calc(var(--t) + 10.4rem)}
 
 .mg .pz{top:calc(50% + 2.1rem)}
+#hud.jeep .ab.inter{right:calc(var(--r) + .2rem)!important;bottom:calc(var(--b) + 7.4rem)!important;transform:none}#hud.jeep .ab.inter.dn{transform:scale(.95)}

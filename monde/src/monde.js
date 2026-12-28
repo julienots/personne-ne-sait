@@ -66,5 +66,5 @@ export class Monde{
     if(!P.sol&&P.st!=='nage'){const g=this.ph.ground(P.x,P.z,P.y,.1,P);if(P.y-g.y>.6&&P.y-g.y<60)G.add(0,P.x,g.y+.03,P.z,.45+Math.min(1,(P.y-g.y)*.03),[0,0,0],.5,0,[...g.n]);}
     this.dessin?.(G);G.end();this.gfx.parts.update(dt);
     if(this.tempsVa!==false)this.ciel.set(this.ciel.h+dt/60*(this.vitesseT||1),dt);this.ciel.neige=P.y>95||this.terre.J&&this.terre.mask(P.x,P.z,2)>.6?1:0;
-    this.fais.pose(this.cones);this.cam.maj(dt0,P);U.uP.value.set(P.x,P.y,P.z);this.terre.maj(dt,this.gfx.cam,this.dedans);}
+    this.fais.pose(this.cones);this.cam.maj(dt0,P);U.uP.value.set(P.x,P.y,P.z);{const g=this.terre.uNg;if(g){const n=P.st==='nage'?1:0;g.x=P.x;g.y=P.z;g.z=Math.min(6,P.v||0);g.w=Math.abs(n-g.w)<.02?n:g.w+(n-g.w)*Math.min(1,dt*3);}}this.terre.maj(dt,this.gfx.cam,this.dedans);}
 }

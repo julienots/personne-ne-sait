@@ -19,7 +19,7 @@ export class Hud{
     mk('main','pw',12.6,2.1,'main','Main invisible');mk('onde','pw',11.6,6.1,'onde','Onde de choc');mk('oubli','pw',9.3,10.6,'oubli','Oubli');mk('echo','pw',5.2,11.4,'echo','Écho');
     this.bi=el('div','ab inter','<span></span><div class="ico"></div>');this.bi.style.right='calc(var(--r) + 17.6rem)';this.bi.style.bottom='calc(var(--b) + 5.4rem)';a.append(this.bi);this.e.bouton(this.bi,'act');
     const g=el('div','','');g.id='gch';this.r.append(g);for(const[k,ic,l]of[['cap','capuche','Capuche'],['bas','crouch','S\'accroupir']]){const b=el('div','ab sm2',I[ic]);b.setAttribute('aria-label',l);g.append(b);this.b[k]=b;this.e.bouton(b,k);}}
-  mode(m){this.r.classList.toggle('jeep',m==='jeep');}
+  mode(m){const j=m==='jeep';this.r.classList.toggle('jeep',j);for(const[k,a,b,l,q]of[['saut','frein','saut','Frein à main','Saut'],['frappe','klaxon','fist','Klaxon','Frappe']]){const s=this.b[k].querySelector('svg');if(s)s.outerHTML=I[j?a:b];this.b[k].setAttribute('aria-label',j?l:q);}}
   show(v){this.r.classList.toggle('off',!v);if(!v)this.e.lache();}
   flash(){const f=$('#fxhurt');f.style.transition='none';f.style.opacity=.95;void f.offsetWidth;f.style.transition='';f.style.opacity=0;}
   toast(t,k='check'){const b=$('#toast',this.r);if([...b.children].some(c=>c.dataset.t===t&&!c.classList.contains('bye')))return;while(b.children.length>2)b.firstChild.remove();const e=el('div','tst '+k,`${I[k]||I.check}<span></span>`);e.lastChild.textContent=t;e.dataset.t=t;b.append(e);setTimeout(()=>e.classList.add('bye'),2500);setTimeout(()=>e.remove(),2850);}

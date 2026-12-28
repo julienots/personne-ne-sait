@@ -343,15 +343,29 @@ class K(Pack):
             k.tri(lot,q,(0,0,1),cc.clip(0,1),lay)
             if contre:
                 q=[G(u0,o0,z-h),G(u0,o1,z-h),B,A];nn=(-t[0],-t[1],0);fn=np.cross(np.array(q[1])-q[0],np.array(q[2])-q[0]);q=q if fn@np.array(nn)>0 else q[::-1];k.tri(lot,[q[w] for w in(0,1,2,0,2,3)],nn,c*.72,lay)
-            if cotes:
-                for o,s in((o0,-1),(o1,1)):
-                    zb0=max(plein,-99) if plein is not None else max(z0-.001,z0+i*h-ep);zb1=plein if plein is not None else max(z0-.001,z0+(i+1)*h-ep);nn=(*(v.N((u0+u1)/2)*s),0);q=[G(u0,o,zb0),G(u1,o,zb1),G(u1,o,z),G(u0,o,z)];fn=np.cross(np.array(q[1])-q[0],np.array(q[2])-q[0]);q=q if fn@np.array(nn)>0 else q[::-1];k.tri(lot,[q[w] for w in(0,1,2,0,2,3)],nn,cs,METAL if lay==PLATE else CONC)
-            if dessous and plein is None and z0+(i+1)*h-ep>z0:
-                q=[G(u0,o0,max(z0,z0+i*h-ep)),G(u0,o1,max(z0,z0+i*h-ep)),G(u1,o1,z0+(i+1)*h-ep),G(u1,o0,z0+(i+1)*h-ep)];fn=np.cross(np.array(q[1])-q[0],np.array(q[2])-q[0]);q=q if fn[2]<0 else q[::-1];f=np.cross(np.array(q[1])-q[0],np.array(q[2])-q[0]);k.tri(lot,[q[w] for w in(0,1,2,0,2,3)],f/np.linalg.norm(f),cs*.85,METAL if lay==PLATE else CONC)
-        if plein is not None or True:   # face arrière si massif
-            if plein is not None:
-                t=v.t[-1];q=[G(v.L,o0,plein),G(v.L,o1,plein),G(v.L,o1,z1),G(v.L,o0,z1)];nn=(t[0],t[1],0);fn=np.cross(np.array(q[1])-q[0],np.array(q[2])-q[0]);q=q if fn@np.array(nn)>0 else q[::-1];k.tri(lot,[q[w] for w in(0,1,2,0,2,3)],nn,cs,CONC)
+        if cotes: k.limons(v,o0,o1,z0,z1,h,lot,cs,METAL if lay==PLATE else CONC,plein,ep,dessous)
         k.col_rampe(v,o0,o1,z0,z1,plein,fl)
+    def limons(k,v,o0,o1,z0,z1,h,lot,cs,lay,plein=None,ep=.22,dessous=True,e=.07,d=.05):
+        """flancs pleins d'un escalier : une seule bande continue par côté (sommets communs = un seul îlot de lumière), arête haute droite au-dessus des marches"""
+        L=v.L;p=(z1-z0)/L;Z=lambda u:z0+p*u;haut=lambda u:min(Z(u)+h+d,z1+.012);bas=(lambda u:plein) if plein is not None else (lambda u:max(z0,Z(u)-ep))
+        us={0.,L,*[float(u) for u in v.u]};uc=(z1+.012-h-d-z0)/p;ub=ep/p
+        for u in(uc,ub):
+            if 0<u<L and min(abs(u-x) for x in us)>.02: us.add(u)
+        us=sorted(us);pc=[x for x,y in zip(us,us[1:]) if y-x>1e-4]+[us[-1]];us=pc;C_=np.asarray(cs,float)
+        def bande(f,g,nf,c):
+            """bande entre deux lignes u->(o,z) ; nf(u) = normale voulue"""
+            for a,b in zip(us,us[1:]):
+                A,B,C,D=[np.array((*v.P(u,q[0]),q[1])) for u,q in((a,f(a)),(b,f(b)),(b,g(b)),(a,g(a)))]
+                if np.linalg.norm(A-D)<1e-4 and np.linalg.norm(B-C)<1e-4: continue
+                n=[np.asarray(nf(u),float) for u in(a,b,b,a)];q=[0,1,2,0,2,3];Q=[A,B,C,D];fn=np.cross(B-A,C-A)+np.cross(C-A,D-A);q=q if fn@n[0]>0 else q[::-1]
+                t=[(Q[x],n[x]) for x in q];T=[y for w in(0,3) if np.linalg.norm(np.cross(t[w+1][0]-t[w][0],t[w+2][0]-t[w][0]))>1e-6 for y in t[w:w+3]]
+                if T: k.tri(lot,[x for x,_ in T],[y for _,y in T],c,lay)
+        for o,s in((o0,-1),(o1,1)):
+            oi=o-s*e;m=lambda u,s=s:(*(v.N(u)*s),0.);mi=lambda u,s=s:(*(-v.N(u)*s),0.)
+            bande(lambda u:(o,bas(u)),lambda u:(o,haut(u)),m,C_);bande(lambda u:(o,haut(u)),lambda u:(oi,haut(u)),lambda u:(0,0,1),C_*1.08);bande(lambda u:(oi,haut(u)),lambda u:(oi,Z(u)-.01),mi,C_)
+            t=v.t[0];q=[np.array((*v.P(0,x),z)) for x,z in((o,bas(0)),(oi,bas(0)),(oi,haut(0)),(o,haut(0)))];fn=np.cross(q[1]-q[0],q[2]-q[0]);q=q if fn[:2]@-t>0 else q[::-1];k.tri(lot,[q[w] for w in(0,1,2,0,2,3)],(*-t,0),C_,lay)
+        t=v.t[-1];zf=plein if plein is not None else z1-ep;q=[np.array((*v.P(L,x),z)) for x,z in((o0,zf),(o1,zf),(o1,z1),(o0,z1))];fn=np.cross(q[1]-q[0],q[2]-q[0]);q=q if fn[:2]@t>0 else q[::-1];k.tri(lot,[q[w] for w in(0,1,2,0,2,3)],(*t,0),C_,lay)
+        if plein is None and dessous: bande(lambda u:(o0,bas(u)),lambda u:(o1,bas(u)),lambda u:(0,0,-1.),C_*.85)
     def col_rampe(k,v,o0,o1,z0,z1,plein=None,fl=0,lmax=1.6):
         us=[0.]
         for j in range(len(v.t)):

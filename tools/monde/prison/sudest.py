@@ -47,7 +47,7 @@ def construire():
     # tableau électrique en panne
     a=310.6;p=L();p.box(1.5,.26,1.7,0,.0,.55,PETD,b=.03);p.box(1.3,.03,1.5,0,-.135,.65,CRMD,b=0);p.box(.05,.5,1.5,-.75,-.38,.65,PETL,b=0);p.box(.3,.02,.26,.42,-.155,1.8,YEL,b=0)
     for i in range(3):
-        for j in range(5): p.box(.13,.05,.2,-.45+j*.18,-.17,.85+i*.32,DRK,b=0);p.box(.05,.04,.07,-.45+j*.18,-.2,.93+i*.32,(MNT if (i*3+j)%4 else RED),b=0,emit=.9)
+        for j in range(5): p.box(.09,.05,.15,-.45+j*.18,-.17,.88+i*.32,(MNT if (i*3+j)%4 else RED),b=0,emit=.9)
     p.tube([(.5,-.17,1.5),(.6,-.3,1.2),(.45,-.32,.8),(.55,-.2,.6)],.025,OCR,m=5);p.tube([(.3,-.17,1.2),(.38,-.34,1.),(.2,-.25,.7)],.02,YEL,m=5)
     for x_ in(-.4,0,.4): p.tube([(x_,.02,2.2),(x_,.02,3.6)],.045,STL,m=5)
     x_,y_=pol(54.7,a);k.put('petit',p,x_,y_,0,a-90);k.box(x_,y_,.76,.16,0,2.3,a-90);k.lampe(*pol(53.6,a),2.9,45,NEO);k.spot('atelier',*pol(53.75,a),0,a=a,id='atelier_tableau')
@@ -75,7 +75,7 @@ def construire():
     k.prop('petit','table_pliage',*pol(74.6,321.5),0,321.5)
     for r,a in((75.4,306.5),(76,313),(68,301.8),(72.5,310.5)): k.prop('petit','chariot',*pol(r,a),0,a*7)
     for a in(303,307,310.5): k.prop('petit','etagere',*pol(65.8,a),0,a+90)
-    for a in(318.3,318.9,319.5,320.1,320.7): k.prop('petit','casier',*pol(65.8,a),0,a+90)
+    for a in(318.6,319.2,319.8,320.4): k.prop('petit','casier',*pol(65.8,a),0,a+90)
     k.prop('petit','banc',*pol(66.9,319.5),0,319.5+90);k.spot('objet',*pol(66.9,319.5),.47,a=319.5,id='photo_casier')
     k.prop('petit','sac',*pol(77.8,320.6),0,20);k.prop('petit','baril_bleu',*pol(78.9,321.6),0)
     linge(k,*pol(68.2,313),*pol(76.2,313.6),0,2.5,6,11);linge(k,*pol(71.5,316.5),*pol(77.,317),0,2.5,4,12);k.tige('petit',[(*pol(76.8,a),h-.65) for a in range(302,326,3)],.13,STL,6);k.tige('petit',[(*pol(77.2,a),h-.5) for a in range(302,326,3)],.07,OCR,5)

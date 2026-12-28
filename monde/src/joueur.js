@@ -62,6 +62,10 @@ export class Joueur{
     this.sonPas(v,dt);if(this.boost>.3&&Math.random()<dt*40*this.boost)M.trainee(this);}
   hautMur(px,pz){const ph=this.M.ph;for(let h=.5;h<=1.5;h+=.1)if(!ph.ray(this.x,this.y+h,this.z,px,0,pz,.95)){const g=ph.ground(this.x+px*.75,this.z+pz*.75,this.y+h,.1,null,.02);const y=g.y-this.y;return y>.2&&y<=h+.02?y:h>1.3?null:99;}return null;}
   roulade(i){const a=i.m>.2?i.a:this.dir;this.dir=this.h=a;const v=Math.max(8.2,Math.min(13,this.v+2));this.set('roule',.52);this.rv=v;this.bas=false;this.cd.esq=.62;this.inv=.34;this.f.play('roll',{once:true,re:true,fade:.05,speed:duree('roll')/.62});A.sfx('cloth_move',{v:.7});A.sfx('step_soft',{v:.5});}
+  /** bloqué sous une avancée : cherche un bord libre autour, s'élance dans le vide et retombe dessus */
+  surplomb(){const ph=this.M.ph,n=[this.nx,this.nz],D=[0,1.57,-1.57,.78,-.78,2.36,-2.36,3.14].map(q=>[n[0]*Math.cos(q)+n[1]*Math.sin(q),n[1]*Math.cos(q)-n[0]*Math.sin(q)]);for(const[a,b]of D)for(let d=.9;d<=2.9;d+=.25){const X=this.x+a*d,Z=this.z+b*d;if(ph.ceil(X,Z,this.y+1.2,.34)<this.y+8.5)continue;const w=ph.ray(this.x+n[0]*.1,this.y+1,this.z+n[1]*.1,a,0,b,d+.4,4);if(w)break;
+      const x=X-a*.85,z=Z-b*.85,g=ph.ground(x,z,this.y+HT+4.8,.15,null,.02),H=g.y-this.y;if(H<HT-.4||H>HT+4.8||g.n[1]<.6||ph.ceil(x,z,g.y+.4,.3)<g.y+HT+.15)continue;
+      const t=.42+H*.07;this.set('monte',t);this.mo={x0:this.x,y0:this.y,z0:this.z,x1:x-a*.25,y1:g.y,z1:z-b*.25,cx:X+a*.95,cy:this.y+H*1.25+.5,cz:Z+b*.95,d:t,v:3,px:-a,pz:-b,mt:1,sur:1};this.h=this.dir=Math.atan2(-a,-b);this.f.play('double_jump',{once:true,re:true,fade:.08,speed:duree('double_jump')/t});A.sfx('jump',{v:.7});this.M.don(this,.3,'bond');this.co=0;this.f.ik=0;return true;}return false;}
   retablir(H,px,pz,vite){const d=H<1.15&&vite?.32:.42;this.set('monte',d);this.mo={x0:this.x,y0:this.y,z0:this.z,x1:this.x+px*.95,y1:this.y+H,z1:this.z+pz*.95,d,v:vite?this.v:2,px,pz,mt:H>=1.15};this.h=this.dir=Math.atan2(px,pz);this.f.play(H<1.15?'vault':'mantle',{once:true,re:true,fade:.07,speed:duree(H<1.15?'vault':'mantle')/d});A.sfx('climb_grab',{v:.6});this.f.ik=0;}
   mAir(dt,i){const M=this.M,ph=M.ph,f=this.f;
     if(this.coy>0&&this.jb>0){this.sauter(9.1);A.sfx('jump',{v:.5});}
@@ -91,7 +95,7 @@ export class Joueur{
     if(i.course&&i.m>.3&&this.gv>.6&&!this.gvd){this.gvd=1;M.don(this,.4,'course');}if(!i.course)this.gvd=0;
     const vy=up*V,vs=sd*V*.85;this.vy=vy;let ny=this.y+vy*dt;
     if(vy>0){const c=ph.ceil(this.x+nx*.1,this.z+nz*.1,this.y+1.2,.15);if(ny+HT>c)ny=Math.max(this.y,c-HT);}
-    const coince=vy>.5&&ny-this.y<.002;this.co=coince?(this.co||0)+dt:0;
+    const coince=vy>.5&&ny-this.y<.002;this.co=coince?(this.co||0)+dt:0;if(this.co>.1&&up>.45&&this.surplomb())return;
     this.y=ny;this.x+=tx*vs*dt;this.z+=tz*vs*dt;
     // recolle à la paroi
     const cast=(h,ox=0,oz=0,dx=-nx,dz=-nz)=>ph.ray(this.x+nx*.45+ox,this.y+h,this.z+nz*.45+oz,dx,0,dz,1.7,4);let r=cast(1.15)||null;const bas=cast(.25);
@@ -125,7 +129,7 @@ export class Joueur{
     if(this.jb>0){this.y=ph.eau-.8;this.sauter(11);M.gerbe(this.x,ph.eau,this.z,1.6);A.sfx('splash_big',{v:.4});return;}if(this.mur&&i.m>.4){this.accroche(-this.mur.nx,-this.mur.nz);}}
   mGeste(dt,i){const M=this.M,ph=M.ph,s=this.st;this.t-=dt;
     if(s==='monte'||s==='elan'){const m=this.mo,k=clamp(1-this.t/m.d),e=k*k*(3-2*k);if(s==='elan'){this.y=lerp(m.y0,m.y1,1-(1-k)**2);if(k>=1){this.set('grimpe');this.f.play('climb_idle',{fade:.12});}return;}
-      let ky=sm2(clamp(k*1.55)),kx=clamp((k-.35)/.65);const q=m.mt&&racine('mantle',k,RC);if(q){ky=q[0];kx=q[1];}this.y=lerp(m.y0,m.y1,ky);this.x=lerp(m.x0,m.x1,kx);this.z=lerp(m.z0,m.z1,kx);if(k>=1){const b=m.saut?4:Math.max(1.5,m.v*.8);this.vx=m.px*b;this.vz=m.pz*b;const r={x:this.x,y:this.y,z:this.z};ph.push(r,R*.8,1.2,.5);this.x=r.x;this.z=r.z;if(m.saut){this.sauter(clamp(m.saut*.75,5,10));}else{this.set('sol');this.sol=true;this.f.libre(.14);}}return;}
+      let ky=sm2(clamp(k*1.55)),kx=clamp((k-.35)/.65);const q=m.mt&&racine('mantle',k,RC);if(q){ky=q[0];kx=q[1];}this.y=lerp(m.y0,m.y1,ky);this.x=lerp(m.x0,m.x1,kx);this.z=lerp(m.z0,m.z1,kx);if(m.sur){const u=1-k,B=(p,c,q)=>u*u*p+2*u*k*c+k*k*q;this.x=B(m.x0,m.cx,m.x1);this.y=B(m.y0,m.cy,m.y1);this.z=B(m.z0,m.cz,m.z1);}if(k>=1){const b=m.saut?4:Math.max(1.5,m.v*.8);this.vx=m.px*b;this.vz=m.pz*b;const r={x:this.x,y:this.y,z:this.z};ph.push(r,R*.8,1.2,.5);this.x=r.x;this.z=r.z;if(m.saut){this.sauter(clamp(m.saut*.75,5,10));}else{this.set('sol');this.sol=true;this.f.libre(.14);}}return;}
     if(s==='roule'){const k=clamp(this.t/.52);const v=lerp(4.5,this.rv,k);this.vx=Math.sin(this.dir)*v;this.vz=Math.cos(this.dir)*v;this.h=this.dir;}
     else if(s==='geste'){if(this.dg){const a=this.dg;this.vx=a[0];this.vz=a[1];a[2]-=dt;if(a[2]<=0)this.dg=null;}else{const k=Math.exp(-dt*12);this.vx*=k;this.vz*=k;}if(this.fn&&this.el>=this.ft){const q=this.fn;this.fn=null;q();}if(i.frappe)this.fb=.3;this.fb=(this.fb||0)-dt;}
     else{const k=Math.exp(-dt*(s==='sonne'?3.5:6));this.vx*=k;this.vz*=k;}

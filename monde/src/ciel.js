@@ -42,7 +42,7 @@ export class Ciel{
     const g=this.couv,p=this.pluie;c(1,this.top);c(2,this.hor);c(3,U.uSunC.value);c(4,U.uSkyT.value);c(5,U.uSkyB.value);c(6,U.uFogC.value);c(7,U.uFogS.value);
     const dark=1-.45*p*sm(.6,1,g);U.uSunC.value.multiplyScalar(1-.86*sm(.55,1,g));U.uSkyT.value.multiplyScalar((1+.12*g)*dark);U.uSkyB.value.multiplyScalar(dark);this.top.multiplyScalar(dark);this.hor.multiplyScalar(dark);U.uFogC.value.multiplyScalar(dark);U.uFogS.value.multiplyScalar(1-g*.8);
     const gr=(o,a)=>{const l=(o.x+o.y+o.z)/3;o.set(lerp(o.x,l,a),lerp(o.y,l*1.03,a),lerp(o.z,l*1.06,a));};gr(this.top,g*g*.7);gr(this.hor,g*g*.6);gr(U.uFogC.value,g*g*.5);
-    U.uExp.value=lerp(A[9],B[9],k);U.uCloud.value=g;U.uFog.value.set(lerp(A[8],B[8],k)*.0011+this.brume*.011+p*.002,.018,-24,this.brume*.35);
+    U.uExp.value=lerp(A[9],B[9],k)*(this.adapt||1);U.uCloud.value=g;U.uFog.value.set(lerp(A[8],B[8],k)*.0011+this.brume*.011+p*.002,.018,-24,this.brume*.35);
     // soleil : lever 6 h est, coucher 20 h 30 ouest
     const a=(h-6)/14.6*Math.PI,s=this.m.uniforms.uSol.value;s.set(Math.cos(a)*.95,Math.sin(a)*.86,.42).normalize();const jour=h>5.7&&h<20.9;this.m.uniforms.uJ.value=jour?1:0;
     const L=U.uSun.value;if(jour){L.copy(s);if(L.y<.05){L.y=.05;L.normalize();}}else{const m=((h+24-20.9)%24)/8.8*Math.PI;L.set(Math.cos(m)*.7,.35+Math.sin(m)*.6,-.5).normalize();}

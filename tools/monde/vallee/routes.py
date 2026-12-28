@@ -114,7 +114,8 @@ def courses(k):
     arc=[(BAR['cx']+62*math.cos(math.radians(a)),BAR['cz']-62*math.sin(math.radians(a))) for a in np.linspace(42,132,14)];b=ch('barrage');crete=lambda x,z,y:max(y,7.) if abs(math.hypot(x-BAR['cx'],z-BAR['cz'])-62)<3.5 and z<200 else y
     pose('crete','La crête du barrage',b[len(b)//3:-3]+[q for q in arc],16,crete)
     pose('gardiens','Le tour des gardiens',ch('sud')[-18:]+[(47,322),(44,338),(56,350),(74,342),(84,331)]+ch('garages')[4:-3]+ch('relais_h')[2:],14)
-    pose('sourds','Le sentier des Sourds',ch('cabane')+ch('guet')[1:],15);an=ch('antenne')[::-1];pose('descente','La descente de l\'antenne',an[6:int(len(an)*.86)],18)
+    pose('sourds','Le sentier des Sourds',ch('cabane')+ch('guet')[1:],15)  # tracé retouché dans vallee_routes.json : il contourne la cabane par l'est, points [[243.5, 13.04, 123], [247.5, 13, 131.5], [250.5, 16.82, 139.5]]
+    an=ch('antenne')[::-1];pose('descente','La descente de l\'antenne',an[6:int(len(an)*.86)],18)
 if __name__=='__main__':
     k=Pack('vallee_routes');terrain_occ(k,-440,-440,440,440,8);surprises(k);mobilier(k);cascade(k);courses(k)
     x=[e for e in k.ents if e['k']=='eclat'];print('  éclats',len(x));fusion_=fusion;import outils;outils.fusion=lambda b:fusion_(b,170.);livrer(k,512)

@@ -90,7 +90,10 @@ export class Ground{
      if(t==1){a=smoothstep(.09,0.,abs(r-.88))+smoothstep(1.,0.,r)*.12;}
      if(t==4){float g=atan(q.x,-q.y)/6.2831+.5;a=smoothstep(.1,.02,abs(r-.86))*(g<vb.z?1.:.2);}
      if(t==5){a=smoothstep(.09,0.,abs(r-vb.z))*(1.-vb.z)*1.5+smoothstep(vb.z,vb.z-.5,r)*step(r,vb.z)*.25*(1.-vb.z);}
-     if(t==6){float n=fract(sin(dot(floor(q*7.),vec2(12.9,78.2)))*43758.5);float k=smoothstep(1.,.2,r+n*.35)*vc.a;float cr=smoothstep(.06,.0,abs(fract(atan(q.x,q.y)*1.6+n*.25)-.5)*r)*.5;gl_FragColor=vec4(0.,0.,0.,k*.55+cr*k);return;}
+     if(t==6){float g=atan(q.x,q.y);float w=r+.07*sin(g*5.+vb.x*9.)+.05*sin(g*11.+1.3+vb.x*4.);if(w>1.){gl_FragColor=vec4(0.);return;}
+      vec2 u=q*mix(5.2,2.6,smoothstep(0.,1.,r))+vb.x*7.;vec2 ip=floor(u),fp=fract(u);float f1=9.,f2=9.;float id=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(float(i),float(j));vec2 s=ip+o;vec2 h=fract(sin(vec2(dot(s,vec2(127.1,311.7)),dot(s,vec2(269.5,183.3))))*43758.5);float d=length(o+h-fp);if(d<f1){f2=f1;f1=d;id=h.x;}else if(d<f2)f2=d;}
+      float e=f2-f1;float lw=mix(.13,.015,smoothstep(.05,1.,w));float cr=smoothstep(lw,lw*.3,e)*smoothstep(1.,.55,w+id*.3);float cre=smoothstep(.36,.0,w);float pl=(id-.5)*.22*smoothstep(.75,.2,w);
+      float k=clamp(cr*.8+cre*.42+max(pl,0.)+smoothstep(1.,.2,w)*.1,0.,.9)*vc.a;float lu=(smoothstep(lw*2.2,lw,e)*(1.-cr)*smoothstep(.8,.3,w)*.12+max(-pl,0.)*.35)*vc.a;gl_FragColor=vec4(vec3(.62,.58,.5)*lu,k);return;}
      a*=vc.a;gl_FragColor=vec4(vc.rgb*a,0.);}`});
     this.mesh=new THREE.Mesh(g,m);this.mesh.frustumCulled=false;this.mesh.renderOrder=3;this.n=0;this.g=g;}
   begin(){this.n=0;}

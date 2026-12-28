@@ -1,0 +1,2 @@
+// node test/carte.js [N] : peint la carte finale depuis le vrai monde → assets/ui/carte.webp (à refaire quand le relief ou les lots changent)
+const L=require('./lib.js'),fs=require('fs');(async()=>{const g=await L.start({w:640,h:360,q:'x',pret:'window.__ko||window.__pret'});const d=await g.p.evaluate(n=>__peint(__M,n).toDataURL('image/webp',.86),+(process.argv[2]||1792));fs.writeFileSync(require('path').join(__dirname,'../assets/ui/carte.webp'),Buffer.from(d.split(',')[1],'base64'));console.log('carte',d.length*.75|0,g.ko()||'ok');await g.end();})();

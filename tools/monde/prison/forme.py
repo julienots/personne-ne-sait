@@ -126,6 +126,7 @@ def sans_couture(v,ouv):
     d=lambda u,o:abs((u-o['u']+v.L/2)%v.L-v.L/2)-o['w']/2-.3
     if not v.ferme or not ouv or all(d(0,o)>0 for o in ouv): return v,ouv
     i=max(range(len(v.t)),key=lambda i:min(d(v.u[i],o) for o in ouv));w=Voie(np.roll(v.p[:-1],-i,axis=0),True);return w,[dict(o,u=(o['u']-v.u[i])%v.L) for o in ouv]
+FIN=dict(ext='gros',int='petit')     # pièces trop fines pour la carte de lumière : éclairées par sommet
 def tris(p):
     o=[]
     for q in ([p] if p.geom_type=='Polygon' else getattr(p,'geoms',[])):
@@ -187,7 +188,7 @@ class K(Pack):
             # orientation : vérifier la première face
             if A:
                 A_=np.array(A);N_=np.array(nn);fn=np.cross(A_[1::3]-A_[::3],A_[2::3]-A_[::3]);fl_=(fn*N_[::3]).sum(1)<0
-                A3=A_.reshape(-1,3,3);A3[fl_]=A3[fl_][:,::-1];k.tri(lt,A3.reshape(-1,3),N_,rc*.92,CONC)
+                A3=A_.reshape(-1,3,3);A3[fl_]=A3[fl_][:,::-1];k.tri(FIN.get(lt,lt),A3.reshape(-1,3),N_,rc*.92,CONC)
             if o['cadre']:
                 w=.13 if o['w']>1 else .09;ring=f.buffer(w,join_style=2,mitre_limit=2).difference(f.buffer(.001)).intersection(rect(f.bounds[0]-1,z0+(0 if o['zb']<=.02 else -9),f.bounds[2]+1,z1-.02))
                 for sty,s,lot,cc in ((e,1,le,o['cadre']),(i,-1,li,o['c2'])):
@@ -200,7 +201,7 @@ class K(Pack):
                         T=tris(g)
                         for a in range(0,len(T),3):
                             for q in (T[a:a+3][::-1] if s<0 else T[a:a+3]): u_=min(max(q[0],v.u[j]),v.u[j+1]);pos.append((*v.P(u_,off,j),q[1]));nor.append((*(v.N(u_,j)*s),0))
-                    k.tri(lot,pos,nor,c,METAL)
+                    k.tri(FIN.get(lot,lot),pos,nor,c,METAL)
                     ex=f.buffer(w,join_style=2,mitre_limit=2);pq=list(orient(ex).exterior.coords)[:-1];pos=[];nor=[]
                     for a in range(len(pq)):
                         q0,q1=pq[a],pq[(a+1)%len(pq)]
@@ -213,7 +214,7 @@ class K(Pack):
                         w4=[(*a0,q0[1]),(*b0,q0[1]),(*b1,q1[1]),(*a1,q1[1])];fn=np.cross(np.array(w4[1])-w4[0],np.array(w4[2])-w4[0])
                         if fn@np.array(n)<0: w4=w4[::-1]
                         pos+=[w4[m] for m in(0,1,2,0,2,3)];nor+=[n]*6
-                    k.tri(lot,pos,nor,c*1.1,METAL)
+                    k.tri(FIN.get(lot,lot),pos,nor,c*1.1,METAL)
             zb,zt=o['zb']+z0,o['zt']+z0
             if o['barre']:
                 n=max(2,round(o['w']/.2));c=o['barre'] if isinstance(o['barre'],str) else DRK
@@ -302,6 +303,7 @@ class K(Pack):
             elif r1<1e-4: k.tri(lot,np.stack([q[0],q[1],q[2]],1).reshape(-1,3),np.stack([w[0],w[1],w[2]],1).reshape(-1,3),c,lay,emit)
             else: k.quads(lot,*q,*w,cc,cc,cc,cc,lay,emit)
     def tige(k,lot,pts,r,c=STL,m=5,lay=METAL,ferme=False,emit=0,bouts=False):
+        if np.max(r)<.2: lot=FIN.get(lot,lot)
         p=np.array(pts,float);N=len(p);R=[];NR=[];t0=None
         for i in range(N):
             a=p[i-1] if i>0 or ferme else p[i];b=p[(i+1)%N] if i<N-1 or ferme else p[i];t=(b-a);t/=np.linalg.norm(t)
@@ -441,7 +443,7 @@ class K(Pack):
         p=L()
         if n=='applique': p.box(.3,.06,.2,0,-.03,-.1,PETD,b=0);p.lathe([(0,-.13),(.1,-.09),(.13,.02),(.13,.04)],0,-.15,0,'#ffd9a4',n=14,emit=1);p.lathe([(.2,.03),(.13,.11),(0,.14)],0,-.15,0,PETD,n=14)
         if n=='neon': p.box(1.4,.22,.07,0,0,-.07,PETD,b=.02);p.box(1.28,.045,.04,0,-.05,-.105,'#e4fbff',b=0,emit=1);p.box(1.28,.045,.04,0,.05,-.105,'#e4fbff',b=0,emit=1)
-        if n=='cloche': p.lathe([(.36,.0),(.3,.08),(.12,.22),(0,.26)],0,0,0,PETD,n=20);_int(p,[(.355,0),(.12,.17),(0,.17)],20,CRM);p.lathe([(0,-.04),(.09,.03),(.06,.13)],0,0,0,'#ffe2b8',n=12,emit=1)
+        if n=='cloche': p.lathe([(.36,.0),(.3,.08),(.12,.22),(0,.26)],0,0,0,PETD,n=16);_int(p,[(.355,0),(.12,.17),(0,.17)],16,CRM);p.lathe([(0,-.04),(.09,.03),(.06,.13)],0,0,0,'#ffe2b8',n=12,emit=1)
         if n=='lit_c':
             for x in(-.94,.94): p.box(.06,.86,.62 if x<0 else .5,x,0,0,PETD)
             p.box(1.9,.86,.09,0,0,.32,PET);p.box(1.86,.82,.15,0,0,.41,CRM,CLOTH,b=.05);p.box(.38,.6,.12,-.7,0,.55,WHT,CLOTH,b=.05)

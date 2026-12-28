@@ -17,7 +17,8 @@ def construire():
         for y in(-46,-54): o.append(O(U(s*gx,y),1.2,1.4,3.2,'plein',PETL,barre=1))
         k.mur_v(v,0,H1-.3,.5,o,ext(H1-.3,CRMD,PETD,OCR,1.4,BRICK if 0 else CONC),(ia if n==0 else ie)(H1-.3),haut=False)
         k.dalle(F.buffer(-.1).difference(T0),-.02,0,'#8d8468' if n else '#74867e',CHECK if n else TILE,le='int',dessous=False,chant=False)
-    # porche : colonnes, soffite
+    # porche : sol sous la voûte (l'enceinte s'arrête à l'emprise), colonnes, soffite
+    so=S.union(disque(cx,cy,cr)).buffer(.06).difference(W.buffer(-.1)).difference(E.buffer(-.1)).difference(T0);k.dalle(so,-.05,-.012,'#8b8f80',CONC,le='ext',dessous=False,chant=False,dec=[(rect(-3.1,-70,3.1,-30),'#4a5254',CONC),(rect(-3.3,-70,3.3,-30),CRM,CONC)])
     for a in(47,133,18,162): x,y=pol(6.9,a,cx,cy);k.tour('ext',[(.62,0),(.62,.4),(.42,.6),(.38,3.9),(.55,4.4),(.7,4.7)],x,y,0,PIE,CONC,14);k.cyl(x,y,.42,0,H1-.3)
     for y in(-44.5,-50.5,-55.5): k.suspension(0,y,H1-.3,150,SOD,.7,g=1.3,nuit=1)
     for s in(-1,1): k.enseigne(Voie([(s*gx,-60),(s*gx,-40)] if s<0 else [(s*gx,-40),(s*gx,-60)]),1,0,'REGARDE DEVANT TOI',15.4 if s<0 else 4.6,3.85,.38,PETD,'ext') if 0 else None

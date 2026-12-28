@@ -1,0 +1,7 @@
+// node test/neuf.js W H nom : première partie réelle, du logo jusqu'à la sortie de cellule
+const L=require('./lib.js');const S='/tmp/claude-0/s/695267905587/scratchpad/';const W=+(process.argv[2]||844),H=+(process.argv[3]||390),N=process.argv[4]||'neuf';
+(async()=>{const g=await L.start({w:W,h:H,q:'x',pret:'true'});const{p}=g;let k=0;const T0=Date.now();const sh=async n=>{await p.screenshot({path:S+N+'_'+k+'.png'});console.log(k++,n,((Date.now()-T0)/1000).toFixed(1));};const w=ms=>p.waitForTimeout(ms);
+await w(900);await sh('logo');await p.waitForFunction(()=>{const l=document.querySelector('#load');return l&&getComputedStyle(l).opacity>.9&&!document.querySelector('#load .bt')},null,{timeout:15000}).catch(()=>{});await sh('chargement');
+await p.waitForSelector('#load .bt',{timeout:70000});await sh('pret');await p.evaluate(()=>{const G=__M.gfx;G.auto=false;G.setQ(0);G.scale=.35;G.size(innerWidth,innerHeight);});await p.click('#load .bt');await p.waitForSelector('#title');await w(900);await sh('titre');
+await p.locator('#title .bt').first().click();for(let i=0;i<7;i++){await w(2600);await sh('intro '+await p.evaluate(()=>[__M.P.st,!!__app.scn,__M.fige,document.querySelector('#dial')?.innerText?.slice(0,80)].join('|')));await p.mouse.click(W/2,H*.55);}
+console.log(g.ko()||'aucune erreur');await g.end();})().catch(e=>{console.log('ECHEC',e.message.slice(0,500));process.exit(1);});

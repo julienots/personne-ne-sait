@@ -19,7 +19,9 @@ export class Vie{
   // ---- mise en place
   peuple(ents,terrain){const by=this.spots;for(const e of ents){if(e.k==='spot'){(by[e.type]||(by[e.type]=[])).push(e);}else if(e.k==='patrouille')this.patr.push(e);}
     const lits=by.lit||[],tb=by.table||[],tv=by.travail||[],co=by.cour||[];const nd=Math.min(38,Math.max(0,lits.length-1)),autres=lits.filter(l=>!/417/.test(l.id||'')&&!/417/.test(l.cellule||''));
-    for(let i=0;i<nd;i++){const l=autres[i%autres.length];const fig=pick(['detenu_a','detenu_b','detenu_c']);const r=new Pnj(this,{fig,type:'detenu',role:'detenu',var:PEAUX[i%5],voix:i%2?'louis':'milo',lieux:{lit:l,cellule:l,table:tb[i%Math.max(1,tb.length)],travail:tv[i%Math.max(1,tv.length)],cour:co[i%Math.max(1,co.length)]},gi:i,x:l.x,y:l.y,z:l.z,h:(l.yaw||0)*Math.PI/180});this.R.push(r);}
+    // plus de monde que de places : le suivant se tient à côté du premier, tourné vers lui
+    const pl=(L,i)=>{const n=L.length;if(!n)return;const s=L[i%n];if(i<n)return s;for(let k=0;k<12;k++){const a=(i*2.4+k*.52),d=1.25+(k>5?.5:0)+((i/n|0)-1)*.6,x=s.x+Math.sin(a)*d,z=s.z+Math.cos(a)*d,y=this.M.ph.ground(x,z,s.y+.3,.25,null,.4).y;if(Math.abs(y-s.y)<.25&&this.M.ph.libre(x,z,y+.1,.32,1.7))return{...s,id:s.id+'_'+i,type:'debout',geste:null,assis:0,x,y,z,yaw:(a/Math.PI*180+180)%360};}return null;};
+    for(let i=0;i<nd;i++){const l=autres[i%autres.length];const fig=pick(['detenu_a','detenu_b','detenu_c']);const r=new Pnj(this,{fig,type:'detenu',role:'detenu',var:PEAUX[i%5],voix:i%2?'louis':'milo',lieux:{lit:l,cellule:l,table:tb[i%Math.max(1,tb.length)],travail:pl(tv,i)||pl(co,i)||l,cour:pl(co,i)||l},gi:i,x:l.x,y:l.y,z:l.z,h:(l.yaw||0)*Math.PI/180});this.R.push(r);}
     const per=(id,fig,L,o={})=>{const s=L.lit||L.jour;if(!s)return;const r=new Pnj(this,{nom:id,fig,type:'detenu',role:'detenu',voix:id,lieux:L,gi:90,x:s.x,y:s.y,z:s.z,h:(s.yaw||0)*Math.PI/180,...o});this.R.push(r);return r;};const sp=(t,i=0)=>(by[t]||[])[i];
     per('basile','basile',{jour:sp('basile'),lit:autres[nd%autres.length],table:tb[tb.length-1]},{geste:'sit_idle'});per('nour','nour',{jour:sp('boutique'),table:tb[tb.length-2]},{geste:'fix_kneel',nuitAussi:1});
     per('louis','louis',{jour:sp('bras_de_fer'),lit:autres[(nd+1)%autres.length],table:tb[tb.length-3]},{geste:'sit_idle',hp:200});per('milo','milo',{jour:co[2]||sp('cour'),lit:autres[(nd+2)%autres.length],table:tb[tb.length-4]},{geste:'idle_fold'});per('emeri','emeri',{jour:sp('infirmerie')},{geste:'idle_phone',role:'medecin',nuitAussi:1});
@@ -65,7 +67,7 @@ export class Vie{
     // détenus, village, personnages
     if(r.temoin)r.temoin=0;const q=this.voulu(r);if(!q){if(r.role==='village'){r.mort_=1;}return;}
     if(r.ql!==q){r.ql=q;if(r.assis){r.assis=false;}r.la=0;r.act=null;r.f.libre(.3);}
-    if(r.la||r.va(dt,q,r.role==='village'?1.2:1.5,.5)){if(!r.la||!r.act){r.la=1;const a=r.nom&&q===r.lieux.jour?r.geste:r.role==='village'?pick(['idle_talk','sweep','idle_fold','sit_idle']):null;const L=a?[a]:GESTES[r.acti||'libre'];let g=L[(r.gi+((r.acti||'').length))%L.length];if(q.assis||/table/.test(q.type))g=pick(['sit_idle','eat','sit_talk']);if(q.type==='lit'&&r.acti!=='lit')g='sit_idle';if(q.type==='cour'&&q.geste)g=q.geste;r.act=g;r.f.play(g,{fade:.35,at:Math.random(),once:false});r.x=q.x;r.y=q.y;r.z=q.z;r.h=(q.yaw||0)*Math.PI/180;r.assis=/sit|eat|sleep|cards|push_up|lift/.test(g);}r.v=0;}
+    if(r.la||r.va(dt,q,r.role==='village'?1.2:1.5,.5)){if(!r.la||!r.act){r.la=1;const a=r.nom&&q===r.lieux.jour?r.geste:r.role==='village'?pick(['idle_talk','sweep','idle_fold','sit_idle']):null;const L=a?[a]:GESTES[r.acti||'libre'];let g=L[(r.gi+((r.acti||'').length))%L.length];if(q.type==='debout')g=pick(['idle_talk','idle_fold','argue','idle_talk','smoke_break']);if(q.assis||/table/.test(q.type))g=pick(['sit_idle','eat','sit_talk']);if(q.type==='lit'&&r.acti!=='lit')g='sit_idle';if(q.type==='cour'&&q.geste)g=q.geste;r.act=g;r.f.play(g,{fade:.35,at:Math.random(),once:false});r.x=q.x;r.y=q.y;r.z=q.z;r.h=(q.yaw||0)*Math.PI/180;r.assis=/sit|eat|sleep|cards|push_up|lift/.test(g);}r.v=0;}
     if(r.bk<0){r.bk=rnd(12,34);if(r.d<11&&r.acti!=='lit'){if(!r.assis||/sit/.test(r.act))r.dit(r.role==='village'?'village':'detenu',.55,14);}}
     if(r.role==='detenu'&&r.fan&&P.cap&&this.niv&&r.d<14&&!r.assis){r.tourneVers(hd(r,P),dt);}
     if(r.role==='village'&&P.cap&&r.d<11&&r.voit(P)){r.etat('peur',8);r.dit('village',.8);this.monte(.4,P);}}
@@ -115,8 +117,8 @@ export class Vie{
   // ---- boucle
   maj(dt,i){const M=this.M,P=M.P;for(const k in this.tc)this.tc[k]-=dt;if(M.vieOff)return;this.vuT+=dt;this.sourd=0;
     // présence : les plus proches ont un corps
-    this.tpr-=dt;if(this.tpr<=0){this.tpr=.25;const max=[12,16,21,26][M.gfx.q]??20,c=M.gfx.cam.position;for(const r of this.R){r.d3=Math.hypot(r.x-P.x,(r.y-P.y)*1.6,r.z-P.z);}
-      for(const r of this.R)if(!r.f)this.virtuel(r,.25);const L=[...this.R].sort((a,b)=>a.d3-(a.f?6:0)-(b.d3-(b.f?6:0)));let n=0;for(const r of L){const R=r.f?72:62;const vaut=r.d3<R&&n<max&&!(r.role==='village'&&!this.voulu(r))&&!r.exclu;if(vaut){n++;if(!r.f){if(this.incT>0&&r.d3>10)continue;this.incT=2;r.incarne();}}else if(r.f&&r.st!=='tenu'){r.desincarne();if(r.st!=='ko'){if(r.renfort){r.mort=1;}r.st='vie';}}}this.R=this.R.filter(r=>!r.mort);this.pres=this.R.filter(r=>r.f);}
+    this.tpr-=dt;if(this.tpr<=0){this.tpr=.25;const max=[12,16,21,26][M.gfx.q]??20,c=M.gfx.cam.position;for(const r of this.R){r.d3=Math.hypot(r.x-P.x,(r.y-P.y)*1.6,r.z-P.z);r.d4=r.d3-(r.f?6:0)-(r.role==='detenu'?9:0)+(r.y<-3!==P.y<-3&&!r.renfort?45:0);}
+      for(const r of this.R)if(!r.f)this.virtuel(r,.25);const L=[...this.R].sort((a,b)=>a.d4-b.d4);let n=0;for(const r of L){const R=r.f?72:62;const vaut=r.d3<R&&r.d4<R&&n<max&&!(r.role==='village'&&!this.voulu(r))&&!r.exclu;if(vaut){n++;if(!r.f){if(this.incT>0&&r.d3>10)continue;this.incT=2;r.incarne();}}else if(r.f&&r.st!=='tenu'){r.desincarne();if(r.st!=='ko'){if(r.renfort){r.mort=1;}r.st='vie';}}}this.R=this.R.filter(r=>!r.mort);this.pres=this.R.filter(r=>r.f);}
     this.incT=(this.incT||0)-1;
     for(const r of this.pres){r.d=Math.hypot(r.x-P.x,r.z-P.z);if(Math.abs(r.y-P.y)>6)r.d=Math.max(r.d,Math.abs(r.y-P.y));}
     this.nav.maj(M.gfx.q>1?1.8:1.1);const dj=M.ciel.h;for(const r of[...this.pres]){if(!r.f)continue;const loin=r.d>34&&r.st==='vie';if(loin){r.ac=(r.ac||0)+dt;if(r.ac<.066)continue;const D=r.ac;r.ac=0;r.maj(D,dj);}else r.maj(dt,dj);}
@@ -126,6 +128,8 @@ export class Vie{
     for(let k=this.drones.length-1;k>=0;k--){const d=this.drones[k];d.maj(dt);if(d.fini){this.drones.splice(k,1);d.retire();}}if(this.helico){this.helico.maj(dt);if(this.helico.fini){this.helico.retire();this.helico=null;this.hx=70;}}else if(this.hx>0)this.hx-=dt;
     this.nk=this.pres.filter(r=>r.role==='garde'&&(r.st==='chasse'||r.st==='combat')).length;}
   // habitant sans corps : avance à vol d'oiseau, la nuit rentre chez lui
+  /** l'heure a sauté (sommeil, voyage) : tout le monde est déjà à sa place */
+  saut(){for(const r of this.R)if(!r.f&&!r.ronde&&r.st==='vie'){const q=this.voulu(r);if(q){r.ql=q;r.act=null;r.vt_=0;this.place(r);}}this.tpr=0;}
   virtuel(r,dt){if(r.st==='ko'){r.t-=dt;if(r.t<=0){r.st='vie';r.hp=r.hpM;}return;}if(r.ronde){const p=r.ronde.pts,q=p[r.ir],d=Math.hypot(q[0]-r.x,q[2]-r.z),v=1.3*dt;if(d<v+.3){r.x=q[0];r.y=q[1];r.z=q[2];r.ir+=r.sens;if(r.ir>=p.length||r.ir<0){r.sens*=-1;r.ir=clamp(r.ir+2*r.sens,0,p.length-1);}}else{r.h=Math.atan2(q[0]-r.x,q[2]-r.z);r.x+=(q[0]-r.x)/d*v;r.y+=(q[1]-r.y)/d*v;r.z+=(q[2]-r.z)/d*v;}return;}
     const q=this.voulu(r);if(!q)return;if(r.ql!==q){const d=h2(r,q);r.la=0;if(d>1){r.vt_=(r.vt_||0)+dt*2.2;if(r.vt_>=d||r.vt_>50){r.vt_=0;r.ql=q;r.act=null;this.place(r);}}else{r.ql=q;r.act=null;this.place(r);}}else if(!r.la)this.place(r);}
 }

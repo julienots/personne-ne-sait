@@ -1,402 +1,156 @@
-{
- "idle": {
-  "duration": 2.5,
-  "loop": true
- },
- "idle_talk": {
-  "duration": 2.933,
-  "loop": true
- },
- "idle_torch": {
-  "duration": 1.267,
-  "loop": true
- },
- "idle_fold": {
-  "duration": 2.5,
-  "loop": true
- },
- "idle_no": {
-  "duration": 2.5,
-  "loop": true
- },
- "idle_yes": {
-  "duration": 2.5,
-  "loop": true
- },
- "idle_phone": {
-  "duration": 2.933,
-  "loop": true
- },
- "idle_rail": {
-  "duration": 2.5,
-  "loop": true
- },
- "walk": {
-  "duration": 1.333,
-  "loop": true,
-  "foot_speed_mps": 1.02
- },
- "walk_formal": {
-  "duration": 1.333,
-  "loop": true,
-  "foot_speed_mps": 1.03
- },
- "jog": {
-  "duration": 0.933,
-  "loop": true,
-  "foot_speed_mps": 5.9
- },
- "sprint": {
-  "duration": 0.667,
-  "loop": true,
-  "foot_speed_mps": 8.9
- },
- "crouch_idle": {
-  "duration": 2.933,
-  "loop": true
- },
- "crouch_walk": {
-  "duration": 2.0,
-  "loop": true,
-  "foot_speed_mps": 0.7
- },
- "push": {
-  "duration": 2.667,
-  "loop": true,
-  "foot_speed_mps": 0.36
- },
- "roll": {
-  "duration": 1.467,
-  "loop": false
- },
- "jab": {
-  "duration": 0.867,
-  "loop": false,
-  "hit_time": 0.2
- },
- "cross": {
-  "duration": 1.0,
-  "loop": false,
-  "hit_time": 0.3
- },
- "hook": {
-  "duration": 0.467,
-  "loop": false,
-  "hit_time": 0.267
- },
- "melee_hook": {
-  "duration": 0.467,
-  "loop": false,
-  "hit_time": 0.267
- },
- "punch_enter": {
-  "duration": 0.867,
-  "loop": false
- },
- "hit_chest": {
-  "duration": 0.333,
-  "loop": false
- },
- "hit_head": {
-  "duration": 0.433,
-  "loop": false
- },
- "knockback": {
-  "duration": 0.833,
-  "loop": false
- },
- "death": {
-  "duration": 2.4,
-  "loop": false
- },
- "get_up": {
-  "duration": 1.533,
-  "loop": false
- },
- "sit_idle": {
-  "duration": 1.667,
-  "loop": true
- },
- "sit_talk": {
-  "duration": 2.933,
-  "loop": true
- },
- "sit_enter": {
-  "duration": 1.3,
-  "loop": false
- },
- "sit_exit": {
-  "duration": 1.033,
-  "loop": false
- },
- "spell_enter": {
-  "duration": 0.533,
-  "loop": false
- },
- "spell_idle": {
-  "duration": 2.1,
-  "loop": true
- },
- "spell_shoot": {
-  "duration": 0.5,
-  "loop": false,
-  "hit_time": 0.13
- },
- "spell_exit": {
-  "duration": 0.433,
-  "loop": false
- },
- "throw": {
-  "duration": 1.333,
-  "loop": false,
-  "hit_time": 0.4
- },
- "interact": {
-  "duration": 2.0,
-  "loop": false,
-  "hit_time": 0.733
- },
- "pickup": {
-  "duration": 0.833,
-  "loop": false
- },
- "eat": {
-  "duration": 1.333,
-  "loop": false
- },
- "fix_kneel": {
-  "duration": 5.2,
-  "loop": true
- },
- "jump_start": {
-  "duration": 1.333,
-  "loop": false
- },
- "jump_loop": {
-  "duration": 2.5,
-  "loop": true
- },
- "jump_land": {
-  "duration": 1.267,
-  "loop": false
- },
- "slide_start": {
-  "duration": 0.833,
-  "loop": false
- },
- "slide_loop": {
-  "duration": 2.0,
-  "loop": true
- },
- "slide_exit": {
-  "duration": 0.5,
-  "loop": false
- },
- "shield_idle": {
-  "duration": 2.5,
-  "loop": true
- },
- "shield_bash": {
-  "duration": 0.833,
-  "loop": false,
-  "hit_time": 0.27
- },
- "shield_break": {
-  "duration": 1.067,
-  "loop": false
- },
- "sword_a": {
-  "duration": 0.433,
-  "loop": false,
-  "root_motion": [
-   0.0,
-   0.0,
-   0.825
-  ],
-  "hit_time": 0.233
- },
- "sword_b": {
-  "duration": 0.533,
-  "loop": false,
-  "root_motion": [
-   0.0,
-   0.0,
-   -0.053
-  ],
-  "hit_time": 0.233
- },
- "sword_c": {
-  "duration": 2.0,
-  "loop": false,
-  "root_motion": [
-   0.0,
-   0.0,
-   1.556
-  ],
-  "hit_time": 0.567
- },
- "climb": {
-  "duration": 0.667,
-  "loop": false,
-  "root_motion": [
-   0.0,
-   1.0,
-   1.676
-  ]
- },
- "zombie_idle": {
-  "duration": 1.333,
-  "loop": true
- },
- "dance": {
-  "duration": 1.0,
-  "loop": true
- },
- "chest_open": {
-  "duration": 1.367,
-  "loop": false
- },
- "carry_walk": {
-  "duration": 2.0,
-  "loop": true,
-  "foot_speed_mps": 0.61
- },
- "ninja_land": {
-  "duration": 1.267,
-  "loop": false
- },
- "pullup_hang": {
-  "duration": 2.6,
-  "loop": true,
-  "bar": [
-   2.45,
-   0.0
-  ],
-  "for_char": "ilan"
- },
- "pullup": {
-  "duration": 1.2,
-  "loop": false,
-  "rep_top": 0.6,
-  "bar": [
-   2.45,
-   0.0
-  ],
-  "for_char": "ilan"
- },
- "muscleup": {
-  "duration": 1.4,
-  "loop": false,
-  "bar": [
-   2.45,
-   0.0
-  ],
-  "for_char": "ilan"
- },
- "arm_neutral": {
-  "duration": 1.0,
-  "loop": true,
-  "table": 0.765,
-  "seat": 0.47,
-  "facing_distance": 1.36,
-  "for_char": "ilan"
- },
- "arm_win": {
-  "duration": 1.0,
-  "loop": true,
-  "table": 0.765,
-  "seat": 0.47,
-  "facing_distance": 1.36,
-  "for_char": "ilan"
- },
- "arm_lose": {
-  "duration": 1.0,
-  "loop": true,
-  "table": 0.765,
-  "seat": 0.47,
-  "facing_distance": 1.36,
-  "for_char": "ilan"
- },
- "arm_neutral_louis": {
-  "duration": 1.0,
-  "loop": true,
-  "table": 0.765,
-  "seat": 0.47,
-  "facing_distance": 1.36,
-  "for_char": "louis"
- },
- "arm_win_louis": {
-  "duration": 1.0,
-  "loop": true,
-  "table": 0.765,
-  "seat": 0.47,
-  "facing_distance": 1.36,
-  "for_char": "louis"
- },
- "arm_lose_louis": {
-  "duration": 1.0,
-  "loop": true,
-  "table": 0.765,
-  "seat": 0.47,
-  "facing_distance": 1.36,
-  "for_char": "louis"
- },
- "choke_attacker": {
-  "duration": 1.6,
-  "loop": false,
-  "partner_offset": [
-   0,
-   0,
-   0.55
-  ],
-  "lock_time": 0.2,
-  "release_time": 1.05
- },
- "choke_victim": {
-  "duration": 1.6,
-  "loop": false,
-  "partner_offset": [
-   0,
-   0,
-   -0.55
-  ],
-  "ends_like": "death"
- },
- "smash": {
-  "duration": 0.8,
-  "loop": false,
-  "hit_time": 0.36
- },
- "cower": {
-  "duration": 2.0,
-  "loop": true
- },
- "hands_up": {
-  "duration": 2.0,
-  "loop": true
- },
- "float_idle": {
-  "duration": 4.0,
-  "loop": true,
-  "floor_offset": 0.0
- },
- "lean_wall": {
-  "duration": 3.0,
-  "loop": true,
-  "wall_z": -0.21
- },
- "guard_radio": {
-  "duration": 3.0,
-  "loop": true,
-  "hand": "right hand on the left shoulder radio"
- },
- "power_burst": {
-  "duration": 1.2,
-  "loop": false,
-  "hit_time": 0.48
- },
- "look_around": {
-  "duration": 2.5,
-  "loop": false
- }
-}
+{"idle":{"duration":2.5,"loop":true},
+"idle_talk":{"duration":2.933,"loop":true},
+"idle_torch":{"duration":1.267,"loop":true},
+"idle_fold":{"duration":2.5,"loop":true},
+"idle_no":{"duration":2.5,"loop":true},
+"idle_yes":{"duration":2.5,"loop":true},
+"idle_phone":{"duration":2.933,"loop":true},
+"idle_rail":{"duration":2.5,"loop":true},
+"walk":{"duration":1.333,"loop":true,"foot_speed_mps":1.02,"contact_l":0.975},
+"walk_formal":{"duration":1.333,"loop":true,"foot_speed_mps":1.03,"contact_l":0.975},
+"jog":{"duration":0.933,"loop":true,"foot_speed_mps":5.9,"contact_l":0.071},
+"sprint":{"duration":0.667,"loop":true,"foot_speed_mps":8.9,"contact_l":0.0},
+"crouch_idle":{"duration":2.933,"loop":true},
+"crouch_walk":{"duration":2.0,"loop":true,"foot_speed_mps":0.7,"contact_l":0.967},
+"push":{"duration":2.667,"loop":true,"foot_speed_mps":0.36,"contact_l":0.912},
+"roll":{"duration":1.467,"loop":false},
+"jab":{"duration":0.867,"loop":false,"hit_time":0.2},
+"cross":{"duration":1.0,"loop":false,"hit_time":0.3},
+"hook":{"duration":0.467,"loop":false,"hit_time":0.267},
+"melee_hook":{"duration":0.467,"loop":false,"hit_time":0.267},
+"punch_enter":{"duration":0.867,"loop":false},
+"hit_chest":{"duration":0.333,"loop":false},
+"hit_head":{"duration":0.433,"loop":false},
+"knockback":{"duration":0.833,"loop":false},
+"death":{"duration":2.4,"loop":false},
+"get_up":{"duration":1.533,"loop":false},
+"sit_idle":{"duration":1.667,"loop":true},
+"sit_talk":{"duration":2.933,"loop":true},
+"sit_enter":{"duration":1.3,"loop":false},
+"sit_exit":{"duration":1.033,"loop":false},
+"spell_enter":{"duration":0.533,"loop":false},
+"spell_idle":{"duration":2.1,"loop":true},
+"spell_shoot":{"duration":0.5,"loop":false,"hit_time":0.13},
+"spell_exit":{"duration":0.433,"loop":false},
+"throw":{"duration":1.333,"loop":false,"hit_time":0.4},
+"interact":{"duration":2.0,"loop":false,"hit_time":0.733},
+"pickup":{"duration":0.833,"loop":false},
+"eat":{"duration":1.333,"loop":false},
+"fix_kneel":{"duration":5.2,"loop":true},
+"jump_start":{"duration":1.333,"loop":false},
+"jump_loop":{"duration":2.5,"loop":true},
+"jump_land":{"duration":1.267,"loop":false},
+"slide_start":{"duration":0.833,"loop":false},
+"slide_loop":{"duration":2.0,"loop":true},
+"slide_exit":{"duration":0.5,"loop":false},
+"shield_idle":{"duration":2.5,"loop":true},
+"shield_bash":{"duration":0.833,"loop":false,"hit_time":0.27},
+"shield_break":{"duration":1.067,"loop":false},
+"sword_a":{"duration":0.433,"loop":false,"root_motion":[0.0,0.0,0.825],"hit_time":0.233},
+"sword_b":{"duration":0.533,"loop":false,"root_motion":[0.0,0.0,-0.053],"hit_time":0.233},
+"sword_c":{"duration":2.0,"loop":false,"root_motion":[0.0,0.0,1.556],"hit_time":0.567},
+"climb":{"duration":0.667,"loop":false,"root_motion":[0.0,1.0,1.676]},
+"zombie_idle":{"duration":1.333,"loop":true},
+"dance":{"duration":1.0,"loop":true},
+"chest_open":{"duration":1.367,"loop":false},
+"carry_walk":{"duration":2.0,"loop":true,"foot_speed_mps":0.61,"contact_l":0.983},
+"ninja_land":{"duration":1.267,"loop":false},
+"pullup_hang":{"duration":2.6,"loop":true,"bar":[2.45,0.0],"for_char":"ilan"},
+"pullup":{"duration":1.2,"loop":false,"rep_top":0.6,"bar":[2.45,0.0],"for_char":"ilan"},
+"muscleup":{"duration":1.4,"loop":false,"bar":[2.45,0.0],"for_char":"ilan"},
+"arm_neutral":{"duration":1.0,"loop":true,"table":0.765,"seat":0.47,"facing_distance":1.36,"for_char":"ilan"},
+"arm_win":{"duration":1.0,"loop":true,"table":0.765,"seat":0.47,"facing_distance":1.36,"for_char":"ilan"},
+"arm_lose":{"duration":1.0,"loop":true,"table":0.765,"seat":0.47,"facing_distance":1.36,"for_char":"ilan"},
+"arm_neutral_louis":{"duration":1.0,"loop":true,"table":0.765,"seat":0.47,"facing_distance":1.36,"for_char":"louis"},
+"arm_win_louis":{"duration":1.0,"loop":true,"table":0.765,"seat":0.47,"facing_distance":1.36,"for_char":"louis"},
+"arm_lose_louis":{"duration":1.0,"loop":true,"table":0.765,"seat":0.47,"facing_distance":1.36,"for_char":"louis"},
+"choke_attacker":{"duration":1.6,"loop":false,"partner_offset":[0,0,0.55],"lock_time":0.2,"release_time":1.05},
+"choke_victim":{"duration":1.6,"loop":false,"partner_offset":[0,0,-0.55],"ends_like":"death"},
+"smash":{"duration":0.8,"loop":false,"hit_time":0.36},
+"cower":{"duration":2.0,"loop":true},
+"hands_up":{"duration":2.0,"loop":true},
+"float_idle":{"duration":4.0,"loop":true,"floor_offset":0.0},
+"lean_wall":{"duration":3.0,"loop":true,"wall_z":-0.21},
+"guard_radio":{"duration":3.0,"loop":true,"hand":"right hand on the left shoulder radio"},
+"power_burst":{"duration":1.2,"loop":false,"hit_time":0.48},
+"look_around":{"duration":2.5,"loop":false},
+"run":{"duration":0.65,"loop":true,"foot_speed_mps":6.0,"contact_l":0.0},
+"dash_run":{"duration":0.45,"loop":true,"foot_speed_mps":11.0,"contact_l":0.0},
+"walk_fast":{"duration":0.95,"loop":true,"foot_speed_mps":1.7,"contact_l":0.0},
+"walk_back":{"duration":0.95,"loop":true,"foot_speed_mps":1.4,"contact_l":0.0,"dir":[0,1]},
+"strafe_l":{"duration":0.433,"loop":true,"foot_speed_mps":2.4,"contact_l":0.0,"dir":[1,0]},
+"strafe_r":{"duration":0.433,"loop":true,"foot_speed_mps":2.4,"contact_l":0.0,"dir":[-1,0]},
+"fight_idle":{"duration":1.1,"loop":true},
+"fight_walk":{"duration":0.7,"loop":true,"foot_speed_mps":1.7,"contact_l":0.0},
+"run_start":{"duration":0.35,"loop":false,"ends_phase":0.0,"root_motion":[0.0,0.0,1.05],"root_curve":{"fps":60,"x":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"z":[0.0,0.002,0.01,0.021,0.038,0.06,0.086,0.117,0.152,0.193,0.238,0.288,0.343,0.402,0.467,0.536,0.61,0.688,0.771,0.86,0.952,1.05],"yaw":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},
+"run_stop":{"duration":0.45,"loop":false,"root_motion":[0.0,0.0,1.05],"root_curve":{"fps":60,"x":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"z":[0.0,0.104,0.202,0.294,0.381,0.462,0.537,0.606,0.671,0.729,0.783,0.831,0.874,0.912,0.945,0.973,0.996,1.015,1.03,1.04,1.047,1.05,1.05,1.05,1.05,1.05,1.05,1.05],"yaw":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},
+"turn_180":{"duration":0.45,"loop":false,"ends_phase":0.0,"root_motion":[0.0,0.0,-0.206],"root_curve":{"fps":60,"x":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"z":[0.0,0.093,0.177,0.251,0.315,0.37,0.415,0.451,0.477,0.493,0.5,0.498,0.492,0.48,0.464,0.442,0.416,0.384,0.348,0.306,0.26,0.208,0.152,0.09,0.024,-0.048,-0.124,-0.206],"yaw":[0.0,0.0,0.0,0.0,0.0,1.3,6.2,14.3,25.1,38.0,52.7,68.5,85.0,101.6,117.9,133.3,147.4,159.5,169.3,176.2,179.7,180.0,180.0,180.0,180.0,180.0,180.0,180.0]}},
+"jump_up":{"duration":0.35,"loop":false},
+"air_up":{"duration":1.0,"loop":true},
+"air_down":{"duration":0.7,"loop":true},
+"double_jump":{"duration":0.5,"loop":false},
+"charge":{"duration":1.0,"loop":true},
+"super_up":{"duration":0.8,"loop":true},
+"glide":{"duration":2.4,"loop":true},
+"dive":{"duration":1.0,"loop":true},
+"land_soft":{"duration":0.3,"loop":false},
+"land_run":{"duration":0.3,"loop":false,"ends_phase":0.5},
+"land_hard":{"duration":0.8,"loop":false,"hit_time":0.075},
+"slam_fall":{"duration":0.6,"loop":true},
+"slam_hit":{"duration":0.9,"loop":false,"hit_time":0.05},
+"climb_up":{"duration":0.8,"loop":true,"foot_speed_mps":1.6,"contact_l":0.56,"wall_z":0.38,"dir":[0,1]},
+"climb_down":{"duration":0.8,"loop":true,"foot_speed_mps":1.4,"contact_l":0.56,"wall_z":0.38,"dir":[0,-1]},
+"climb_l":{"duration":0.8,"loop":true,"foot_speed_mps":1.1,"contact_l":0.56,"wall_z":0.38,"dir":[1,0]},
+"climb_r":{"duration":0.8,"loop":true,"foot_speed_mps":1.1,"contact_l":0.56,"wall_z":0.38,"dir":[-1,0]},
+"climb_idle":{"duration":3.2,"loop":true,"wall_z":0.38},
+"climb_jump":{"duration":0.55,"loop":false,"wall_z":0.38,"free":[0.13,0.42],"root_motion":[0.0,2.2,0.0],"root_curve":{"fps":60,"x":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.191,0.415,0.623,0.817,0.996,1.161,1.312,1.449,1.573,1.684,1.783,1.87,1.945,2.009,2.063,2.106,2.14,2.166,2.184,2.194,2.199,2.2,2.2,2.2,2.2,2.2],"z":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"yaw":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},
+"ledge_idle":{"duration":2.8,"loop":true,"wall_z":0.38,"ledge_y":1.98,"ledge":[-0.9,0,0.38,0.9,1.98,1.28]},
+"mantle":{"duration":0.65,"loop":false,"ledge_y":1.35,"wall_z":0.38,"ledge":[-0.9,0,0.38,0.9,1.35,1.7799999999999998],"hands_off":0.4,"root_motion":[0.0,1.35,0.74],"root_curve":{"fps":60,"x":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"y":[0.0,0.0,0.0,0.017,0.054,0.11,0.18,0.262,0.353,0.45,0.55,0.649,0.745,0.835,0.917,0.994,1.061,1.115,1.15,1.176,1.204,1.232,1.259,1.285,1.308,1.327,1.341,1.349,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35,1.35],"z":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.003,0.012,0.025,0.042,0.062,0.084,0.106,0.129,0.152,0.173,0.2,0.231,0.265,0.299,0.334,0.372,0.413,0.455,0.498,0.541,0.582,0.621,0.656,0.686,0.711,0.728,0.738,0.74,0.74,0.74,0.74,0.74,0.74],"yaw":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},
+"wall_run_up":{"duration":0.5,"loop":true,"foot_speed_mps":7.0,"contact_l":0.0,"wall_z":0.38,"dir":[0,1]},
+"wall_run_l":{"duration":0.5,"loop":true,"foot_speed_mps":8.0,"contact_l":0.0,"dir":[0,1],"wall_side":"l","wall_x":0.46},
+"wall_run_r":{"duration":0.5,"loop":true,"foot_speed_mps":8.0,"contact_l":0.0,"dir":[0,1],"wall_side":"r","wall_x":-0.46},
+"vault":{"duration":0.5,"loop":false,"ledge":[-0.9,0,1.0,0.9,1.0,1.34],"obstacle":1.0,"ends_phase":0.0,"root_motion":[0.0,0.0,2.8],"root_curve":{"fps":60,"x":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"z":[0.0,0.093,0.187,0.28,0.373,0.467,0.56,0.653,0.747,0.84,0.933,1.027,1.12,1.213,1.307,1.4,1.493,1.587,1.68,1.773,1.867,1.96,2.053,2.147,2.24,2.333,2.427,2.52,2.613,2.707,2.8],"yaw":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},
+"kick":{"duration":0.617,"loop":false,"hit_time":0.205,"reach":1.05,"hit_bone":"foot_r"},
+"uppercut":{"duration":0.617,"loop":false,"hit_time":0.225,"hit_bone":"hand_r"},
+"spin_kick":{"duration":0.783,"loop":false,"hit_time":0.27,"hit_end":0.44,"hit_bone":"foot_r","reach":1.0},
+"heavy_punch":{"duration":0.817,"loop":false,"hit_time":0.345,"hit_bone":"hand_r","reach":1.15},
+"dodge_l":{"duration":0.417,"loop":false,"root_motion":[1.7,0.0,0.0],"root_curve":{"fps":60,"x":[0.0,0.167,0.326,0.476,0.617,0.75,0.874,0.99,1.096,1.194,1.284,1.364,1.436,1.499,1.554,1.6,1.637,1.666,1.686,1.697,1.7,1.7,1.7,1.7,1.7,1.7],"y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"z":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"yaw":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},
+"dodge_r":{"duration":0.417,"loop":false,"root_motion":[-1.7,0.0,0.0],"root_curve":{"fps":60,"x":[-0.0,-0.167,-0.326,-0.476,-0.617,-0.75,-0.874,-0.99,-1.096,-1.194,-1.284,-1.364,-1.436,-1.499,-1.554,-1.6,-1.637,-1.666,-1.686,-1.697,-1.7,-1.7,-1.7,-1.7,-1.7,-1.7],"y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"z":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"yaw":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},
+"dodge_b":{"duration":0.433,"loop":false,"root_motion":[0.0,0.0,-1.5],"root_curve":{"fps":60,"x":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"z":[0.0,-0.148,-0.288,-0.42,-0.545,-0.662,-0.771,-0.873,-0.967,-1.054,-1.133,-1.204,-1.267,-1.323,-1.371,-1.412,-1.445,-1.47,-1.488,-1.498,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5],"yaw":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}},
+"block":{"duration":1.2,"loop":true},
+"counter":{"duration":0.667,"loop":false,"hit_time":0.27,"parry_time":0.1,"hit_bone":"hand_r"},
+"throw_grab":{"duration":0.95,"loop":false,"grab_time":0.18,"hit_time":0.58,"victim":"grab a partner 0.62 m ahead, release at hit_time towards +z +x"},
+"launched":{"duration":0.8,"loop":true},
+"land_back":{"duration":0.6,"loop":false,"ends_like":"get_up"},
+"get_up_front":{"duration":1.15,"loop":false},
+"stun":{"duration":1.7,"loop":true},
+"taser_hit":{"duration":0.8,"loop":true},
+"aim_taser":{"duration":2.0,"loop":true},
+"shoot_taser":{"duration":0.55,"loop":false,"hit_time":0.08},
+"grabbed_air":{"duration":1.6,"loop":true},
+"carry_tk":{"duration":2.0,"loop":true,"upper_body":true},
+"tk_throw":{"duration":0.6,"loop":false,"hit_time":0.2},
+"swim":{"duration":1.333,"loop":true,"swim_speed":2.0},
+"swim_idle":{"duration":3.333,"loop":true},
+"drive":{"duration":1.667,"loop":true},
+"sit_ground":{"duration":3.4,"loop":true},
+"warm_fire":{"duration":4.0,"loop":true},
+"sweep":{"duration":1.7,"loop":true,"broom":"upper end near hand_r, passes through hand_l"},
+"hammer":{"duration":1.067,"loop":true,"hit_time":0.53,"table":0.93},
+"lift_weight":{"duration":3.0,"loop":true,"bar":"axis x through both hands, 0.09 m further along the fingers"},
+"push_up":{"duration":1.267,"loop":true},
+"basket_shoot":{"duration":1.133,"loop":false,"hit_time":0.6},
+"cards":{"duration":4.4,"loop":true,"table":0.765,"seat":0.47},
+"argue":{"duration":2.6,"loop":true},
+"cheer":{"duration":0.9,"loop":true},
+"point":{"duration":1.2,"loop":false},
+"wave":{"duration":0.6,"loop":true},
+"run_scared":{"duration":0.567,"loop":true,"foot_speed_mps":5.0,"contact_l":0.0},
+"guard_run":{"duration":0.683,"loop":true,"foot_speed_mps":4.6,"contact_l":0.0},
+"sleep":{"duration":4.2,"loop":true,"lying":"on the back, root at mattress level, head towards -z"},
+"wake":{"duration":2.2,"loop":false,"bed_height":0.47,"root_motion":[0.62,-0.47,-0.02],"root_curve":{"fps":30,"x":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.002,0.017,0.046,0.086,0.134,0.189,0.248,0.31,0.372,0.431,0.486,0.534,0.574,0.603,0.618,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62,0.62],"y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.007,-0.028,-0.059,-0.099,-0.146,-0.196,-0.248,-0.3,-0.348,-0.392,-0.428,-0.454,-0.468,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47,-0.47],"z":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.0,-0.001,-0.001,-0.003,-0.004,-0.006,-0.008,-0.01,-0.012,-0.014,-0.016,-0.017,-0.019,-0.019,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02,-0.02],"yaw":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,2.5,6.7,12.4,19.4,27.4,36.1,45.0,53.9,62.6,70.6,77.6,83.3,87.5,89.7,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0,90.0]}},
+"hood_up":{"duration":0.95,"loop":false,"hood_time":0.55},
+"salute":{"duration":1.3,"loop":false},
+"lean_rail":{"duration":3.8,"loop":true,"rail":[1.04,0.38]},
+"pray":{"duration":4.0,"loop":true},
+"smoke_break":{"duration":3.6,"loop":true}}

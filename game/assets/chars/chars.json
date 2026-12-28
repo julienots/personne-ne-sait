@@ -6,7 +6,18 @@
   "eyeHeight": 1.671,
   "tris": 7591,
   "verts": 5947,
-  "bytes": 572616
+  "bytes": 572616,
+  "lo": "basile_lo"
+ },
+ "basile_lo": {
+  "height": 1.837,
+  "legScale": 0.9503,
+  "eyeHeight": 1.671,
+  "file": "basile_lo.glb",
+  "lod_of": "basile",
+  "tris": 1590,
+  "verts": 1541,
+  "bytes": 112772
  },
  "brack": {
   "file": "brack.glb",
@@ -15,7 +26,18 @@
   "eyeHeight": 1.807,
   "tris": 7594,
   "verts": 6044,
-  "bytes": 521076
+  "bytes": 521076,
+  "lo": "brack_lo"
+ },
+ "brack_lo": {
+  "height": 1.998,
+  "legScale": 1.0387,
+  "eyeHeight": 1.807,
+  "file": "brack_lo.glb",
+  "lod_of": "brack",
+  "tris": 1590,
+  "verts": 1482,
+  "bytes": 104740
  },
  "carrel": {
   "file": "carrel.glb",
@@ -24,7 +46,18 @@
   "eyeHeight": 1.719,
   "tris": 7591,
   "verts": 6131,
-  "bytes": 516760
+  "bytes": 516760,
+  "lo": "carrel_lo"
+ },
+ "carrel_lo": {
+  "height": 1.91,
+  "legScale": 1.0186,
+  "eyeHeight": 1.719,
+  "file": "carrel_lo.glb",
+  "lod_of": "carrel",
+  "tris": 1590,
+  "verts": 1503,
+  "bytes": 103280
  },
  "detenu_a": {
   "file": "detenu_a.glb",
@@ -33,7 +66,18 @@
   "eyeHeight": 1.667,
   "tris": 7599,
   "verts": 5771,
-  "bytes": 508828
+  "bytes": 508828,
+  "lo": "detenu_a_lo"
+ },
+ "detenu_a_lo": {
+  "height": 1.839,
+  "legScale": 0.9548,
+  "eyeHeight": 1.667,
+  "file": "detenu_a_lo.glb",
+  "lod_of": "detenu_a",
+  "tris": 1590,
+  "verts": 1434,
+  "bytes": 102896
  },
  "detenu_b": {
   "file": "detenu_b.glb",
@@ -42,7 +86,18 @@
   "eyeHeight": 1.698,
   "tris": 7592,
   "verts": 5825,
-  "bytes": 531536
+  "bytes": 531536,
+  "lo": "detenu_b_lo"
+ },
+ "detenu_b_lo": {
+  "height": 1.905,
+  "legScale": 0.9955,
+  "eyeHeight": 1.698,
+  "file": "detenu_b_lo.glb",
+  "lod_of": "detenu_b",
+  "tris": 1590,
+  "verts": 1427,
+  "bytes": 104384
  },
  "detenu_c": {
   "file": "detenu_c.glb",
@@ -51,7 +106,18 @@
   "eyeHeight": 1.646,
   "tris": 7596,
   "verts": 5857,
-  "bytes": 522620
+  "bytes": 522620,
+  "lo": "detenu_c_lo"
+ },
+ "detenu_c_lo": {
+  "height": 1.83,
+  "legScale": 0.9345,
+  "eyeHeight": 1.646,
+  "file": "detenu_c_lo.glb",
+  "lod_of": "detenu_c",
+  "tris": 1590,
+  "verts": 1439,
+  "bytes": 105736
  },
  "emeri": {
   "file": "emeri.glb",
@@ -60,7 +126,18 @@
   "eyeHeight": 1.7,
   "tris": 7598,
   "verts": 6115,
-  "bytes": 539064
+  "bytes": 539064,
+  "lo": "emeri_lo"
+ },
+ "emeri_lo": {
+  "height": 1.878,
+  "legScale": 0.9796,
+  "eyeHeight": 1.7,
+  "file": "emeri_lo.glb",
+  "lod_of": "emeri",
+  "tris": 1590,
+  "verts": 1564,
+  "bytes": 109044
  },
  "garde": {
   "file": "garde.glb",
@@ -69,7 +146,18 @@
   "eyeHeight": 1.694,
   "tris": 7597,
   "verts": 6019,
-  "bytes": 509580
+  "bytes": 509580,
+  "lo": "garde_lo"
+ },
+ "garde_lo": {
+  "height": 1.883,
+  "legScale": 0.9865,
+  "eyeHeight": 1.694,
+  "file": "garde_lo.glb",
+  "lod_of": "garde",
+  "tris": 1590,
+  "verts": 1490,
+  "bytes": 105300
  },
  "garde_lourd": {
   "file": "garde_lourd.glb",
@@ -87,7 +175,36 @@
   "eyeHeight": 1.684,
   "tris": 7589,
   "verts": 5920,
-  "bytes": 530480
+  "bytes": 530480,
+  "lo": "ilan_lo"
+ },
+ "ilan_capuche": {
+  "file": "ilan_capuche.glb",
+  "height": 1.886,
+  "legScale": 0.9751,
+  "eyeHeight": 1.684,
+  "tris": 7591,
+  "verts": 5793,
+  "bytes": 518628
+ },
+ "ilan_capuche_lo": {
+  "file": "ilan_capuche_lo.glb",
+  "height": 1.883,
+  "legScale": 0.9751,
+  "eyeHeight": 1.684,
+  "tris": 1590,
+  "verts": 1402,
+  "bytes": 99128
+ },
+ "ilan_lo": {
+  "height": 1.904,
+  "legScale": 0.9751,
+  "eyeHeight": 1.684,
+  "file": "ilan_lo.glb",
+  "lod_of": "ilan",
+  "tris": 1590,
+  "verts": 1518,
+  "bytes": 110692
  },
  "louis": {
   "file": "louis.glb",
@@ -96,7 +213,18 @@
   "eyeHeight": 1.819,
   "tris": 7596,
   "verts": 5942,
-  "bytes": 520636
+  "bytes": 520636,
+  "lo": "louis_lo"
+ },
+ "louis_lo": {
+  "height": 1.989,
+  "legScale": 1.0268,
+  "eyeHeight": 1.819,
+  "file": "louis_lo.glb",
+  "lod_of": "louis",
+  "tris": 1590,
+  "verts": 1416,
+  "bytes": 103336
  },
  "milo": {
   "file": "milo.glb",
@@ -105,7 +233,18 @@
   "eyeHeight": 1.573,
   "tris": 7593,
   "verts": 6106,
-  "bytes": 573684
+  "bytes": 573684,
+  "lo": "milo_lo"
+ },
+ "milo_lo": {
+  "height": 1.767,
+  "legScale": 0.9091,
+  "eyeHeight": 1.573,
+  "file": "milo_lo.glb",
+  "lod_of": "milo",
+  "tris": 1590,
+  "verts": 1524,
+  "bytes": 112392
  },
  "nour": {
   "file": "nour.glb",
@@ -114,7 +253,18 @@
   "eyeHeight": 1.652,
   "tris": 7596,
   "verts": 6133,
-  "bytes": 579276
+  "bytes": 579276,
+  "lo": "nour_lo"
+ },
+ "nour_lo": {
+  "height": 1.909,
+  "legScale": 0.9624,
+  "eyeHeight": 1.652,
+  "file": "nour_lo.glb",
+  "lod_of": "nour",
+  "tris": 1590,
+  "verts": 1623,
+  "bytes": 116776
  },
  "soline": {
   "file": "soline.glb",
@@ -123,7 +273,18 @@
   "eyeHeight": 1.619,
   "tris": 7595,
   "verts": 5991,
-  "bytes": 539096
+  "bytes": 539096,
+  "lo": "soline_lo"
+ },
+ "soline_lo": {
+  "height": 1.832,
+  "legScale": 0.9378,
+  "eyeHeight": 1.619,
+  "file": "soline_lo.glb",
+  "lod_of": "soline",
+  "tris": 1590,
+  "verts": 1468,
+  "bytes": 104348
  },
  "traqueur": {
   "file": "traqueur.glb",
@@ -132,7 +293,36 @@
   "eyeHeight": 1.809,
   "tris": 7594,
   "verts": 5733,
-  "bytes": 398348
+  "bytes": 398348,
+  "lo": "traqueur_lo"
+ },
+ "traqueur_lo": {
+  "height": 1.973,
+  "legScale": 1.0967,
+  "eyeHeight": 1.809,
+  "file": "traqueur_lo.glb",
+  "lod_of": "traqueur",
+  "tris": 1590,
+  "verts": 1417,
+  "bytes": 89704
+ },
+ "villageois_a": {
+  "file": "villageois_a.glb",
+  "height": 1.91,
+  "legScale": 0.9567,
+  "eyeHeight": 1.677,
+  "tris": 7592,
+  "verts": 6060,
+  "bytes": 617112
+ },
+ "villageois_b": {
+  "file": "villageois_b.glb",
+  "height": 1.925,
+  "legScale": 0.9579,
+  "eyeHeight": 1.647,
+  "tris": 7593,
+  "verts": 6058,
+  "bytes": 625776
  },
  "voss": {
   "file": "voss.glb",
@@ -141,6 +331,17 @@
   "eyeHeight": 1.902,
   "tris": 7595,
   "verts": 6130,
-  "bytes": 475012
+  "bytes": 475012,
+  "lo": "voss_lo"
+ },
+ "voss_lo": {
+  "height": 2.086,
+  "legScale": 1.1638,
+  "eyeHeight": 1.902,
+  "file": "voss_lo.glb",
+  "lod_of": "voss",
+  "tris": 1590,
+  "verts": 1511,
+  "bytes": 97792
  }
 }

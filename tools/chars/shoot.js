@@ -29,6 +29,8 @@ let i=0;for(const s of S.shots){const x=(i%cols)*w,y=(rows-1-Math.floor(i/cols))
  if(s.bar){const b=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,2),new THREE.MeshStandardMaterial({color:'#aaa'}));b.rotation.z=Math.PI/2;b.position.set(0,s.bar,s.barz||0);sc.add(b)}
  if(s.table){const b=new THREE.Mesh(new THREE.CylinderGeometry(.46,.46,.04,32),new THREE.MeshStandardMaterial({color:'#886'}));b.position.set(...s.table);sc.add(b)}
  if(s.wall){const b=new THREE.Mesh(new THREE.BoxGeometry(2,3,.02),new THREE.MeshStandardMaterial({color:'#677'}));b.position.set(0,1.5,s.wall);sc.add(b)}
+ if(s.wallx){const b=new THREE.Mesh(new THREE.BoxGeometry(.02,3,3),new THREE.MeshStandardMaterial({color:'#677',transparent:true,opacity:.45}));b.position.set(s.wallx,1.5,0);sc.add(b)}
+ if(s.box){const [x,y,z,X,Y,Z]=s.box;const b=new THREE.Mesh(new THREE.BoxGeometry(X-x,Y-y,Z-z),new THREE.MeshStandardMaterial({color:'#677'}));b.position.set((x+X)/2,(y+Y)/2,(z+Z)/2);b.receiveShadow=true;sc.add(b)}
  if(s.id)await actor(sc,s);for(const e of (s.extra||[]))await actor(sc,e);
  if(s.prop){const g=await load(s.prop);sc.add(g.scene.clone())}
  const c=new THREE.PerspectiveCamera(s.fov||30,w/h,.02,60);const a=(s.yaw||0)*Math.PI/180,p=(s.pitch||0)*Math.PI/180,d=s.dist||4.2,ty=s.ty===undefined?.95:s.ty;

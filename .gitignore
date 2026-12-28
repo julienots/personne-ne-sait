@@ -4,3 +4,7 @@ android/cle.*
 game/www/game.js
 __pycache__
 livraison/
+__pycache__/
+monde/www/game.js
+monde/www/essai.js
+monde/node_modules

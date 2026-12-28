@@ -517,6 +517,7 @@ class GardeLourd(Garde):
                 k=I==names.index(f'{n}.{sd}');W[k]=0
                 for bb,w in b.items():W[k,IX[bb+c]]=w
         return W
+    def x_skin(s,C,P,N,aa):k=abs(P[:,0])<.30;return np.where(k[:,None],s.cloth(P,N,hexc('#1B2327'))*(1+.10*np.sin(P[:,1]*1100))[:,None],C)      # balaclava
     rigid={**Garde.rigid,'helmet':'Head','glass':'Head','chin':'Head','gorg':{'spine_03':.7,'neck_01':.3},'chestp':'spine_03'}
     def plate(s,P,N,c=None):
         c=s.PAD if c is None else c;return mix(np.repeat(np.asarray(c)[None],len(P),0),bright(c,1.8),ss(.45,1,N[:,1])*.45)

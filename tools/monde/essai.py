@@ -1,0 +1,10 @@
+from pack import *
+k=Pack('essai')
+k.solid('ext',40,40,1,0,0,-1,'#7f908a',CONC,b=0)
+for x0,y0,x1,y1 in((-6,-5,6,-5),(-6,5,6,5),(-6,-5,-6,5),(6,-5,6,-1),(6,1.2,6,5)): k.mur('int',x0,y0,x1,y1,0,3.6,.3,'#7f9a92',PEEL)
+k.solid('ext',12.6,10.6,.4,0,0,3.6,'#2f5c5b',PLATE)
+k.prop('petit','table_ronde',0,0);k.prop('petit','lit',-4,3);k.prop('gros','arbre',14,8)
+k.lampe(0,0,3.1,90);k.lampe(12,-6,5,160,'#ffb066',1)
+k.rampe(9,-8,15,-8,2,0,3);k.gros.box(6.7,2,.2,12,-8,1.4,'#a87547',WOOD,rot=(0,-26.5,0))
+k.zone('salle','La salle',-6,-5,6,5,-1,4,1,'a_cells');k.ent('spot',0,-2,0,90,id='test')
+k.cuire(512,16,16);k.export()

@@ -44,7 +44,7 @@ class Clip:
     """W world rotations (T,NJ,3,3); pel pelvis world position (T,3) ; root stays at the origin"""
     def __init__(s,W,pel,loop=False,**meta):s.W=W;s.pel=pel;s.loop=loop;s.meta=meta
     @property
-    def dur(s):return (len(s.W)-1)/FPS
+    def dur(s):return (len(s.W)-1)/getattr(s,'fps',FPS)
     def local(s):
         L=np.empty_like(s.W)
         for i,p in enumerate(PAR):L[:,i]=s.W[:,i] if p<0 else np.swapaxes(s.W[:,p],1,2)@s.W[:,i]
@@ -90,6 +90,10 @@ def footspeed(c):
     for s in 'lr':
         p=X[:,IX['ball_'+s]];k=(p[:,1]<p[:,1].min()+.012)&(np.roll(p[:,1],-1)<p[:,1].min()+.012);d=p[:,2]-np.roll(p[:,2],-1);k&=d>0;D+=d[k].sum();n+=k.sum()
     return float(D/n*FPS)
+def contact(c):
+    """phase (0..1) where the left foot lands"""
+    X=fk(c.W,c.pel)[:-1];y=np.minimum(X[:,IX['ball_l'],1]-.015,X[:,IX['foot_l'],1]-.104);k=y<y.min()+.02;n=len(k);s=[i for i in range(n) if k[i] and not k[i-1]]
+    return round(max(s,key=lambda i:next((j for j in range(1,n) if not k[(i+j)%n]),n))/n,3) if s else 0.
 def hit(c,bones=('hand_l','hand_r')):
     """time of maximal forward extension of the hands"""
     X=fk(c.W,c.pel);z=np.max([X[:,IX[b],2]-X[:,IX['pelvis'],2]*0 for b in bones],0);return round(float(z.argmax()/FPS),3)
@@ -108,11 +112,19 @@ def collect():
         import handmade;handmade.add(C)
     except ImportError as e:print('no handmade',e)
     return C
+def collect_all(only_moves=False):
+    """library + first set are cached (scratch/clips.pkl, delete it after changing handmade.py) ; moves.py is always rebuilt"""
+    import pickle;pk=os.path.join(skel.SCR,'chars/clips.pkl');C={}
+    if os.path.exists(pk) and os.path.getmtime(pk)>os.path.getmtime(os.path.join(os.path.dirname(os.path.abspath(__file__)),'handmade.py')):
+        for n,(W,p,l,m) in pickle.load(open(pk,'rb')).items():C[n]=Clip(W,p,l,**m)
+    else:
+        C=collect();pickle.dump({n:(c.W,c.pel,c.loop,c.meta) for n,c in C.items()},open(pk,'wb'))
+    import moves;moves.add(C);return C
 def export(C):
-    w=glb.W();LT=skel.local_translations(RT);LQ=skel.local_quats();b=glb.add_skeleton(w,NAMES,PAR,LT,LQ);w.j['scenes']=[dict(name='anims',nodes=[b])];w.j['animations']=[];J={}
+    CL=C;w=glb.W();LT=skel.local_translations(RT);LQ=skel.local_quats();b=glb.add_skeleton(w,NAMES,PAR,LT,LQ);w.j['scenes']=[dict(name='anims',nodes=[b])];w.j['animations']=[];J={}
     Rr=RQ[0]
     for n,c in C.items():
-        L=c.local();T=len(L);ch=[];sm=[]
+        fp=getattr(c,'fps',FPS);L=c.local();T=len(L);ch=[];sm=[]
         def track(node,path,val,typ,times):
             sm.append(dict(input=w.acc(times.astype(np.float32),'SCALAR',mm=True),output=val,interpolation='LINEAR'));ch.append(dict(sampler=len(sm)-1,target=dict(node=node,path=path)))
         def steps():
@@ -130,19 +142,20 @@ def export(C):
                 for k in steps():
                     z=np.stack([np.interp(np.arange(T),k,q[k,a]) for a in range(4)],1);z/=np.linalg.norm(z,axis=1)[:,None]
                     if np.abs((z*q).sum(1)).min()>np.cos(fine/2):break
-            track(b+i,'rotation',w.acc(np.round(q[k]*32767).astype(np.int16),'VEC4',norm=True),'VEC4',k/FPS)
+            track(b+i,'rotation',w.acc(np.round(q[k]*32767).astype(np.int16),'VEC4',norm=True),'VEC4',k/fp)
         p=(c.pel@Rr)      # world -> root frame
         for k in steps():
             z=np.stack([np.interp(np.arange(T),k,p[k,a]) for a in range(3)],1)
             if abs(z-p).max()<.0008:break
-        track(b+IX['pelvis'],'translation',w.acc(p[k].astype(np.float32),'VEC3'),'VEC3',k/FPS)
+        track(b+IX['pelvis'],'translation',w.acc(p[k].astype(np.float32),'VEC3'),'VEC3',k/fp)
         w.j['animations'].append(dict(name=n,channels=ch,samplers=sm))
         J[n]=dict(duration=round(c.dur,3),loop=bool(c.loop),**c.meta)
-        if n in('walk','walk_formal','jog','sprint','crouch_walk','push','carry_walk'):J[n]['foot_speed_mps']=round(footspeed(c),2)
+        if n in('walk','walk_formal','jog','sprint','crouch_walk','push','carry_walk'):J[n]['foot_speed_mps']=round(footspeed(c),2);J[n]['contact_l']=contact(c)
         if n in('jab','cross','hook','melee_hook','shield_bash','spell_shoot','throw','interact','sword_a','sword_b','sword_c'):J[n].setdefault('hit_time',hit(c))
-    w.save(OUT+'anims.glb');json.dump(J,open(OUT+'anims.json','w'),indent=1);return J
+    pid=str(os.getpid());w.save(OUT+'anims.glb.tmp'+pid);tx=json.dumps(J,separators=(',',':')).replace('},"','},\n"');open(OUT+'anims.json.tmp'+pid,'w').write(tx)
+    os.replace(OUT+'anims.glb.tmp'+pid,OUT+'anims.glb');os.replace(OUT+'anims.json.tmp'+pid,OUT+'anims.json');return J
 if __name__=='__main__':
-    C=collect();J=export(C);print(len(J),'clips',os.path.getsize(OUT+'anims.glb')//1024,'KB')
+    sys.modules['anims']=sys.modules['__main__'];C=collect_all();J=export(C);print(len(J),'clips',os.path.getsize(OUT+'anims.glb')//1024,'KB')
     print({k:v.get('foot_speed_mps') for k,v in J.items() if 'foot_speed_mps' in v},{k:v['hit_time'] for k,v in J.items() if 'hit_time' in v},{k:v['root_motion'] for k,v in J.items() if 'root_motion' in v})
     print('loop errors',{k:round(c.err,1) for k,c in C.items() if c.loop and getattr(c,'err',0)>1})
     print('pelvis drift',{k:(c.pel[-1]-c.pel[0]).round(2).tolist() for k,c in C.items() if np.abs(c.pel[-1]-c.pel[0])[[0,2]].max()>.05})

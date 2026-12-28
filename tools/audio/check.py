@@ -1,7 +1,7 @@
 """Controle : niveaux, silences, coutures de boucle, spectrogrammes.  python3 check.py [regex] [--png dossier]"""
 import sys,glob,re
 from dsp import *
-LOOPS=lambda n:(n.startswith('m_') and n!='m_end') or n.startswith('a_') or n in('main_hold','souffle_loop','laser_hum','alarm','drone_hum','tracker_hum','steam_loop','fan_loop','washer_loop','heartbeat','eye_beam')
+LOOPS=lambda n:(n.startswith('m_') and n!='m_end') or n.startswith('a_') or n in('main_hold','souffle_loop','laser_hum','alarm','drone_hum','tracker_hum','steam_loop','fan_loop','washer_loop','heartbeat','eye_beam','charge_loop','boost_loop','glide_loop','dive_loop','wind_loop','jeep_idle','jeep_drive','helico_loop','siren_far','relay_hum','fire_loop','waterfall_loop','crowd_yard')
 def seam(x,sr):
     """rapport entre le saut a la couture et les sauts usuels, en domaine HF"""
     k=int(.02*sr);j=np.concatenate([x[-k:],x[:k]]);hh=signal.butter(2,2000,'highpass',fs=sr,output='sos')

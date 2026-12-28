@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#000}canvas{display:block}</style><script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';
+const Q=new URLSearchParams(location.search),dir=Q.get('dir')||'pack';const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,logarithmicDepthBuffer:false});R.setSize(innerWidth,innerHeight);document.body.append(R.domElement);
+const S=new T.Scene(),C=new T.PerspectiveCamera(62,innerWidth/innerHeight,.15,900);
+const U={uD:{value:null},uSun:{value:new T.Vector3(.45,.75,-.35).normalize()},uSC:{value:new T.Color()},uKy:{value:new T.Color()},uLa:{value:1},uFog:{value:new T.Color()}};
+const HEAD='precision highp float;precision highp sampler2DArray;\n';
+const mk=(lm,gl)=>new T.RawShaderMaterial({glslVersion:T.GLSL3,transparent:gl,depthWrite:!gl,uniforms:{...U,uL:{value:lm}},vertexShader:HEAD+`in vec3 position;in vec4 nl;in vec4 color;in vec2 uv;${lm?'in vec2 e;':'in vec4 e;'}uniform mat4 viewMatrix,projectionMatrix;out vec3 vW,vN;out vec4 vC;out vec2 vU;flat out float vY;${lm?'out vec2 vE;':'out vec4 vE;'}
+void main(){vW=position;vN=nl.xyz;vC=color;vU=uv/256.;vY=floor(nl.w*1.+.5);vE=e;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+fragmentShader:HEAD+`in vec3 vW,vN;in vec4 vC;in vec2 vU;flat in float vY;${lm?'in vec2 vE;uniform sampler2D uL;':'in vec4 vE;'}uniform sampler2DArray uD;uniform vec3 uSun,uSC,uKy,uFog;uniform float uLa;out vec4 o;
+void main(){vec4 q=${lm?'texture(uL,vE)':'vE'};vec3 d=texture(uD,vec3(vU,vY)).rgb;d=mix(vec3(1.),d*d*2.,.72);vec3 a=vC.rgb*vC.rgb*d;vec3 n=normalize(vN);
+vec3 L=q.rgb*q.rgb*4.*uLa+uKy*q.a*(.65+.35*n.y)+uSC*max(0.,dot(n,uSun))*smoothstep(.45,.8,q.a);vec3 c=a*L;c=mix(c,a*3.,vC.a);float f=1.-exp(-distance(vW,cameraPosition)*.0012);c=mix(c,uFog,f);c=c/(c*.35+.72);o=vec4(pow(c,vec3(1./2.2)),${gl?'.22':'1.'});}`.replace('uniform sampler2DArray','uniform vec3 cameraPosition;uniform sampler2DArray')});
+window.J={};window.G={};
+window.charge=async(L)=>{
+ if(!U.uD.value){const im=new Image;im.src='/pack/matieres_512.webp';await im.decode();const c=document.createElement('canvas');c.width=512;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const t=new T.DataArrayTexture(new Uint8Array(x.getImageData(0,0,512,im.height).data.buffer),512,512,im.height/512);t.format=T.RGBAFormat;t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;U.uD.value=t;}
+ for(const n of L){const j=await(await fetch(`/${dir}/${n}.json`)).json(),b=await(await fetch(`/${dir}/${n}.bin`)).arrayBuffer();J[n]=j;let lm=null;if(j.lots.ext||j.lots.int){lm=await new T.TextureLoader().loadAsync(`/${dir}/${n}_lm.webp`);lm.flipY=false;lm.premultiplyAlpha=false;lm.minFilter=T.LinearFilter;lm.generateMipmaps=false;}
+  for(const[l,o]of Object.entries(j.lots)){const g=new T.BufferGeometry(),I=new T.InterleavedBuffer(new Float32Array(b,o.v,o.n*7),7);const raw=(Ty,s,off,k,nm)=>new T.InterleavedBufferAttribute(new T.InterleavedBuffer(new Ty(b,o.v,o.n*28/Ty.BYTES_PER_ELEMENT),28/Ty.BYTES_PER_ELEMENT),k,off/Ty.BYTES_PER_ELEMENT,nm);
+   g.setAttribute('position',new T.InterleavedBufferAttribute(I,3,0));const u8=new Uint8Array(b,o.v,o.n*28),i8=new Int8Array(b,o.v,o.n*28),nl=new Float32Array(o.n*4);for(let i=0;i<o.n;i++){for(let k=0;k<3;k++)nl[i*4+k]=i8[i*28+12+k]/127;nl[i*4+3]=u8[i*28+15];}g.setAttribute('nl',new T.BufferAttribute(nl,4));
+   g.setAttribute('color',raw(Uint8Array,0,16,4,true));g.setAttribute('uv',raw(Int16Array,0,20,2,false));const L2=l=='ext'||l=='int';g.setAttribute('e',L2?raw(Uint16Array,0,24,2,true):raw(Uint8Array,0,24,4,true));g.setIndex(new T.BufferAttribute(new Uint32Array(b,o.i,o.ni),1));const m=new T.Mesh(g,mk(L2?lm:null,l=='verre'));m.frustumCulled=false;m.name=n+'.'+l;if(l=='verre')m.renderOrder=9;S.add(m);G[m.name]=m;}}
+};
+const man=new T.Group();{const M=c=>new T.MeshBasicMaterial({color:c});const a=(g,c,y)=>{const m=new T.Mesh(g,M(c));m.position.y=y;man.add(m);};a(new T.CapsuleGeometry(.2,.65,4,10),0xc8672e,1.05);a(new T.SphereGeometry(.13,12,10),0xe8c8a0,1.65);a(new T.CapsuleGeometry(.13,.55,4,8),0x26343a,.42);}S.add(man);
+const mk2=(c)=>new T.LineBasicMaterial({color:c});let dbg=null;
+window.vue=(v)=>{ // v:{p:[x,y,z],r:[x,y,z],m:[x,y,z],nuit,ortho,cache:[..]}
+ const n=v.nuit;U.uSC.value.set(...(n?[.05,.08,.13]:[2.3,1.95,1.5]));U.uKy.value.set(...(n?[.05,.09,.13]:[.75,.95,1.1]));U.uLa.value=n?1:.55;U.uFog.value.set(...(n?[.012,.03,.045]:[.5,.62,.66]));S.background=U.uFog.value.clone();S.background.convertLinearToSRGB?.();
+ for(const k in G)G[k].visible=!(v.cache||[]).some(c=>k.includes(c));man.visible=!!v.m;if(v.m)man.position.set(...v.m);
+ if(dbg){S.remove(dbg);dbg=null;}if(v.ents){dbg=new T.Group();const K={spot:0x58f5c6,porte:0xff3030,garde:0x3050ff,patrouille:0xffee00,eclat:0xffffff,course:0xff00ff,camera:0xff8800};for(const j of Object.values(J))for(const e of j.ent){const m=new T.Mesh(new T.ConeGeometry(.2,1.2,6),new T.MeshBasicMaterial({color:K[e.k]||0x888888,depthTest:false}));m.position.set(e.x,e.y+1.2,e.z);dbg.add(m);if(e.pts){dbg.add(new T.Line(new T.BufferGeometry().setFromPoints(e.pts.map(p=>new T.Vector3(p[0],p[1]+.6,p[2]))),mk2(K[e.k])));}}S.add(dbg);}
+ let cam=C;if(v.ortho){const h=v.ortho,w=h*innerWidth/innerHeight;cam=new T.OrthographicCamera(-w,w,h,-h,.1,900);if(v.p[0]===v.r[0]&&v.p[2]===v.r[2])cam.up.set(0,0,-1);}else{C.fov=v.fov||62;C.updateProjectionMatrix();}
+ if(v.coupe!=null){R.clippingPlanes=[];}cam.position.set(...v.p);if(v.near){cam.near=v.near;cam.updateProjectionMatrix();}else if(cam===C){C.near=.15;C.updateProjectionMatrix();}cam.lookAt(...v.r);R.render(S,cam);return R.info.render.triangles;};
+window.pret=1;
+</script>

@@ -29,7 +29,7 @@ _v={}
 def voice(m):
     if m not in _v:
         import onnxruntime as ort
-        so=ort.SessionOptions();so.intra_op_num_threads=2;so.inter_op_num_threads=1
+        so=ort.SessionOptions();so.intra_op_num_threads=int(os.environ.get('THREADS','2'));so.inter_op_num_threads=1
         _v[m]=PiperVoice.load(f'{M}/fr_FR-{m}-medium.onnx');_v[m].session=ort.InferenceSession(f'{M}/fr_FR-{m}-medium.onnx',so,providers=['CPUExecutionProvider'])
     return _v[m]
 def trim(x,sr=VS,head=.03,tail=.09,th=-46):
@@ -142,7 +142,7 @@ def finish(x,target):
     return x
 def norm(s):
     s=s.lower().replace('œ','oe').replace('417','quatre cent dix-sept');s=unicodedata.normalize('NFD',s).encode('ascii','ignore').decode()
-    for a,b in(("312","trois cent douze"),("311","trois cent onze"),("248","deux cent quarante huit"),("161","cent soixante et un"),("140","cent quarante"),("100","cent"),("52","cinquante deux"),("40","quarante"),("30","trente"),("28","vingt huit"),("20","vingt"),("19","dix neuf"),("17","dix sept"),("12","douze"),("11","onze"),("vosse","voss"),("vos s","voss s"),("cm","centimetres"),("m.","monsieur"),("clef","cle"),("karel","carrel"),("carel","carrel"),("nourre","nour"),("brac ","brack "),("ylan","ilan"),("elan","ilan"),("milot","milo"),("ouai ","ouais "),("eh ","he "),("hey ","he "),("mathieu","matthieu"),(" mou"," mou")):s=s.replace(a,b)
+    for a,b in(("312","trois cent douze"),("311","trois cent onze"),("248","deux cent quarante huit"),("161","cent soixante et un"),("140","cent quarante"),("300","trois cents"),("100","cent"),("60","soixante"),("52","cinquante deux"),("40","quarante"),("30","trente"),("28","vingt huit"),("20","vingt"),("19","dix neuf"),("17","dix sept"),("12","douze"),("11","onze"),("vosse","voss"),("vos s","voss s"),("cm","centimetres"),("m.","monsieur"),("clef","cle"),("karel","carrel"),("carel","carrel"),("nourre","nour"),("brac ","brack "),("ylan","ilan"),("elan","ilan"),("milot","milo"),("ouai ","ouais "),("eh ","he "),("hey ","he "),("mathieu","matthieu"),(" mou"," mou")):s=s.replace(a,b)
     s=re.sub(r'\b([0-9])\b',lambda m:['zero','un','deux','trois','quatre','cinq','six','sept','huit','neuf'][int(m[1])],s);return re.sub(r'[^a-z0-9]+',' ',s).split()
 def phon(s):
     v=voice('siwis');return re.sub(r'[ˈˌː\-\s.,!?:;]','',''.join(''.join(p) for p in v.phonemize(' '.join(norm(s)))))
@@ -156,7 +156,7 @@ _w=None
 def hear(x):
     global _w
     if _w is None:
-        from faster_whisper import WhisperModel;_w=WhisperModel(f'{M}/fw-small',device='cpu',compute_type='int8',cpu_threads=2)
+        from faster_whisper import WhisperModel;_w=WhisperModel(f'{M}/fw-small',device='cpu',compute_type='int8',cpu_threads=int(os.environ.get('THREADS','2')))
     y=signal.resample_poly(np.concatenate([np.zeros(4000),x,np.zeros(6000)]),320,441).astype('f4');s=list(_w.transcribe(y,language='fr',beam_size=3,condition_on_previous_text=False,without_timestamps=True)[0])
     return ' '.join(q.text.strip() for q in s),float(np.mean([q.avg_logprob for q in s])) if s else -9.
 def make(key,who,text,takes=3,prof=None,k0=0,old=None):

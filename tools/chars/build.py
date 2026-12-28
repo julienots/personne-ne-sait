@@ -1,7 +1,7 @@
 """build.py <id,id..|all> [--draft] : SDF -> mesh -> UV -> bake -> skin -> game/assets/chars/<id>.glb"""
 import sys,os,io,json,time,numpy as np
 from sdf import *
-import cast,skel,glb
+import cast2 as cast,skel,glb
 from skel import NAMES,PAR,RQ,IX
 from skimage.measure import marching_cubes
 import fast_simplification,xatlas
@@ -103,11 +103,11 @@ def weights(ch,V,F,I):
     W[W<.01]=0;o=np.argsort(-W,1)[:,:4];v=np.take_along_axis(W,o,1);v/=v.sum(1)[:,None]
     return o,v
 def build(cid,draft=False,tris=None,log=True):
-    t0=time.time();ch=cast.CAST[cid]();m=ch.m;tris=tris or ch.tris
+    t0=time.time();A=1024;ch=cast.CAST[cid]();m=ch.m;tris=tris or ch.tris;HH=.0034
     x1=ch.J('middle_03_l')[0]+.09;y1=ch.O[1]+ch.topm
     lo=np.array([-x1,-.02,-ch.zext[0]]);hi=np.array([x1,y1,ch.zext[1]])
-    G,Gc,cc=grid(m,lo,hi,h=.0034)
-    V,F,_,_=marching_cubes(G,0,spacing=(.0034,)*3);V=V+lo+.0017;del G
+    G,Gc,cc=grid(m,lo,hi,h=HH)
+    V,F,_,_=marching_cubes(G,0,spacing=(HH,)*3);V=V+lo+HH/2;del G
     F=F[:,::-1].astype(np.int64)
     # keep components bigger than a few cm
     E=sparse.coo_matrix((np.ones(len(F)*2),(np.r_[F[:,0],F[:,1]],np.r_[F[:,1],F[:,2]])),(len(V),)*2);nc,lab=sparse.csgraph.connected_components(E,False)
@@ -120,18 +120,17 @@ def build(cid,draft=False,tris=None,log=True):
     if (np.einsum('ij,ij->i',a,vn[f].mean(1))<0).mean()>.5:f=f[:,::-1]
     fl=(np.einsum('ij,ij->i',np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]),vn[f].mean(1))<0).sum()
     at=xatlas.Atlas();co=xatlas.ChartOptions();co.max_cost=3.2;co.normal_deviation_weight=1.4;co.roundness_weight=.02;co.straightness_weight=3;co.normal_seam_weight=1;co.max_iterations=3
-    po=xatlas.PackOptions();po.resolution=1024;po.padding=4;po.bilinear=True;po.create_image=False
+    po=xatlas.PackOptions();po.resolution=A;po.padding=4;po.bilinear=True;po.create_image=False
     wv=warp_fn(ch,1.0)(v);at.add_mesh(wv.astype(np.float32),f.astype(np.uint32),vn.astype(np.float32))
-    lo_,hi_=100.,2000.
-    po.resolution=1024;po.texels_per_unit=0
+    po.texels_per_unit=0
     at.generate(co,po);r,f2,uv=at[0]
     # one atlas only: binary search of the texel density
-    if at.atlas_count>1 or at.width>1024 or at.height>1024:
+    if at.atlas_count>1 or at.width>A or at.height>A:
         d=at.texels_per_unit
-        while at.atlas_count>1 or at.width>1024 or at.height>1024:
+        while at.atlas_count>1 or at.width>A or at.height>A:
             d*=.97;po.texels_per_unit=d;at=xatlas.Atlas();at.add_mesh(wv.astype(np.float32),f.astype(np.uint32),vn.astype(np.float32));at.generate(co,po)
         r,f2,uv=at[0]
-    uv=uv*np.array([at.width,at.height])/1024.
+    uv=uv*np.array([at.width,at.height])/A
     v2=v[r];n2=vn[r];f2=f2.astype(np.int64)
     d,I=m.f(v2)
     j,w=weights(ch,v,f,m.f(v)[1]);j=j[r];w=w[r]
@@ -158,8 +157,8 @@ def build(cid,draft=False,tris=None,log=True):
     lum=aoC*np.clip(sh,.3,1.3)[:,None]
     C=np.clip(C*(lum*(1-em[:,None])+em[:,None]),0,1)
     img=np.zeros((R,R,3));img[k]=C;cov=k.astype(float)
-    if R==2048:
-        img=(img*cov[...,None]).reshape(1024,2,1024,2,3).sum((1,3));cv=cov.reshape(1024,2,1024,2).sum((1,3));img=img/np.maximum(cv,1)[...,None];k=cv>0
+    if R!=A:
+        img=(img*cov[...,None]).reshape(A,R//A,A,R//A,3).sum((1,3));cv=cov.reshape(A,R//A,A,R//A).sum((1,3));img=img/np.maximum(cv,1)[...,None];k=cv>0
     q=ndimage.distance_transform_edt(~k,return_distances=False,return_indices=True);img=img[q[0],q[1]]
     im=Image.fromarray((img*255+.5).astype(np.uint8));bf=io.BytesIO();im.save(bf,'JPEG',quality=90,subsampling=0,optimize=True)
     # write
@@ -193,4 +192,5 @@ def fine_ao(m,lo,hi,P,N):
     return ao(G,lo.astype(float),h,P,N,fib(56),.24)
 if __name__=='__main__':
     a=[x for x in sys.argv[1:] if not x.startswith('--')];ids=list(cast.CAST) if a[0]=='all' else a[0].split(',')
-    for i in ids:build(i,'--draft' in sys.argv)
+    for i in ids:
+        build(i,'--draft' in sys.argv)

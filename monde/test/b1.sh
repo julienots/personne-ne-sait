@@ -1,0 +1,1 @@
+timeout 110 node test/bande.js "M.ciel.set(10);M.ph.add(0,0,14,3,.5,0,18);P.pos(0,.1,17,3.14);M.cam.yaw=0;go(10)" "({m:1,a:Math.PI,y:1})" 12 9 "1.9 4.2 1" "P.pos(0,.1,19,3.14);go(5)" "({m:1,a:Math.PI,y:1,course:true})" 7 12 "1.9 5 1" "P.pos(0,26,40,3.14);go(8);" "({m:1,a:0,y:1,sautT:k<70,sautD:1,frappe:k==75})" 12 9 "1.2 5 1"

@@ -102,7 +102,7 @@ def construire():
     k.ent('patrouille',X+7.2,Y,0,id='ronde_refectoire',pts=[[round(pol(7.2,a,X,Y)[0],2),0,round(-pol(7.2,a,X,Y)[1],2)] for a in range(0,360,30)],boucle=1)
     for x,y,z,d,i in((*pol(13.2,20,X,Y),6.2,200,0),(*pol(13.2,200,X,Y),6.2,20,1),(*pol(75.3,91),4.1,271,2),(*pol(42.7,117.5),4.2,118,3)): k.ent('camera',x,y,z,k.cap(*pol(1,d)),id='cam_nord%d'%i)
     k.ent('eclat',X,Y,HR+6,id='ec_lanterne');k.ent('eclat',*pol(66.5,80.8),h+1,id='ec_cuisine')
-    k.ent('course',*pol(47,113),5.2,id='course_nord',nom='La vapeur',pts=[[round(p[0],2),p[2],round(-p[1],2)] for p in((*pol(55.5,125),5.2),(*pol(46,113),5.2),(*B_,8.6),(*pol(12,120,X,Y),8.6),(*pol(67.4,93),5.),(*pol(72.3,83),5.),(*pol(9.9,50,X,Y),8.6),(*pol(12.5,275,X,Y),8.6),(*pol(22,90),15.7),(*pol(9.5,60),20))])
+    k.ent('eclat',*pol(66.2,98),6.2,id='ec_buee');k.ent('course',*pol(47,113),5.2,id='course_nord',nom='La vapeur',pts=[[round(p[0],2),p[2],round(-p[1],2)] for p in((*pol(55.5,125),5.2),(*pol(46,113),5.2),(*pol(12.6,195,X,Y),8.6),(*pol(11.9,125,X,Y),8.6),(*pol(66.8,93),5.),(*pol(72.3,83),5.27),(*pol(9.9,50,X,Y),8.6),(*pol(12.5,275,X,Y),8.6),(*pol(22,90),15.),(*pol(9.5,60),20))])
     return k
 def pont_leger(k,A,za,B,zb,w=1.5,lot='ext'):
     """passerelle de planches entre deux toits (rampe), garde-corps d'un seul côté"""

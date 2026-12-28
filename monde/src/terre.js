@@ -17,6 +17,7 @@ const TERR=`uniform sampler2DArray uDet;uniform sampler2D uMsk;
   if(ch>.01){vec4 g=texture(uDet,vec3(u*.8,17.));c=mix(c,g.rgb*g.rgb*2.*vec3(.20,.185,.16),ch*(1.-roc*.6));ht=mix(ht,g.a,ch);}
   if(ne>.01){vec4 g=texture(uDet,vec3(u*.6,16.));c=mix(c,g.rgb*g.rgb*2.*vec3(.62,.68,.72),ne);}
   float bord=smoothstep(-22.6,-24.2,w.y);c*=1.-.5*bord;return c;}`;
+const multi=(g,mt,n)=>{const m=new THREE.Mesh(g,mt);m.frustumCulled=false;m.matrixAutoUpdate=false;m.isBatchedMesh=true;m._multiDrawInstances=null;m._matricesTexture=m._indirectTexture=m._colorsTexture=null;m._multiDrawStarts=new Int32Array(n);m._multiDrawCounts=new Int32Array(n);m._multiDrawCount=0;return m;};
 export class Terre{
   constructor(gfx,phys){this.gfx=gfx;this.ph=phys;this.g=new THREE.Group();gfx.scene.add(this.g);this.msh=[];this.lampes=[];this.zones=[];this.ents=[];this.uMsk={value:null};this.q=2;}
   relief(J,buf,msk){const n=J.n,R=new Uint16Array(buf),H=new Float32Array(n*n);for(let i=0;i<n*n;i++)H[i]=J.hmin+R[i]/65535*(J.hmax-J.hmin);this.ph.terrain(J,H);this.H=H;this.J=J;
@@ -38,8 +39,14 @@ export class Terre{
        const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(Q,4,true));const cx=J.x0+(ci+.5)*C*J.pas,cz=J.z0+(cj+.5)*C*J.pas;
        // cellules supprimées : trous et intérieur de l'enceinte
        const cut=this.idx.map((I,l)=>{const O=[];const inR=(i,j)=>{const x=J.x0+(ci*C+i)*J.pas,z=J.z0+(cj*C+j)*J.pas;return x*x+z*z<(this.ph.rIn-2.2)**2;};const T=this.ph.trou;let any=false;for(let q=0;q<I.length;q+=3){const f=k=>k<w*w?[k%w,(k/w)|0]:null;const a=f(I[q]),b=f(I[q+1]),c=f(I[q+2]);if(a&&b&&c){if(inR(...a)&&inR(...b)&&inR(...c)){any=true;continue;}if(l===0&&T.size){const i=Math.min(a[0],b[0],c[0]),j=Math.min(a[1],b[1],c[1]);if(T.has((cj*C+j)*n+ci*C+i)){any=true;continue;}}}else if(this.ph.rIn){const p=I[q]*3,x=P[p],z=P[p+2];if(x*x+z*z<this.ph.rIn**2){any=true;continue;}}O.push(I[q],I[q+1],I[q+2]);}return any?new THREE.BufferAttribute(new Uint16Array(O),1):null;});
-       const m=new THREE.Mesh(g,this.tm);m.matrixAutoUpdate=false;g.boundingSphere=new THREE.Sphere(new V3(cx,(lo+hi)/2,cz),Math.hypot(C*J.pas*.7072,(hi-lo)/2+4));m.layers.enable(2);this.g.add(m);this.ch.push({m,cx,cz,cut,l:-1,trou:!!cut[0]});}
-    this.ish=this.idx.map(I=>new THREE.BufferAttribute(new Uint16Array(I),1));}
+       this.ch.push({P,Q,cx,cz,cy:(lo+hi)/2,R:Math.hypot(C*J.pas*.7072,(hi-lo)/2+4),cut,l:-1,trou:!!cut[0]});}
+    this.fusionne();}
+  // tout le relief dans un seul tampon : un appel de dessin, chaque dalle garde son niveau de détail
+  fusionne(){const L=this.ch,nv=L[0].P.length/3,P=new Float32Array(L.length*nv*3),Q=new Int8Array(L.length*nv*4);let ni=0;for(const c of L)for(let l=0;l<4;l++)ni+=(c.cut[l]?c.cut[l].array:this.idx[l]).length;const I=new Uint32Array(ni);let o=0;
+    L.forEach((c,k)=>{P.set(c.P,k*nv*3);Q.set(c.Q,k*nv*4);c.p=[];for(let l=0;l<4;l++){const A=c.cut[l]?c.cut[l].array:this.idx[l];for(let q=0;q<A.length;q++)I[o+q]=A[q]+k*nv;c.p.push([o,A.length]);o+=A.length;}c.P=c.Q=c.cut=null;});
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(Q,4,true));g.setIndex(new THREE.BufferAttribute(I,1));g.boundingSphere=new THREE.Sphere(new V3(),1e5);
+    const m=this.sol=multi(g,this.tm,L.length);m.layers.enable(4);m.onBeforeRender=(r,s,cam)=>{const fr=this.cadre(cam),sp=this.sp2,S=m._multiDrawStarts,N=m._multiDrawCounts;let n=0;for(const c of L){sp.center.set(c.cx,c.cy,c.cz);sp.radius=c.R;if(!fr.intersectsSphere(sp))continue;const q=c.p[c.l];if(!q[1])continue;S[n]=q[0]*4;N[n++]=q[1];}m._multiDrawCount=n;};this.g.add(m);}
+  cadre(cam){const fr=this.f2||(this.f2=new THREE.Frustum()),pm=this.p2m||(this.p2m=new THREE.Matrix4());this.sp2||(this.sp2=new THREE.Sphere());pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);return fr.setFromProjectionMatrix(pm);}
   mask(x,z,k){const i=clamp(((x+512)|0),0,1023),j=clamp(((z+512)|0),0,1023);return this.mk[(j*1024+i)*4+k]/255;}
   matiere(x,z){const n=this.ph.norm(x,z,[0,0,0]);if(this.mask(x,z,2)>.5)return'neige';if(n[1]<.74)return'roche';if(this.mask(x,z,1)>.45)return'gravier';return this.mask(x,z,0)>.4?'herbe':'terre';}
   // ----- eau
@@ -67,7 +74,7 @@ export class Terre{
   nature(J,buf){this.esp=[];const mat=(imp)=>new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,side:THREE.DoubleSide,uniforms:{...U},vertexShader:HEAD+`in vec3 position;in vec4 normal;in vec4 color;in vec2 uv;in vec4 light;in mat4 instanceMatrix;uniform mat4 viewMatrix,projectionMatrix;uniform float uTime;uniform vec4 uWind;uniform sampler2D uNz;out vec3 vW,vN,vC;out vec2 vU;out float vA,vF;flat out float vLay;
       void main(){vec4 w=instanceMatrix*vec4(position,1.);vec3 b=instanceMatrix[3].xyz;float g=textureLod(uNz,b.xz*.009-uTime*uWind.xy*.03,0.).r;float k=light.r;w.xz+=uWind.xy*k*uWind.z*((g-.3)*1.3+sin(uTime*1.7+b.x+w.y*.35)*.16);w.xyz+=normal.xyz*sin(uTime*5.+w.x*2.+w.z*1.7)*.022*k*uWind.z;vF=k;
        vW=w.xyz;vN=mat3(instanceMatrix)*normal.xyz;vC=color.rgb*color.rgb*(.86+.28*fract(b.x*3.17+b.z*1.31));vA=light.a;vU=uv/256.;vLay=floor(normal.w*127.+.5);gl_Position=projectionMatrix*viewMatrix*w;}`,
-      fragmentShader:HEAD+COM+`uniform sampler2DArray uDet;in vec3 vW,vN,vC;in vec2 vU;in float vA,vF;flat in float vLay;out vec4 o;void main(){vec4 t=texture(uDet,vec3(vU,vLay));vec3 a=vC*mix(vec3(1.),t.rgb*t.rgb*2.,.8);vec3 n=normalize(vN);float f=step(.04,vF);if(!gl_FrontFacing&&f<.5)n=-n;float s=shad(vW,n)*nuage(vW);vec3 v=normalize(uCam-vW);
+      fragmentShader:HEAD+COM+`uniform sampler2DArray uDet;in vec3 vW,vN,vC;in vec2 vU;in float vA,vF;flat in float vLay;out vec4 o;void main(){float dc=length(uCam-vW);if(dc<4.6&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>smoothstep(2.6,4.4,dc))discard;vec4 t=texture(uDet,vec3(vU,vLay));vec3 a=vC*mix(vec3(1.),t.rgb*t.rgb*2.,.8);vec3 n=normalize(vN);float f=step(.04,vF);if(!gl_FrontFacing&&f<.5)n=-n;float s=shad(vW,n)*nuage(vW);vec3 v=normalize(uCam-vW);
        vec3 L=jour(n,vA,s);float tr=pow(max(0.,dot(-v,uSun)),2.5);L+=f*uSunC*s*vA*(.22*max(0.,.6-dot(n,uSun)*.5)+tr*.75);L=mix(L,L*(1.-.3*uWet),1.);vec3 c=a*(L+dynL(vW,n)+.004);o=vec4(fin(fog(c,vW)),1.);}`});
     const M=mat();const per=J.especes.map(()=>[]);const P=new Float32Array(buf,J.placements.o??J.placements.v,J.placements.n*6);for(let i=0;i<J.placements.n;i++){const e=P[i*6+5]|0;per[e].push(P.subarray(i*6,i*6+6));}
     J.especes.forEach((E,e)=>{const geos=E.lods.map(l=>{const A=attr(buf,l.v,l.n,28),g=new THREE.BufferGeometry();for(const a in A)g.setAttribute(a,A[a]);g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf.slice(l.i,l.i+l.ni*4)),1));return g;});
@@ -82,7 +89,9 @@ export class Terre{
   // ----- lots construits (prison, hameau...)
   lot(J,buf,lm,nom){this.ph.pack(J.col);let tex=null;if(lm){tex=new THREE.Texture(lm);tex.flipY=false;tex.colorSpace=THREE.NoColorSpace;tex.premultiplyAlpha=false;tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.needsUpdate=true;}
     for(const l of['ext','int','gros','petit']){const S=J.lots[l];if(!S)continue;const A=attr(buf,S.v,S.n,28,l==='ext'||l==='int'?'uv1':0),ix=new THREE.BufferAttribute(new Uint32Array(buf,S.i,S.ni),1),mt=matStat(l,tex);
-      for(const c of S.chunks){const g=new THREE.BufferGeometry();for(const a in A)g.setAttribute(a,A[a]);g.setIndex(ix);g.setDrawRange(c[0],c[1]);g.boundingSphere=new THREE.Sphere(new V3(c[2],c[3],c[4]),c[5]+.1);const m=new THREE.Mesh(g,mt);m.matrixAutoUpdate=false;m.layers.enable(1);if(l==='ext'||l==='gros')m.layers.enable(2);this.g.add(m);this.msh.push({m,x:c[2],y:c[3],z:c[4],r:c[5],d:l==='int'?62:l==='petit'?70:l==='gros'?520:3000,k:l});}}
+      const g=new THREE.BufferGeometry();for(const a in A)g.setAttribute(a,A[a]);g.setIndex(ix);g.boundingSphere=new THREE.Sphere(new V3(),1e5);
+      const ch=[...S.chunks].sort((a,b)=>a[0]-b[0]),n=ch.length,m=multi(g,mt,n);m.layers.enable(3);if(l==='ext'||l==='gros')m.layers.enable(4);let R=0,cx=0,cz=0,cy=0;for(const c of ch){cx+=c[2]/n;cy+=c[3]/n;cz+=c[4]/n;}for(const c of ch)R=Math.max(R,Math.hypot(c[2]-cx,c[3]-cy,c[4]-cz)+c[5]);
+      const o={m,ch,k:l,nom,cx,cy,cz,R,sous:/sous_sol/.test(nom)};m.onBeforeRender=(r,s,cam)=>this.trierLot(o,cam);this.g.add(m);this.msh.push(o);}
     this.zones.push(...J.zones.map(z=>({...z,lot:nom})));this.lampes.push(...J.lamp);this.ents.push(...J.ent.map(e=>({...e,lot:nom})));}
   fini(){this.hal=halos(this.lampes);this.g.add(this.hal);this.zones.sort((a,b)=>(a.x1-a.x0)*(a.z1-a.z0)-(b.x1-b.x0)*(b.z1-b.z0));}
   zone(x,y,z){for(const q of this.zones)if(x>q.x0&&x<q.x1&&z>q.z0&&z<q.z1&&y>q.y0-.5&&y<q.y1)return q;return null;}
@@ -91,7 +100,11 @@ export class Terre{
     let v=0;const D=[[0,1,0,.4],[.6,.8,0,.15],[-.6,.8,0,.15],[0,.8,.6,.15],[0,.8,-.6,.15]];for(const d of D)if(!this.ph.ray(x,y,z,d[0],d[1],d[2],26,3,false))v+=d[3];o[0]=r;o[1]=g;o[2]=b;o[3]=v;return o;}
   qualite(q){this.q=q;if(this.gmesh){this.gmesh.visible=q>0;this.gmesh.geometry.instanceCount=(this.gN*[0,.45,.8,1][q])|0;}}
   maj(dt,cam,dedans){const x=cam.position.x,z=cam.position.z,y=cam.position.y,k=[.7,.85,1,1.2][this.q];
-    if(this.ch)for(const c of this.ch){const d=Math.hypot(c.cx-x,c.cz-z);let l=c.trou?0:d<90*k?0:d<200*k?1:d<380*k?2:3;if(l!==c.l){c.l=l;c.m.geometry.setIndex(c.cut[l]||this.ish[l]);}}
-    for(const c of this.msh){const d=Math.hypot(c.x-x,c.y-y,c.z-z)-c.r;c.m.visible=d<c.d*(c.d<100?k:1);}
-    if(this.gm)this.gmesh.visible=this.q>0&&!dedans;this.nt-=dt;this.trierNature(cam.position);}
+    if(this.ch)for(const c of this.ch){const d=Math.hypot(c.cx-x,c.cz-z);let l=c.trou?0:d<90*k?0:d<200*k?1:d<380*k?2:3;c.l=l;}
+    const rc=Math.hypot(x,z),sous=this.sous=rc<116&&y<-3.4;this.ds=dedans;this.cx=x;this.cy=y;this.cz=z;this.kq=k;for(const c of this.msh){const d=Math.hypot(c.cx-x,c.cz-z)-c.R;c.d=c.k==='int'?(dedans?46*Math.max(.8,k):19):c.k==='petit'?(dedans?30:50)*k:c.k==='gros'?300*k:3000;if(c.sous&&!sous)c.d=y<1.5?16:7;else if(sous&&!c.sous)c.d=c.nom==='prison_tour'?20:9;c.m.visible=d<c.d;}
+    if(this.sol)this.sol.visible=!sous;if(this.esp)for(const e of this.esp)if(sous)for(const m of e.im)m.visible=false;
+    if(this.gm)this.gmesh.visible=this.q>0&&!dedans;if(!sous)this.trierNature(cam.position);}
+  /** choisit les morceaux visibles pour la caméra qui dessine (vue ou ombre) et les groupe en un seul appel */
+  trierLot(o,cam){const m=o.m,S=m._multiDrawStarts,C=m._multiDrawCounts,fr=this.cadre(cam),sp=this.sp2;const om=cam.isOrthographicCamera,D=om?(o.k==='petit'?Math.min(o.d,this.ds?9:22):o.k==='int'?this.ds?Math.min(o.d,20):6:o.d):o.d;let n=0,e=-1;
+    for(const c of o.ch){if(Math.hypot(c[2]-this.cx,c[3]-this.cy,c[4]-this.cz)-c[5]>D)continue;sp.center.set(c[2],c[3],c[4]);sp.radius=c[5]+.1;if(!fr.intersectsSphere(sp))continue;if(e===c[0])C[n-1]+=c[1];else{S[n]=c[0]*4;C[n++]=c[1];}e=c[0]+c[1];}m._multiDrawCount=n;}
 }

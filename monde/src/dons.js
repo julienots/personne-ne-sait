@@ -54,14 +54,14 @@ export class Dons{
   marque(){const M=this.M,P=M.P;for(const r of M.vie.pres)r.f?.xray(r.d<this.eR&&r.role==='garde'?[1,.42,.2]:r.nom?[.3,.95,.75]:null);}
 }
 // ---- coups d'Ilan
-const COMBO=['jab','cross','hook','kick'];
+const COMBO=['jab','cross','heavy_punch','kick'];
 export class Combat{
   constructor(M){this.M=M;this.tension=0;this.n=0;}
   maj(dt){const V=this.M.vie;this.tension=V.nk||V.jetons.length?1:Math.max(0,this.tension-dt*.5);const P=this.M.P;if(this.tension>0||P.ct>0){let b=null,bd=11;for(const r of V.pres){if(r.hs||r.role!=='garde'&&r.st!=='rixe'||r.st==='vie')continue;const e=Math.abs(angd(P.h,hd(P,r)));const d=r.d+e*2;if(d<bd){bd=d;b=r;}}this.M.regard=b;}else this.M.regard=null;}
   trouve(a,R){const P=this.M.P;let b=null,bs=1e9;for(const r of this.M.vie.pres){if(r.hs||r.role==='medecin'||Math.abs(r.y-P.y)>1.7)continue;const d=r.d;if(d>R)continue;const e=Math.abs(angd(a,hd(P,r)));if(e>1.5&&d>1.4)continue;const s=d+e*2.4+(r.role==='garde'||r.st==='rixe'?0:4);if(s<bs){bs=s;b=r;}}return b;}
   frappe(P,i){const M=this.M,cap=P.cap;const a=i.m>.2?i.a:P.dir,ch=P.v>9;let q=this.trouve(a,cap?6.2:3.4);const jeu=M.jeu?.aPortee?.(P.x,P.y,P.z,2.6);
     if(P.bas&&q&&q.d<1.9&&(q.st==='vie'||q.st==='sus')&&Math.abs(angd(q.h,hd(P,q)))<1.2){this.dos(q);return;}
-    const n=P.ct>0?(P.combo+1)%4:0;P.combo=n;P.ct=.75;let c=ch?'heavy_punch':COMBO[n];if(cap&&n===3)c='uppercut';const d=q?hd(P,q):a;P.dir=P.h=d;const fin=n===3||ch,T=fin?.46:.3,ft=Math.max(.05,frappeT(c)),imp=fin?.17:.1;const go=q&&q.d>1.25?Math.min(cap?5:1.6,q.d-1.05)/imp*.92:ch?5:1.6;
+    const n=P.ct>0?(P.combo+1)%4:0;P.combo=n;P.ct=.75;let c=ch?'heavy_punch':COMBO[n];if(cap&&n===3)c='uppercut';const d=q?hd(P,q):jeu?hd(P,jeu):a;P.dir=P.h=d;const fin=n===3||ch,T=fin?.46:n===2?.38:.3,ft=Math.max(.05,frappeT(c)),imp=fin?.17:n===2?.15:.1;const go=q&&q.d>1.25?Math.min(cap?5:1.6,q.d-1.05)/imp*.92:ch?5:1.6;
     A.sfx('whoosh',{v:.6,p:fin?.85:1.05});P.geste(c,T,{speed:clamp(ft/imp,.6,3.4),fade:.05,at:imp,armure:fin,dg:[Math.sin(d)*go,Math.cos(d)*go,imp],fn:()=>{let ok=0;const F=cap?2.1:1;for(const r of [...M.vie.pres]){if(r.st==='tenu'||r.st==='ko'||r.st==='vol'||Math.abs(r.y-P.y)>1.7)continue;const dd=Math.hypot(r.x-P.x,r.z-P.z),e=Math.abs(angd(P.h,hd(P,r)));if(dd>(fin?2.3:1.85)||e>(fin?1:.75)&&dd>.7)continue;if(r!==q&&!fin&&ok)continue;if(r.role==='medecin')continue;ok++;const D=(fin?15:8.5)*F*(S.d.achats.gants?1.25:1);r.blesse(D,P,cap&&fin?{lance:ch?17:11,vy:c==='uppercut'?9:4.5,fort:1}:fin?{pousse:5,sonne:.7,fort:cap}:{pousse:cap?4:2.2,sonne:.42});M.gfx.light(r.x,r.y+1.2,r.z,3,cap?DON:[1,.8,.5],1.4,.12);M.etincelles((r.x+P.x)/2,P.y+1.25,(r.z+P.z)/2,fin?12:6,cap?DON:[1,.85,.5]);}
       if(jeu)M.jeu.frappe(P.x+Math.sin(P.h),P.y+1.1,P.z+Math.cos(P.h),1.7,(fin?22:12)*F,cap?1:0);for(const o of M.objets){if(o.st!=='repos')continue;const e=Math.hypot(o.x-P.x,o.z-P.z);if(e<1.6+o.r&&Math.abs(o.y-P.y)<1.5&&Math.abs(angd(P.h,hd(P,o)))<.8){o.lance(Math.sin(P.h)*(cap?20:7),cap?5:2.5,Math.cos(P.h)*(cap?20:7),cap);ok++;break;}}
       if(ok){A.sfx(fin?'punch_heavy':'punch_light');M.cam.coup(fin?.38:.16);A.buzz(fin?35:14);M.arret=fin?.07:.035;if(cap&&fin)M.don(P,.7,'main');}}});}

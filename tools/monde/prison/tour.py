@@ -80,7 +80,7 @@ def construire():
     k.spot('garde',*pol(4.0,275),0,a=270,id='hall_tour');k.spot('garde',*pol(9.4,150),ZB,a=150,id='balcon_tour');k.spot('garde',*pol(8.2,250),ZO,a=70,id='oeil_1');k.spot('garde',*pol(8.2,325),ZO,a=145,id='oeil_2')
     k.ent('patrouille',*pol(9.4,0),ZB,id='ronde_balcon',pts=[[round(pol(9.4,a)[0],2),ZB,round(-pol(9.4,a)[1],2)] for a in range(0,360,30)],boucle=1)
     k.ent('camera',*pol(6.7,300),4.2,k.cap(*pol(1,120)),id='cam_hall');k.ent('camera',*pol(10.8,20),ZO+7.4,k.cap(*pol(1,200)),id='cam_oeil');k.ent('camera',*pol(7.6,60),ZB+3,k.cap(*pol(1,60)),id='cam_balcon')
-    k.ent('eclat',0,0,ZO+20.2,id='ec_fleche');k.ent('eclat',*pol(12.3,135),ZO+1,id='ec_corniche');k.ent('carnet',*pol(9.7,60),ZO+1.1,id='carnet_oeil');k.ent('oeil',0,0,46,id='oeil',r=2.8)
+    k.ent('eclat',*pol(24,314),14.4,id='ec_passerelle');k.ent('eclat',0,0,ZO+20.2,id='ec_fleche');k.ent('eclat',*pol(12.3,135),ZO+1,id='ec_corniche');k.ent('carnet',*pol(9.7,60),ZO+1.1,id='carnet_oeil');k.ent('oeil',0,0,46,id='oeil',r=2.8)
     return k
 def passerelle(k,a,r0,z0,r1,z1):
     """tablier métallique, arc porteur, haubans"""

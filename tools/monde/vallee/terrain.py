@@ -93,6 +93,7 @@ nat=H.copy()
 W=lambda f,s,a:fbm(X,Z,f,3,s)*a
 def cerc(cx,cz,r): return np.hypot(X-cx,Z-cz)-r
 lac=smin(smin(cerc(-268,-122,104),cerc(-196,-46,44),30),smin(cerc(-322,20,62),cerc(-328,110,46),30),34)+W(1/52,101,11)
+_t=np.clip((Z+34)/72,0,1);lac=smin(lac,np.hypot(X-(-197-2*_t),Z-(-34+72*_t))-12+W(1/30,103,2),16)   # anse du ponton
 ouest=ss(-100,-128,X)*ss(135,95,np.abs(Z+20))       # côté falaise du plateau
 fond=-24-np.clip(-lac,0,60)*.42;fond=np.maximum(fond,-39+W(1/40,111,2))
 rive=-24+np.clip(lac,0,None)*(.16+.75*ss(3,26,lac))+np.clip(lac-26,0,None)*.6

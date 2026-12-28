@@ -29,7 +29,7 @@ def maison(k,nom,w,d,et,cm,ct,seed,entre=None,pans_=True,luc=1,tour=0,appentis=0
         s.prop('petit','suspension',0,-.2,.45);s.lampe(0,-.2,2.75,70,'#ffbe7a',0);meubler(s,entre-1,w-.8,d-.8)
         # battant ouvert, rabattu à l'intérieur
         q=P();q.box(1.45,.08,2.45,.74,0,.12,vol,PLANCHE,b=.02,seg=1);[q.box(1.2,.03,.09,.72,-.05,zz,DRK,METAL,b=0) for zz in(.5,1.9)];coller(s,'petit',q,xd-.78,-d/2+.42,0,82)
-        s.gros.tube([(xd-.86,-d/2-.03,0),(xd-.86,-d/2-.03,2.6),(xd-.5,-d/2-.03,2.84),(xd+.5,-d/2-.03,2.84),(xd+.86,-d/2-.03,2.6),(xd+.86,-d/2-.03,0)],.12,PIERRE,ROCHE,m=6);s.zone(nom,'Une maison du hameau',-w/2+.3,-d/2+.3,w/2-.3,d/2-.3,-.3,3.6,1,'a_maison');s.ent('spot',0,.9,.12,180,id=nom+'_in',type='villageois')
+        s.gros.tube([(xd-.86,-d/2-.03,0),(xd-.86,-d/2-.03,2.6),(xd-.5,-d/2-.03,2.84),(xd+.5,-d/2-.03,2.84),(xd+.86,-d/2-.03,2.6),(xd+.86,-d/2-.03,0)],.12,PIERRE,ROCHE,m=6);s.zone(nom,'Une maison du hameau',-w/2+.3,-d/2+.3,w/2-.3,d/2-.3,-.3,3.6,1,'a_maison');s.ent('spot',0,.9,.12,180,id=nom+'_in',type='villageois');nom=='m4' and s.ent('spot',.6,-.4,.12,180,id='rep_hameau',nom='Le refuge du hameau',type='repaire')
     # collisions
     if entre is None: s.cbox(0,0,w/2,d/2,-1.6,H1);s.cbox(0,0,w/2+.15,d/2+.15,-1.6,.4,0,4)
     else:
@@ -87,7 +87,7 @@ def place(k):
     s.ccyl(0,0,R,-.6,.09)
     # fontaine : trois vasques et l'œil de pierre
     p=s.ext;p.lathe([(3.25,-.3),(3.25,.18),(3.0,.24),(2.75,.30),(2.7,.82),(2.95,.92),(2.95,1.05),(2.55,1.06),(2.5,.45),(0,.40)],c=PIERRE,layer=ROCHE,n=36);p.lathe([(.55,.4),(.40,.9),(.34,1.7),(.5,1.9),(1.35,2.15),(1.42,2.28),(1.28,2.27),(.3,2.08),(.24,2.9),(.34,3.05),(.75,3.2),(.80,3.3),(.68,3.28),(0,3.12)],c=PIERRE,layer=ROCHE,n=24)
-    p=s.gros;p.cyl(2.52,.02,0,0,.84,'#2f6d78',CLOTH,n=30,b=0);p.cyl(1.30,.02,0,0,2.24,'#3d8590',CLOTH,n=20,b=0);p.sph(.42,0,0,3.72,PIERRE,ROCHE,n=16);p.sph(.24,0,-.27,3.75,'#c9d6cf',ROCHE,n=12);p.sph(.12,0,-.47,3.76,DRK,ROCHE,n=8)
+    p=s.gros;p.cyl(2.52,.02,0,0,.84,'#2f6d78',METAL,n=30,b=0);p.cyl(1.30,.02,0,0,2.24,'#3d8590',METAL,n=20,b=0);p.sph(.42,0,0,3.72,PIERRE,ROCHE,n=16);p.sph(.24,0,-.27,3.75,'#c9d6cf',ROCHE,n=12);p.sph(.12,0,-.47,3.76,DRK,ROCHE,n=8)
     for a in range(6): t=a*math.pi/3+.3;c,q=math.cos(t),math.sin(t);p.tube([(c*1.36,q*1.36,2.28),(c*1.62,q*1.62,2.12),(c*1.78,q*1.78,1.5),(c*1.82,q*1.82,.86)],[.05,.05,.035,.05],'#bfe3e2',CLOTH,m=4,emit=.12)
     s.ccyl(0,0,2.95,-.3,1.05);s.ccyl(0,0,.5,1.05,2.2);s.ccyl(0,0,1.4,2.1,2.3);s.ccyl(0,0,.45,2.3,4.1);s.lampe(0,-2,1.3,40,'#8fe0ff',1)
     for i,a in enumerate((35,100,155,215,265,320)): t=math.radians(a);x,y=10.6*math.cos(t),10.6*math.sin(t);s.prop('petit','banc',x,y,.09,a+90);s.ent('spot',x*.93,y*.93,.1,a+90,id='banc%d'%i,type='banc')
@@ -193,7 +193,7 @@ def garages(k):
         for j in range(3-i): s.petit.tor(.32,.13,x_,y_,.24+j*.25,DRK,CLOTH,n=14,m=6)
     s.lampe(-w/3,0,3.7,110,'#ffc98a',1);s.lampe(0,0,3.7,110,'#ffc98a',1);s.lampe(0,-d/2-1,3.4,120,'#ffb066',1);s.zone('garages','Les garages',-w/2,-d/2,w/2,d/2,-.3,5.5,1,'a_garage')
     p=s.gros;p.lathe([(.34,0),(.34,.12),(.28,.2),(.28,1.5),(.36,1.62),(.36,1.75),(.2,2.0),(.05,2.1)],w/2+2.2,-d/2-1.5,0,RED,METAL,n=12);p.cyl(.2,.05,w/2+2.2,-d/2-1.8,1.35,CRM,axis='y',n=12,b=0,emit=.4);p.tube([(w/2+2.5,-d/2-1.5,1.3),(w/2+2.9,-d/2-1.6,.5),(w/2+2.6,-d/2-1.7,.25),(w/2+2.35,-d/2-1.8,.9)],.03,DRK,m=4,bend=.2);s.ccyl(w/2+2.2,-d/2-1.5,.36,-.5,2.1)
-    s.ent('spot',-w/3,.4,.1,0,id='jeep_garage1',type='jeep');s.ent('spot',0,.2,.1,0,id='jeep_garage2',type='jeep');s.ent('spot',3.4,-d/2-3,s.sol(3.4,-d/2-3),0,id='mecano',type='garde');s.ent('eclat',w/3,0,H+2.6,0,id='toit_garage');s.fin()
+    s.ent('baril',-2.9,-7.2,s.sol(-2.9,-7.2));s.ent('caisse',2.4,-7.4,s.sol(2.4,-7.4));s.ent('caisse',3.6,-7.0,s.sol(3.6,-7.0));s.ent('spot',-w/3,.4,.1,0,id='jeep_garage1',type='jeep');s.ent('spot',0,.2,.1,0,id='jeep_garage2',type='jeep');s.ent('spot',3.4,-d/2-3,s.sol(3.4,-d/2-3),0,id='mecano',type='garde');s.ent('eclat',w/3,0,H+2.6,0,id='toit_garage');s.fin()
 def vie(k,lot):
     if lot=='a':
         potager(k,112,318,-20);linge(k,90,297,60);potager(k,6,268,30)
@@ -206,13 +206,13 @@ def vie(k,lot):
         for i in range(8): x,y=-2+(i%4)*1.8,-1.4+(i//4)*2.6;z=s.sol(x,y);q=P();q.slab(sa.translate(sg.box(-.32,-.3,.32,.4).union(sg.Point(0,.4).buffer(.32)),0,0),0,.14,PIERRE,ROCHE,b=.03);d=q.data();d[0]=np.stack([d[0][:,0],d[0][:,2],d[0][:,1]+.3],1);d[1]=np.stack([d[1][:,0],d[1][:,2],d[1][:,1]],1);d[0]=d[0].reshape(-1,3,3)[:,::-1].reshape(-1,3);d[1]=d[1].reshape(-1,3,3)[:,::-1].reshape(-1,3);coller(s,'petit',d,x,y,z-.05,r.uniform(-8,8));s.cbox(x,y+.07,.32,.1,z-.2,z+1.0,0,2)
         s.ent('spot',0,-3,s.sol(0,-3),0,id='tombes',type='villageois');s.fin()
 def main(l):
-    k=Pack('vallee_hameau'+l)
+    alleger(.72);k=Pack('vallee_hameau'+l)
     if l=='a':
         terrain_occ(k,-8,250,150,352);place(k)
         maison(k,'m1',8.2,6.8,2,'#d9c9a3','#9a4a30',1,luc=0,balcon=1);maison(k,'m2',9.4,7.4,1,'#7fa39a','#b0603a',2,entre=1,luc=2,vol=RST);maison(k,'m6',8.6,6.8,2,'#c9835a','#7d4636',6,entre=2,luc=1,vol=PETD);maison(k,'m7',7.2,6.4,1,'#e0d2b0','#a8543a',7,luc=1,appentis=1,vol=PETL);maison(k,'m8',7.0,6.6,2,'#a9b59a','#8a4630',8,luc=0,tour=1,vol=OCR)
         vie(k,'a')
         for x,z in((36,262),(18,238),(46,290)): lampadaire(k,x+4.6,z,-90 if 1 else 90)
-        k.ent('patrouille',60,-316,12.1,0,id='hameau',pts=[[60,12.1,312],[76,12.1,322],[78,12.1,338],[62,12.1,348],[44,12.1,340],[43,12.1,322]]);k.zone('hameau','Le hameau des gardiens',0,-250,150,-420,0,60,0,'a_hameau')
+        k.ent('caisse',71,-341,12.1);k.ent('caisse',46,-318,12.1);k.ent('baril',72.5,-320,12.1);k.ent('patrouille',60,-316,12.1,0,id='hameau',pts=[[60,12.1,312],[76,12.1,322],[78,12.1,338],[62,12.1,348],[44,12.1,340],[43,12.1,322]]);k.zone('hameau','Le hameau des gardiens',0,-250,150,-420,0,60,0,'a_hameau')
         k.ent('eclat',PX,-PZ,16.6,0,id='fontaine')
     else:
         terrain_occ(k,0,335,156,424);maison(k,'m3',8.0,7.2,2,'#cdb68a','#94503a',3,luc=1,balcon=1,vol=RED);maison(k,'m4',9.0,7.2,1,'#b9a585','#7d4636',4,entre=3,luc=2,vol=PET,appentis=1);maison(k,'m5',7.4,7.0,2,'#d8b27a','#a8543a',5,luc=0,appentis=1,vol=PETD);maison(k,'m9',7.8,6.6,1,'#8fa8a0','#9a4a30',10,luc=1,tour=1,vol=RST)
@@ -223,7 +223,7 @@ def main(l):
             p.box(1.0,.8,.5,x_,-4.5,.1,WOD,PLANCHE,b=.02,seg=1,rot=(12,0,0));r=random.Random(i);[p.sph(.10,x_-.36+(j%4)*.24,-4.75+(j//4)*.24,.66+(j//4)*.05,[OCR,'#7d9a46',RED][i],CLOTH,n=6) for j in range(12)]
         s.cbox(-2.1,-4.5,1.65,.42,0,.7,0,2);p.box(3.4,.12,.7,1.9,-4.02,3.0,PETD,PLANCHE,b=.05,seg=1)
         for i in range(8): p.box(.24,.03,.34,.55+i*.38,-4.10,3.18,CRM,METAL,b=.02,seg=1,emit=.35)
-        s.ent('spot',-2,-5.9,s.sol(-2,-5.9),180,id='epicerie',type='villageois');chapelle(k);garages(k);vie(k,'b')
+        s.ent('spot',-2,-5.9,s.sol(-2,-5.9),180,id='marchande',type='villageois');k.ents.insert(0,k.ents.pop());s.ent('spot',2.9,-4.7,s.sol(2.9,-4.7),0,id='colis_epicerie',type='colis');k.ents.insert(0,k.ents.pop());chapelle(k);garages(k);vie(k,'b')
         for x,z,a in((112,325,0),(98,334,180),(60,385,60)): lampadaire(k,x,z,a)
         x,z,_,y,_=PADS['relais_h'];relais(k,x,z,y,face(x,z),'hameau')
     for i,q in enumerate(k.ents): pass

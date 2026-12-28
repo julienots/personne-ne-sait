@@ -46,48 +46,71 @@ def jupe(g,y,r,hh,n,c0,c1,w0,w1,rnd,dents=.24,rings=2,cx=0,cz=0,ao0=.3):
     for k in range(rings-1):
         for j in range(m): a,b=1+k*m+j,1+k*m+(j+1)%m;T+=[[a,b,a+m],[b,b+m,a+m]]
     g.add(np.array(P),np.array(N),np.array(C),np.array(Wn),np.array(A),HERBE,T)
-def feuille(g,c,n,sz,cx,cl,w,rnd,q=2,ctr=None,ao=1.,cour=.35,asp=1.):
-    """nappe bombée à contour irrégulier posée sur une masse de feuillage ; normale = depuis le centre de la couronne"""
-    n=n/np.linalg.norm(n);u=np.cross(n,[0,1,0.05]);u/=np.linalg.norm(u);v=np.cross(u,n);a=rnd.uniform(0,6.28);u,v=u*math.cos(a)+v*math.sin(a),v*math.cos(a)-u*math.sin(a);m={2:8,1:5,3:10}[q];P=[c+n*sz*cour*.45];N=[n];C=[cx*.92];T=[];A=[ao*.8]
+def fronde(g,b,yaw,L,W,dr,c0,c1,w0,w1,ns,rnd,cy,Rm,lev=.10,ao0=.22):
+    """palme de sapin : nervure qui ploie, dents fines de chaque côté ; normales en bulle (aucune facette). (cy,Rm) : centre et rayon de la bulle"""
+    d=np.array([math.sin(yaw),0,math.cos(yaw)]);s=np.array([d[2],0,-d[0]]);b=np.array(b,float);k=np.arange(ns+1)/ns;cv=rnd.uniform(-.16,.16)
+    sp=b+d*(L*k)[:,None]+s*(cv*L*k**2)[:,None];sp[:,1]+=L*lev*np.sin(k*2.3)-dr*k**1.7;P=[*sp];K=[*k];S=[0.]*(ns+1);T=[]
+    for q in(-1,1):
+        for i in range(ns):
+            t=(i+.5)/ns;w=W*(.42+1.15*math.sin(min(1,t*1.25+.12)*math.pi*.92)**.8*(1-t*.45))*rnd.uniform(.78,1.18);tt=min(1,t+.55/ns+.16);e=b+d*L*tt+s*(q*w+cv*L*tt**2);e[1]+=L*lev*math.sin(tt*2.3)-dr*tt**1.7-w*rnd.uniform(.34,.58);T.append([i,len(P),i+1] if q<0 else [i,i+1,len(P)]);P.append(e);K.append(tt);S.append(.8)
+    e=sp[-1]+d*L*.11-[0,dr*.16,0];T.append([ns-1,ns,len(P)]);P.append(e);K.append(1.);S.append(.6)
+    P=np.array(P);K=np.array(K);S=np.array(S);u=np.clip(K*.55+S*.45,0,1)[:,None];C=c0*(1-u)+c1*u;N=(P-[0,cy,0])/Rm;N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-6);N=N+[0,.42,0]
+    g.add(P,N,C,w0+(w1-w0)*K**1.3,ao0+(1-ao0)*np.clip(K**.8*.8+S*.22,0,1),HERBE,T)
+def feuille(g,c,n,sz,cx,cl,w,rnd,q=2,ctr=None,ao=1.,cour=.24,asp=1.,cen=None):
+    """rosette de feuillage bombée, bord dentelé ; les normales suivent la rondeur de la grappe, pas la nappe"""
+    n=n/np.linalg.norm(n);u=np.cross(n,[0,1,0.05]);u/=np.linalg.norm(u);v=np.cross(u,n);a=rnd.uniform(0,6.28);u,v=u*math.cos(a)+v*math.sin(a),v*math.cos(a)-u*math.sin(a);m={2:6,1:6,3:8}[q];P=[c+n*sz*cour*.4];C=[cx*.78+cl*.14];T=[];A=[ao*.74];f=lambda p:n if cen is None else ((p-cen[0])/cen[1])/max(1e-6,np.linalg.norm((p-cen[0])/cen[1]))
+    lo=.58 if q!=1 else .78;cx=cx*(tn:=rnd.uniform(.86,1.14));cl=cl*tn
     for j in range(m):
-        t=j*2*np.pi/m;r=sz*(1.05 if j%2 else .62)*rnd.uniform(.82,1.15);p=c+(u*math.cos(t)*asp+v*math.sin(t))*r-n*sz*cour*(r/sz)**2*.75;P.append(p);N.append(n+((p-ctr)/max(1e-6,np.linalg.norm(p-ctr))*.9 if ctr is not None else 0));C.append(cx*(1-.7*(j%2))+cl*.7*(j%2));A.append(ao);T.append([0,1+j,1+(j+1)%m])
-    P=np.array(P);T=np.array(T);f=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]])@n;T[f<0]=T[f<0][:,::-1];g.add(P,np.array(N),np.array(C),w,np.array(A),HERBE,T)
-def masse(g,c,r,k,sz,cx,cl,rnd,q=2,ctr=None,w=(.3,.8),bas=-.25,gold=0):
+        t=(j+rnd.uniform(-.18,.18))*2*np.pi/m;r=sz*(1.04 if j%2 else lo)*rnd.uniform(.86,1.12);P.append(c+(u*math.cos(t)*asp+v*math.sin(t))*r-n*sz*cour*(r/sz)**2*.95);k=.75 if j%2 else .30;C.append(cx*(1-k)+cl*k);A.append(ao*(1. if j%2 else .84));T.append([0,1+j,1+(j+1)%m])
+    P=np.array(P);N=np.array([f(p)+((p-ctr)/max(1e-6,np.linalg.norm(p-ctr))*.55 if ctr is not None else 0)+[0,.12,0] for p in P]);T=np.array(T);fa=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]])@n;T[fa<0]=T[fa<0][:,::-1];g.add(P,N,np.array(C),w,np.array(A),HERBE,T)
+def feuilles(g,c,r,k,L,W,cx,cl,rnd,ctr,w=(.3,.8),bas=-.75):
+    """grappe : k feuilles en losange plié, en désordre, qui débordent d'une bulle ; normales de la bulle (douces)"""
+    c=np.array(c,float);r=np.array(r,float);i=np.arange(k);y=1-(i+.5)/k*(1-bas);h=np.sqrt(np.maximum(0,1-y*y));a=i*2.39996+rnd.uniform(-.25,.25,k);n=np.c_[np.cos(a)*h,y,np.sin(a)*h];p=c+n*r*rnd.uniform(.72,1.06,k)[:,None]
+    f=n/r+rnd.normal(0,.38,(k,3));f/=np.linalg.norm(f,axis=1,keepdims=True);d=rnd.normal(0,1,(k,3))+[0,-.55,0]+n*.55;d-=f*(d*f).sum(1,keepdims=True)*.8;d/=np.linalg.norm(d,axis=1,keepdims=True);s=np.cross(d,f);s/=np.linalg.norm(s,axis=1,keepdims=True);q=rnd.uniform(.7,1.3,k)[:,None];l=L*q;b=W*q*.5
+    P=np.stack([p-d*l*.45,p+s*b-f*b*.35-d*l*.05,p+d*l*.55-f*l*.12,p-s*b-f*b*.35-d*l*.05],1);N=(P-c)/r;N/=np.maximum(np.linalg.norm(N,axis=2,keepdims=True),1e-6);e=P-ctr;N=N+.55*e/np.maximum(np.linalg.norm(e,axis=2,keepdims=True),1e-6)+[0,.12,0]
+    lu=.5+.5*n[:,1];t=rnd.uniform(.82,1.16,k)*(.66+.44*lu);pr=np.clip((np.linalg.norm((p-c)/r,axis=1)-.70)/.36,0,1);m=np.array([.18,.5,.85,.5])[None,:]+(pr[:,None]-.5)*.3;C=(cx*(1-m[...,None])+cl*m[...,None])*t[:,None,None];ao=(.40+.60*lu)[:,None]*(np.array([.72,.9,1.,.9])[None]*(.70+.30*pr[:,None]))
+    o=np.arange(k)[:,None]*4;T=np.concatenate([o+[0,1,2],o+[0,2,3]]);g.add(P.reshape(-1,3),N.reshape(-1,3),C.reshape(-1,3),np.repeat(w[0]+(w[1]-w[0])*rnd.random(k),4),np.clip(ao,0,1).ravel(),HERBE,T)
+def masse(g,c,r,k,sz,cx,cl,rnd,q=2,ctr=None,w=(.3,.8),bas=-.45,gold=0):
     c=np.array(c,float);r=np.array(r,float);ctr=c if ctr is None else np.array(ctr,float)
     for i in range(k):
-        y=1-(i+.5)/k*(1-bas);h=math.sqrt(max(0,1-y*y));a=i*2.39996+gold;n=np.array([math.cos(a)*h,y,math.sin(a)*h]);p=c+n*r*rnd.uniform(.82,1.06);l=.5+.5*n[1];feuille(g,p,n/r+rnd.normal(0,.28,3),sz*rnd.uniform(.8,1.2),cx*(.62+.5*l),cl*(.6+.55*l),w[0]+(w[1]-w[0])*rnd.random(),rnd,q,ctr,.45+.55*l)
-def coeur(g,c,r,col,w=.3,n=6):  # noyau sombre : on ne voit pas à travers
-    a=np.arange(n)*2*np.pi/n;P=[[0,1,0]]+[[math.cos(t)*.95,.25,math.sin(t)*.95] for t in a]+[[math.cos(t+.5)*.8,-.5,math.sin(t+.5)*.8] for t in a]+[[0,-.85,0]];P=np.array(P);T=[]
-    for j in range(n): q=(j+1)%n;T+=[[0,1+q,1+j],[1+j,1+q,1+n+j],[1+q,1+n+q,1+n+j],[1+n+j,1+n+q,2*n+1]]
-    g.add(np.array(c)+P*np.array(r),P,col,w,.35+.25*(P[:,1]+1)/2,HERBE,T)
+        y=1-(i+.5)/k*(1-bas);h=math.sqrt(max(0,1-y*y));a=i*2.39996+gold;n=np.array([math.cos(a)*h,y,math.sin(a)*h]);p=c+n*r*rnd.uniform(.74,1.10);l=.5+.5*n[1];feuille(g,p,n/r+rnd.normal(0,.42 if q==2 else .22,3),sz*rnd.uniform(.72,1.22),cx*(.66+.44*l),cl*(.62+.5*l),w[0]+(w[1]-w[0])*rnd.random(),rnd,q,ctr,.42+.58*l,cen=(c,r))
+def coeur(g,c,r,col,w=.3,n=6,m=3):
+    """noyau rond et sombre : on ne voit pas à travers, sans arêtes"""
+    la=np.linspace(0,np.pi,m+2)[1:-1];P=[[0,1,0]];
+    for i,t in enumerate(la): P+=[[math.sin(t)*math.cos(a)*(1+.06*math.sin(a*3+i)),math.cos(t),math.sin(t)*math.sin(a)*(1+.06*math.cos(a*2+i))] for a in np.arange(n)*2*np.pi/n+i*.5*2*np.pi/n]
+    P+=[[0,-1,0]];P=np.array(P);T=[];z=len(P)-1
+    for j in range(n):
+        q=(j+1)%n;T.append([0,1+q,1+j]);T.append([1+(m-1)*n+j,1+(m-1)*n+q,z])
+        for i in range(m-1): a,b=1+i*n+j,1+i*n+q;T+=[[a,b,a+n],[b,b+n,a+n]]
+    g.add(np.array(c)+P*np.array(r),P,col,w,.30+.32*(P[:,1]+1)/2,HERBE,T)
 E_={}
 def espece(f): E_[f.__name__]=f;return f
 def sapin(h,r,etages,c0,c1,tr,seed,nu=.10,dens=1.,penche=0):
+    """étages de palmes retombantes, silhouette irrégulière (branches cassées, plus longues, inégales)"""
     c0,c1=hx(c0),hx(c1);out=[]
     for lod in(0,1,2):
-        g=G();rnd=np.random.default_rng(seed);yb=h*nu
+        g=G();rnd=np.random.default_rng(seed);yb=h*nu;cou=lambda t:r*((1-t)**.92*(1+.09*math.sin(t*17+seed))+.05)
         if lod<2:
-            m=7 if lod==0 else 4;ys=np.array([-.5,.35,h*.2,h*.55,h*.9]) if lod==0 else np.array([-.5,h*.4,h*.8]);tube(g,[[0,y,0] for y in ys],[tr*1.55,tr*1.05,tr*.8,tr*.45,tr*.12] if lod==0 else [tr*1.4,tr*.7,tr*.2],m,hx('#5b4334'),flute=.18,w=[0,0,.05,.2,.4] if lod==0 else 0,ao=[.5,.7,.55,.4,.4] if lod==0 else .6)
-        n=etages if lod==0 else max(4,int(etages*.62)) if lod==1 else 3
+            m=7 if lod==0 else 4;ys=np.array([-.5,.35,h*.2,h*.55,h*.96]) if lod==0 else np.array([-.5,h*.4,h*.9]);tube(g,[[0,y,0] for y in ys],[tr*1.55,tr*1.05,tr*.8,tr*.45,tr*.10] if lod==0 else [tr*1.4,tr*.7,tr*.15],m,hx('#5b4334'),flute=.18,w=[0,0,.05,.2,.4] if lod==0 else 0,ao=[.5,.7,.5,.35,.6] if lod==0 else .6)
+        n=(etages,max(5,int(round(etages*.66))),5)[lod]
         for i in range(n):
-            t=i/(n-1);y=yb+(h-yb)*(t**.92)*.93;R=r*(1-t)**.86*(1+.10*math.sin(i*2.4+seed))+.10*r;hh=(h-yb)/n*(2.15 if lod<2 else 1.75);w0,w1=.05+.35*t,.18+.55*t
-            nd=max(5,int(round(9-3.6*t))) if lod==0 else 5 if lod==1 else 0
-            if lod==2:
-                k=7;a=np.arange(k)*2*np.pi/k+i;P=np.r_[[[0,min(h,y+hh*1.25),0]],np.c_[np.cos(a)*R*1.02,np.full(k,y-R*.10)+.12*R*np.cos(a*2+i),np.sin(a)*R*1.02]];g.add(P,np.r_[[[0,1,0]],np.c_[np.cos(a),np.full(k,.75),np.sin(a)]],np.r_[[c0*.8+c1*.2],np.tile(c0*.35+c1*.6,(k,1))],np.r_[w0,np.full(k,w1)],np.r_[.6,np.full(k,.8)],HERBE,[[0,1+(j+1)%k,1+j] for j in range(k)]);continue
-            jupe(g,y,R*(.90 if lod==0 else 1.),hh,nd,c0,c1,w0,w1,rnd,dents=.22 if lod==0 else .2,rings=2 if lod==0 else 1)
-            if lod==0:
-                nb=int(round((5-2.6*t)*dens));ph=rnd.uniform(0,6.28)
-                for j in range(nb):
-                    a=ph+j*2*np.pi/nb+rnd.uniform(-.3,.3);L=R*rnd.uniform(1.0,1.22);rameau(g,[math.sin(a)*R*.18,y+hh*.42*rnd.uniform(.6,1.1),math.cos(a)*R*.18],a,L,L*.24,R*rnd.uniform(.26,.46),c0*.95,c1*rnd.uniform(.92,1.2),w0,min(1,w1*1.15),3,rnd)
+            t=i/n;y=yb+(h-yb)*t**.94;R=cou(t);pas=(h-yb)/n;w0,w1=.05+.35*t,.18+.55*t;cy=y-R*.75-pas*.4;Rm=R
+            if lod==2: jupe(g,y-pas*.12,R*1.02,pas*1.75,(8,7,6,5,4)[i],c0*.9+c1*.1,c0*.35+c1*.62,w0,w1,rnd,dents=.24,rings=1,ao0=.35);continue
+            jupe(g,y+pas*.18,R*(.36 if lod==0 else .50),pas*1.35,4 if lod==0 else 3,c0*.55,c0*.8,w0,w0*1.2,rnd,dents=.12,rings=1,ao0=.10)      # ombre intérieure
+            nb=max(4,int(round((11.5-6.*t)*dens))) if lod==0 else max(4,int(round((7.4-4.*t)*dens)));ph=rnd.uniform(0,6.28)
+            for j in range(nb):
+                a=ph+(j+rnd.uniform(-.22,.22))*2*np.pi/nb;L=R*rnd.uniform(.80,1.16)*(.72 if rnd.random()<.08 else 1.);ba=y+pas*rnd.uniform(.05,.75);fronde(g,[math.sin(a)*tr*.3,ba,math.cos(a)*tr*.3],a,L,L*(.17 if lod==0 else .27)+.07,L*rnd.uniform(.30,.46),c0*rnd.uniform(.82,1.02),c1*rnd.uniform(.86,1.18),w0,min(1,w1*1.1),(9 if R>r*.6 else 8 if R>r*.33 else 6) if lod==0 else (4 if R>r*.33 else 3),rnd,cy,Rm)
+        if lod<2:   # flèche
+            for j in range(3): a=j*2.09+.4;fronde(g,[0,h*.93,0],a,r*.13,r*.05,-h*.035,c0,c1,.4,.8,3,rnd,h*.9,r*.15)
         out.append(g.data())
     return out
 @espece
-def sapin_a(): return dict(lods=sapin(11.5,2.9,11,'#26392d','#667a56',.24,3,nu=.14),h=11.5,r=.3,climb=1)
+def sapin_a(): return dict(lods=sapin(11.5,2.9,9,'#26392d','#667a56',.24,3,nu=.14),h=11.5,r=.3,climb=1)
 @espece
-def sapin_b(): return dict(lods=sapin(8.2,1.75,11,'#263d37','#648570',.17,8,nu=.11,dens=.9),h=8.2,r=.22,climb=1)
+def sapin_b(): return dict(lods=sapin(8.2,1.85,9,'#263d37','#648570',.17,8,nu=.11,dens=.9),h=8.2,r=.22,climb=1)
 @espece
-def sapin_geant(): return dict(lods=sapin(18.5,4.3,13,'#1f332c','#58735a',.46,5,nu=.17,dens=1.),h=18.5,r=.5,climb=1)
-def feuillu(seed,tronc,rays,masses,cx,cl,bark,sz,coupe=1):
+def sapin_geant(): return dict(lods=sapin(18.5,4.5,10,'#1f332c','#58735a',.46,5,nu=.17,dens=1.),h=18.5,r=.5,climb=1)
+def feuillu(seed,tronc,rays,masses,cx,cl,bark,sz,coupe=1,larg=.6):
     """tronc : points ; masses : [(centre,rayon,nb nappes)]"""
     cx,cl=hx(cx),hx(cl);out=[];tr=np.array(tronc,float);ctr=np.mean([m[0] for m in masses],0)
     for lod in(0,1,2):
@@ -100,30 +123,34 @@ def feuillu(seed,tronc,rays,masses,cx,cl,bark,sz,coupe=1):
         for c,r,k in masses:
             if lod==2:
                 if c==masses[1][0]: tube(g,[tr[0],tr[3],masses[0][0]],[rays[0]*1.1,rays[3]*1.15,rays[-1]],3,bark(3,0),w=[0,.1,.2],ao=.7,bout=False)
-                if c!=masses[0][0]: continue
-                e=np.array([.55,.3,.35])*(masses is not None);coeur(g,np.array(c)+(0,-.5*r[1],0),np.array(r)*([1.5,1.3,1.5] if r[1]>1 else [1.75,1.5,1.6]),cx*.55+cl*.4,.4,3);continue
-            coeur(g,c,np.array(r)*(.72 if lod==0 else .98),cx*.55 if lod==0 else cx*.75,.3,6 if lod==0 else 4);masse(g,c,r,k if lod==0 else max(3,int(k*.26)),sz*(1 if lod==0 else 1.75),cx,cl,rnd,2 if lod==0 else 1,ctr)
+                if c==masses[-1][0] and len(masses)>4: continue
+                coeur(g,c,np.array(r)*1.14,cx*.5+cl*.42,.4,5,1 if c!=masses[0][0] else 2);continue
+            coeur(g,c,np.array(r)*(.76 if lod==0 else .86),cx*.5 if lod==0 else cx*.6,.3,7 if lod==0 else 5,2)
+            if lod==0: feuilles(g,c,r,int(k*7.4),sz*1.12,sz*1.12*larg,cx,cl,rnd,ctr)
+            else: masse(g,c,r,max(4,int(k*.46)),sz*1.25,cx,cl,rnd,1,ctr)
         out.append(g.data())
     return out
 @espece
 def bouleau():
     bk=lambda n,l:np.array([hx('#e4dfd2') if (i%2==0) else hx('#8d877c') for i in range(n)])
     T=[[0,-.5,0],[.02,.3,0],[.06,.9,.03],[.10,1.5,.05],[.08,2.3,.02],[-.02,3.1,-.04],[-.08,4.,-.02],[0,5.2,.05],[.06,6.6,.08]]
-    return dict(lods=feuillu(11,T,[.24,.17,.15,.14,.13,.11,.09,.065,.03],[((0,7.1,.1),(1.25,1.75,1.25),28),((.85,5.5,.5),(1.15,1.25,1.15),19),((-.85,5.2,-.45),(1.2,1.3,1.1),19),((-.3,4.3,.95),(.95,.95,.95),12),((.35,5.6,-.95),(1.,1.15,1.),13)],'#5d6b34','#b5ab58',bk,.52),h=8.6,r=.2,climb=1)
+    return dict(lods=feuillu(11,T,[.24,.17,.15,.14,.13,.11,.09,.065,.03],[((0,7.1,.1),(1.25,1.75,1.25),28),((.85,5.5,.5),(1.15,1.25,1.15),19),((-.85,5.2,-.45),(1.2,1.3,1.1),19),((-.3,4.3,.95),(.95,.95,.95),12),((.35,5.6,-.95),(1.,1.15,1.),13)],'#56682f','#a3a852',bk,.52),h=8.6,r=.2,climb=1)
 @espece
 def pin_tordu():
     bk=lambda n,l:np.tile(hx('#7a5240'),(n,1))*np.linspace(.8,1.15,n)[:,None]
     T=[[0,-.5,0],[.05,.4,0],[.35,1.1,.1],[.75,1.7,.05],[.85,2.4,-.2],[.55,3.1,-.35],[.3,3.8,-.2],[.35,4.4,0]]
-    return dict(lods=feuillu(23,T,[.36,.27,.23,.20,.17,.14,.10,.05],[((.4,4.7,0),(1.35,.55,1.3),22),((1.9,3.3,.2),(1.15,.45,1.05),17),((-.9,3.5,-.5),(1.1,.45,1.),16),((.6,3.7,1.35),(.95,.42,.95),14),((1.2,4.1,-1.3),(.9,.4,.85),12)],'#2c3f34','#77896a',bk,.50),h=5.3,r=.28,climb=1)
+    return dict(lods=feuillu(23,T,[.36,.27,.23,.20,.17,.14,.10,.05],[((.4,4.7,0),(1.35,.55,1.3),22),((1.9,3.3,.2),(1.15,.45,1.05),17),((-.9,3.5,-.5),(1.1,.45,1.),16),((.6,3.7,1.35),(.95,.42,.95),14),((1.2,4.1,-1.3),(.9,.4,.85),12)],'#2c3f34','#77896a',bk,.52,larg=.36),h=5.3,r=.28,climb=1)
 def buis(seed,ms,cx,cl,sz,baies=None):
     cx,cl=hx(cx),hx(cl);out=[]
     for lod in(0,1,2):
         g=G();rnd=np.random.default_rng(seed);ctr=np.array([0,.2,0])
         for c,r,k in ms:
             if lod==2:
-                if (c,r,k) in ms[:2]: coeur(g,c,np.array(r)*1.2,cx*.55+cl*.4,.4,3)
+                if (c,r,k) in ms[:2]: coeur(g,c,np.array(r)*1.15,cx*.55+cl*.4,.4,5,1)
                 continue
-            coeur(g,c,np.array(r)*(.82 if lod==0 else 1),cx*.55 if lod==0 else cx*.8,.25,5 if lod==0 else 4);masse(g,c,r,k if lod==0 else max(3,int(k*.3)),sz*(1 if lod==0 else 1.6),cx,cl,rnd,2 if lod==0 else 1,ctr,bas=.05)
+            coeur(g,c,np.array(r)*(.84 if lod==0 else .95),cx*.5 if lod==0 else cx*.8,.25,7 if lod==0 else 5,2)
+            if lod==0: feuilles(g,c,r,int(k*6),sz*1.05,sz*.62,cx,cl,rnd,ctr,bas=-.1)
+            else: masse(g,c,r,max(3,int(k*.34)),sz*1.45,cx,cl,rnd,1,ctr,bas=.05)
         if lod==0 and baies:
             for i in range(16):
                 c,r,k=ms[i%len(ms)];a=rnd.uniform(0,6.28);y=rnd.uniform(.2,.95);h_=math.sqrt(1-y*y);p=np.array(c)+np.array([math.cos(a)*h_,y,math.sin(a)*h_])*np.array(r)*1.12;q=.045;P=p+np.array([[0,q,0],[q,0,0],[0,0,q],[-q,0,0],[0,0,-q]]);g.add(P,P-p+[0,.02,0],hx(baies),.5,1,8,[[0,2,1],[0,3,2],[0,4,3],[0,1,4]])
@@ -232,6 +259,8 @@ def semer():
     for k,v in R.items():
         q=np.array(v['pts'])[:,[0,2]];s=np.linalg.norm(np.diff(q,axis=0),axis=1);t=np.r_[0,np.cumsum(s)];u=np.arange(0,t[-1],1.);rp.append(np.c_[np.interp(u,t,q[:,0]),np.interp(u,t,q[:,1])]);rl.append(np.full(len(u),v['l']/2))
     rp=np.concatenate(rp);rl=np.concatenate(rl);tr=cKDTree(rp)
+    from scipy.ndimage import map_coordinates as _mc
+    S0=lambda A,x,z:_mc(A,[(z-O)/PAS,(x-O)/PAS],order=1,mode='nearest')
     def libre(x,z,m,mp=1.5):
         """vrai si loin des routes, plates-formes, eau, prison, ouvrages"""
         dd,i=tr.query(np.c_[x,z]);ok=dd>rl[i]+m;r=np.hypot(x,z);ok&=(r>150)|((r>139)&(m<1.2))
@@ -239,6 +268,7 @@ def semer():
             if n in('prison','carriere'): continue
             ok&=np.hypot(x-a,z-b)>rr+mp
         ok&=~((np.abs(z-421)<8)&(x>-292)&(x<-92));ok&=~((np.hypot(x-BAR['cx'],z-BAR['cz'])<BAR['r']+9)&(z<232)&(np.abs(x+330)<62));ok&=~((np.abs(x-290)<7)&(z>-160)&(z<-66));ok&=~((x>-172)&(x<-134)&(np.abs(z+20)<8));ok&=~((np.abs(x-CASC[0])<9)&(np.abs(z-CASC[1])<16))
+        qr=S0(d['rc'],x,z);ok&=(qr>33.5)&~((m>=2)&(qr<92)&(np.sin(x*12.9898+z*78.233)*43758.5%1>.10));ok&=~((np.abs(z-421)<17)&(x>-282)&(x<-236))
         for a,b,rr in SURPR: ok&=np.hypot(x-a,z-b)>rr
         return ok&(np.abs(x)<505)&(np.abs(z)<505)
     def tirer(n,w,ec,m=2.2,mp=1.5,occ=None):

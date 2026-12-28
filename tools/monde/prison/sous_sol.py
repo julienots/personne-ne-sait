@@ -27,7 +27,7 @@ def construire():
     B=lambda n,d=.0:Z[n].buffer(d)
     dec=[(B('labo'),'#8fa39c',TILE),(B('obs'),'#8fa39c',TILE),(B('tour'),'#6f827c',CHECK),(secteur(30.9,31.1,0,360),OCR,METAL),(unary_union([B('chauf')]),'#6a5a4c',PLATE),(B('res'),'#8d9b90',TILE),(unary_union([d for _,d in cel]),'#58645f',CONC),(B('mit'),'#5d6e6a',CONC),(secteur(75.2,75.8,-24,3),'#24363a',TILE)]
     k.dalle(U.difference(pit),SS-.4,SS,'#5f7672',CONC,le='int',dec=dec,chant=False,dessous=False)
-    k.gain=3.2;R_=disque(0,0,96,n=48);k.plaque(R_.difference(U.buffer(-.06)),PL+.06);k.plaque(R_,SS-2.4);w_=Voie(list(R_.exterior.coords)[:-1],True);k.occ.append(np.array([q for a,b in zip(w_.p[:-1],w_.p[1:]) for q in((*a,-10.),(*b,-10.),(*b,PL+.1),(*a,-10.),(*b,PL+.1),(*a,PL+.1))],'f4'))
+    k.MORC=dict(int=6,petit=6);k.gain=3.2;R_=disque(0,0,96,n=48);k.plaque(R_.difference(U.buffer(-.06)),PL+.06);k.plaque(R_,SS-2.4);w_=Voie(list(R_.exterior.coords)[:-1],True);k.occ.append(np.array([q for a,b in zip(w_.p[:-1],w_.p[1:]) for q in((*a,-10.),(*b,-10.),(*b,PL+.1),(*a,-10.),(*b,PL+.1),(*a,PL+.1))],'f4'))
     k.dalle(U.difference(T).difference(Z['puits'].buffer(-1.2)),PL,PL+.2,'#51625e',CONC,le='int',dessus=False,chant=False)
     for g in [U.exterior,*U.interiors]:
         v=Voie(list(g.coords),True);rg=Polygon(g)

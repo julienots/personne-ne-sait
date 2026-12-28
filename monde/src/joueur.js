@@ -91,6 +91,7 @@ export class Joueur{
     if(i.course&&i.m>.3&&this.gv>.6&&!this.gvd){this.gvd=1;M.don(this,.4,'course');}if(!i.course)this.gvd=0;
     const vy=up*V,vs=sd*V*.85;this.vy=vy;let ny=this.y+vy*dt;
     if(vy>0){const c=ph.ceil(this.x+nx*.1,this.z+nz*.1,this.y+1.2,.15);if(ny+HT>c)ny=Math.max(this.y,c-HT);}
+    const coince=vy>.5&&ny-this.y<.002;this.co=coince?(this.co||0)+dt:0;
     this.y=ny;this.x+=tx*vs*dt;this.z+=tz*vs*dt;
     // recolle à la paroi
     const cast=(h,ox=0,oz=0,dx=-nx,dz=-nz)=>ph.ray(this.x+nx*.45+ox,this.y+h,this.z+nz*.45+oz,dx,0,dz,1.7,4);let r=cast(1.15)||null;const bas=cast(.25);
@@ -100,7 +101,7 @@ export class Joueur{
       const s=Math.sign(vs)||1,k=ph.ray(this.x-nx*.55+tx*s*.35,this.y+1.1,this.z-nz*.55+tz*s*.35,-tx*s,0,-tz*s,1.2,4);if(k&&Math.abs(vs)>.2&&Math.abs(k.ny)<.5){this.x+=-nx*.75+tx*s*.42;this.z+=-nz*.75+tz*s*.42;this.nx=k.nx;this.nz=k.nz;}else{this.perd=(this.perd||0)+dt;if(this.perd>.08){this.tombe(0,0);return;}}}
     {const b={x:this.x,y:this.y,z:this.z};ph.push(b,.3,HT,.3);this.x=b.x;this.z=b.z;}
     if(r&&r.terr&&r.ny>.62){this.set('sol');this.sol=true;this.y=ph.terr(this.x,this.z);f.libre(.15);return;}
-    const g=ph.ground(this.x,this.z,this.y+.2,.1,this,.3);if(up<-.1&&this.y<=g.y+.04){this.y=g.y;this.set('sol');this.sol=true;f.libre(.18);return;}if(this.y<g.y&&g.t===1)this.y=Math.max(this.y,g.y-.2);
+    const g=ph.ground(this.x,this.z,this.y+.2,.1,this,.3);if(up<-.1&&this.y<=g.y+.04||this.co>.35&&this.y<g.y+.45){this.co=0;this.y=g.y;this.set('sol');this.sol=true;f.libre(.18);return;}if(this.y<g.y&&g.t===1)this.y=Math.max(this.y,g.y-.2);
     this.h=dampA(this.h,Math.atan2(-this.nx,-this.nz),14,dt);this.dir=this.h;const m=Math.hypot(vy,vs);
     if(this.gv>.45&&Math.abs(vy)>=Math.abs(vs))f.play('wall_run_up',{fade:.14,speed:clamp(m/9,.7,1.6)});else if(this.gv>.45)f.play(vs*1>0?'wall_run_r':'wall_run_l',{fade:.14,speed:clamp(m/9,.7,1.6)});else if(m<.25)f.play('climb_idle',{fade:.2});else if(Math.abs(vy)>=Math.abs(vs))f.play(vy>0?'climb_up':'climb_down',{fade:.16,speed:clamp(m/1.7,.6,2.4)});else f.play(vs>0?'climb_r':'climb_l',{fade:.16,speed:clamp(m/1.6,.6,2.4)});
     this.mc+=m*dt;if(this.mc>(this.gv>.45?1.6:.8)){this.mc=0;A.sfx(this.gv>.45?'step_concrete':'climb_grab',{v:this.gv>.45?.5:.28});if(this.gv>.45)M.poussiere(this.x-nx*.3,this.y+.2,this.z-nz*.3,2,.4);}
@@ -131,7 +132,7 @@ export class Joueur{
     if(s!=='cine'){const as=this.sol;this.integre(dt);const g=ph.ground(this.x,this.z,this.y,.2,this);if(this.y>g.y+.05){this.vy-=G*dt;this.y=Math.max(g.y,this.y+this.vy*dt);this.sol=this.y<=g.y+.05;}else{this.y=damp(this.y,g.y,24,dt);this.vy=0;this.sol=true;}}
     if(this.t<=0&&s!=='mort'&&s!=='cine'){const e=this.fin;this.fin=null;this.armure=0;if(this.fn){const q=this.fn;this.fn=null;q();}if(this.st!==s||this.t>0)return;this.set('sol');this.f.libre(.16);e&&e();if(this.fb>0){this.fb=0;M.combat.frappe(this,i);}}
     else if(s==='geste'&&this.t<.2&&i.esq&&!(this.cd.esq>0)){this.fn=null;this.fin=null;this.roulade(i);}}
-  blesse(d,de,o={}){const M=this.M;if(this.inv>0||this.st==='mort'||this.st==='cine'||this.st==='jeep'&&!o.jeep||M.fige)return false;d*=M.diff.dmg;this.hp-=d;this.last=0;this.inv=.4;A.sfx('pain_m',{v:.8});A.sfx(o.son||'punch_heavy',{v:.7});A.buzz(40);M.hud.flash('hurt');M.cam.coup(.4);this.charge=0;this.ch=0;M.charge(this,0);
+  blesse(d,de,o={}){const M=this.M;if(this.inv>0||this.st==='mort'||this.st==='cine'||this.st==='jeep'&&!o.jeep||M.fige)return false;d*=M.diff.dmg;this.hp-=d;this.last=0;this.inv=o.inv||.45;A.sfx('pain_m',{v:.8});A.sfx(o.son||'punch_heavy',{v:.7});A.buzz(40);M.hud.flash('hurt');M.cam.coup(.4);this.charge=0;this.ch=0;M.charge(this,0);
     if(de){const a=hd(de,this),k=o.pousse||4;this.vx=Math.sin(a)*k;this.vz=Math.cos(a)*k;}if(this.hp<=0){this.hp=0;M.pris();return true;}if(o.sonne){this.set('sonne',o.sonne);this.f.play('taser_hit',{fade:.05,re:true,once:false});}else if(this.sol&&!this.armure&&this.st!=='grimpe'){this.set('sonne',.3);this.f.play(Math.random()<.5?'hit_chest':'hit_head',{re:true,once:true,fade:.05});}return true;}
   sonPas(v,dt){if(v<.4)return;this.pas+=v*dt;const L=this.bas?.95:v<3?.78:v<8?1.45:v<14?2.1:3.1;if(this.pas<L)return;this.pas=0;const M=this.M;let s='step_concrete';if(this.surf){const m=M.terre.matiere(this.x,this.z);s={herbe:'step_grass',terre:'step_grass',gravier:'step_gravel',neige:'step_snow',roche:'step_concrete'}[m];}else if(M.zoneP?.int)s=M.zoneP.sol||'step_tile';A.sfx(s,{v:this.bas?.12:clamp(.16+v*.035,.16,.8)});const b=this.bas?1.2:v<3?3:v<8?9:20;M.bruit(this.x,this.y,this.z,b);if(v>9)M.poussiere(this.x,this.y,this.z,v>16?3:1,.6);}
   // --- pose finale

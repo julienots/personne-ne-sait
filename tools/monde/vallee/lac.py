@@ -74,13 +74,13 @@ def barrage():
     for q in(-5.6,5.6): s.cbox(q,0,.18,d/2-.7,6.0,6.4)
     for n_,xx,yy,a in(('console',-4.9,9.6,30),('armoire_med',-3.2,10.2,0),('pupitre',-2.6,4.0,-90),('pupitre',-2.6,-2.2,-90),('caisse',4.9,-9.6,10),('baril',5.4,-8.2,0),('extincteur',-5.85,-2.6,90)): s.prop('petit',n_,xx,yy,.14,a)
     for yy in(-7,0,7): s.lampe(-1.5,yy,6.0,150,'#ffd29a',0)
-    s.lampe(-w/2-2,-6,3.6,110,'#ffb066',1);s.zone('turbines','La salle des turbines',-w/2+.5,-d/2+.5,w/2-.5,d/2-.5,-.3,10,1,'a_machines');s.ent('spot',-4.2,8.6,.14,120,id='turbinier',type='garde');s.ent('spot',-w/2-2.2,-7.5,.1,-90,id='quai_turbines',type='garde');s.ent('carnet',-4.4,9.4,1.05,0,id='turbines');s.ent('eclat',4.8,3.6,7.6,0,id='pont_roulant');s.ent('eclat',0,0,H+4.2,0,id='toit_turbines')
+    s.lampe(-w/2-2,-6,3.6,110,'#ffb066',1);s.zone('turbines','La salle des turbines',-w/2+.5,-d/2+.5,w/2-.5,d/2-.5,-.3,10,1,'a_machines');s.ent('spot',-4.2,8.6,.14,120,id='turbinier',type='garde');s.ent('spot',-w/2-2.2,-7.5,.1,-90,id='quai_turbines',type='garde');s.ent('carnet',-4.4,9.4,1.05,0,id='turbines');s.ent('spot',-4.8,-9.2,.14,0,id='bobine_barrage',type='bobine');s.ent('spot',-4.6,1.0,.14,90,id='rep_barrage',nom='La salle des turbines',type='repaire');s.ent('caisse',4.6,10.0,.14);s.ent('baril',-w/2-2.6,5.2,.1);s.ent('caisse',-w/2-2.4,3.6,.1);s.ent('caisse',-w/2-2.3,4.6,.1);s.ent('eclat',4.8,3.6,7.6,0,id='pont_roulant');s.ent('eclat',0,0,H+4.2,0,id='toit_turbines')
     s.fin()
     for (a,x1) in((66,-304.2),(61,-300.2),(56,-296.2)):   # conduites forcées
         t=math.radians(a);r=float(ri(-2))+.5;q0=(CX+r*math.cos(t),CY+r*math.sin(t),-2.);q1=(CX+(r-3)*math.cos(t),CY+(r-3)*math.sin(t),-2.6);q2=(x1,-205.,-18.8);q3=(x1,-209.,-19.6);q4=(x1,-211,-19.6);pts=[q0,q1,q2,q3,q4];k.gros.tube(pts,1.05,'#a65a34',METAL,m=12,bend=1.4);ctube(k,[q1,q2,q4],1.0,0,1.4)
         for f in(.12,.32,.52,.72,.92): g=np.array(q1)+(np.array(q2)-q1)*f;d_=np.array(q2)-q1;k.gros.tor(1.1,.11,g[0],g[1],g[2],PETD,rot=(0,90+math.degrees(math.atan2(-d_[2],math.hypot(d_[0],d_[1]))),math.degrees(math.atan2(d_[1],d_[0]))),n=14,m=4)
     # quai, barque, poste de garde de crête
-    k.zone('barrage','Le barrage',-400,-140,-255,-262,-40,60,0,'a_barrage');k.ent('spot',-316.5,-226,-22,-90,id='barque_barrage',type='barque');k.ent('spot',CX+62*math.cos(math.radians(50)),CY+62*math.sin(math.radians(50)),7,0,id='crete_e',type='garde');k.ent('spot',CX+62*math.cos(math.radians(125)),CY+62*math.sin(math.radians(125)),7,0,id='crete_o',type='garde');k.ent('spot',CX,CY+61,7,180,id='vue_barrage',type='vue');k.ent('spot',-268,-186,7,-60,id='jeep_barrage',type='jeep')
+    noye(k,-330,184,'sous_jets');noye(k,-305,128,'lac_barrage');k.zone('barrage','Le barrage',-400,-140,-255,-262,-40,60,0,'a_barrage');k.ent('spot',-316.5,-226,-22,-90,id='barque_barrage',type='barque');k.ent('spot',CX+62*math.cos(math.radians(50)),CY+62*math.sin(math.radians(50)),7,0,id='crete_e',type='garde');k.ent('spot',CX+62*math.cos(math.radians(125)),CY+62*math.sin(math.radians(125)),7,0,id='crete_o',type='garde');k.ent('spot',CX,CY+61,7,180,id='vue_barrage',type='vue');k.ent('spot',-268,-186,7,-60,id='jeep_barrage',type='jeep')
     k.ent('patrouille',CX,CY+62,7,0,id='crete',pts=[[round(q[0],1),7,round(-q[1],1)] for q in arcpts(CX,CY,62,A0+4,A1-4,7,8)]);k.ent('eclat',CX+r*0+float(ri(-5)-.9)*math.cos(math.radians(100)),CY+float(ri(-5)-.9)*math.sin(math.radians(100)),-4.1,0,id='passerelle_barrage')
     x,z,_,y,_=PADS['relais_b'];relais(k,x,z,y,200,'barrage');livrer(k,1024)
 def labo():
@@ -134,7 +134,7 @@ def labo():
         el=math.degrees(math.acos(d[2]/L));az=math.degrees(math.atan2(d[1],d[0]));p_=q.data();E=np.array(Euler((0,math.radians(el),math.radians(az))).to_matrix());p_[0]=p_[0]@E.T+a;p_[1]=p_[1]@E.T;coller(s,'gros',p_);ctube(k,[(*s.w(*a[:2]),a[2]+s.Z),(*s.w(*b[:2]),b[2]+s.Z)],rc*.93,0,2.0)
         for f in(.3,.55): c_=a+d*f+[0,0,rc*.98];p.tor(.55,.09,*c_,PETD,rot=(0,0,0),n=14,m=4);p.sph(.5,*(c_-[0,0,.1]),'#8fd0c6',METAL,sc=(1,1,.35),n=10,emit=.35)
     treillis(p,(-3,-11.,-.3),(8.5,-15.5,6.8),1.1,.5,1.7,'#a65a34',.05);ctube(k,[(*s.w(-3,-11.),s.Z-.3),(*s.w(8.5,-15.5),s.Z+6.8)],.5,1,1.6);p.lathe([(0,0),(.6,.12),(1.1,.42),(1.4,.85),(1.34,.86),(.55,.2),(0,.1)],8.6,-15.6,6.9,CRM,n=18,rot=(35,20,0));s.ent('eclat',8.7,-15.6,8.4,0,id='mat_labo')
-    s.lampe(0,0,1.8,150,'#58f5c6',0,r=.5);s.lampe(4.5,4.5,3.2,60,'#8fe0ff',0);s.ent('eclat',0,0,11.2,0,id='coupole');s.ent('carnet',-3.1,4.2,1.7,0,id='labo');s.ent('spot',2.6,-2.6,.32,0,id='labo',type='repaire');s.ent('spot',0,-13.8,-1.8,0,id='barque_ilot',type='barque');X=R-.3;s.zone('labo','Le labo englouti',-X,-X,X,X,-.5,10.5,0,'a_labo');s.fin()
+    s.lampe(0,0,1.8,150,'#58f5c6',0,r=.5);s.lampe(4.5,4.5,3.2,60,'#8fe0ff',0);s.ent('eclat',0,0,11.2,0,id='coupole');s.ent('carnet',-3.1,4.2,1.7,0,id='labo');s.ent('spot',2.6,-2.6,.32,0,id='rep_labo',nom='Le labo englouti',type='repaire');noye(k,-322,-160,'noye_labo');noye(k,-279,-140,'annexe_noyee');s.ent('caisse',4.2,3.6,.32);s.ent('baril',-4.4,2.2,.32);s.ent('spot',0,-13.8,-1.8,0,id='barque_ilot',type='barque');X=R-.3;s.zone('labo','Le labo englouti',-X,-X,X,X,-.5,10.5,0,'a_labo');s.fin()
     # ---- ponton
     zl=-23.15;a=(-186.,-37.,-22.6)
     s=Site(k,-190,38,-23.15,0);p=s.gros;q=P()
@@ -148,7 +148,7 @@ def labo():
         s.cbox((x0+x1)/2,(y0+y1)/2,L/2,l/2,-.3,0,A)
     pont(4,.6,-15,1.8,2.2);pont(-14,-3.6,-14.6,6.6,2.6);s.crampe(-1,1,5.5,.55,2.2,-.02,s.sol(5.5,.55))
     for xx,yy in((-15.4,6.2),(-15.2,-3.2)): p.lathe([(.05,0),(.05,1.9),(.22,2.0),(.24,2.35),(.1,2.5),(0,2.52)],xx,yy,0,DRK,n=8);p.sph(.17,xx,yy,2.17,'#ffd6a0',n=8,emit=.9);s.lampe(xx-.5,yy,2.1,90,'#ffb066',1)
-    s.prop('petit','caisse',-13.2,5.6,0,20);s.prop('petit','baril_bleu',-13.4,-2.8,0,0);p.tube([(-15.3,1,.35),(-15.7,1.3,.1),(-15.9,1.7,-.4)],.05,CRM,CLOTH,m=5);s.ent('spot',-17.2,1.8,-.85,-90,id='barque_ponton',type='barque');s.ent('spot',-14.2,.6,0,-90,id='ponton',type='banc')
+    s.prop('petit','caisse',-13.2,5.6,0,20);s.prop('petit','baril_bleu',-13.4,-2.8,0,0);p.tube([(-15.3,1,.35),(-15.7,1.3,.1),(-15.9,1.7,-.4)],.05,CRM,CLOTH,m=5);s.ent('spot',-17.2,1.8,-.85,-90,id='barque_ponton',type='barque');s.ent('spot',-14.2,.6,0,-90,id='ponton',type='banc');noye(k,-204,33,'sous_ponton');s.ent('spot',-13.6,3.2,.0,-90,id='rep_ponton',nom='Le ponton de Basile',type='repaire')
     # cabane de pêcheur
     h=Site(k,-178,52,float(T(-178,52)),-70)
     if abs(h.sol(2,2)-h.sol(-2,-2))<4: pass
@@ -161,7 +161,7 @@ def labo():
     q=k.gros;[q.tube([(-144.4,20+o,-22),(-144.4,20+o,-18.8)],.05,RST,METAL,m=4) for o in(-1.25,-.9,-.55)];p=P();[p.tube([(i*.3,0,0),(i*.3,0,2.7)],.04,RST,METAL,m=4) for i in range(5)];[p.tube([(-.1,0,zz),(1.4,0,zz)],.05,RST,METAL,m=4) for zz in(.4,2.3)];k.put('gros',p,-142.6,21.3,-22,-62)
     for x_,y_,z_ in((-133,20.9,-19),(-113.5,18.6,-15.9),(-96,21.6,-12.3),(-70,22.6,-6.4)): q.sph(.12,x_,y_,z_,'#ffd6a0',n=8,emit=1);q.box(.24,.24,.1,x_,y_,z_+.12,DRK,b=0);k.lampe(x_,y_-.3,z_-.15,38,'#ffb066',0)
     for n_,x_,y_,a in(('lit_simple',-113.6,18.2,0),('caisse',-116.2,18.1,8),('etagere',-111.2,14.5,180),('sac',-115.4,14.7,0)): k.prop('petit',n_,x_,y_,-18.2,a)
-    k.ent('spot',-113.6,-0+16.2,-18.2,0,id='souterrain',type='repaire');k.ent('carnet',-116.2,18.1,-17.35,0,id='souterrain');k.zone('souterrain','Le vieux souterrain',-144,25.5,-60,13,-23,-3,1,'a_tunnel');k.ent('raccord',-60,20,-7,90,id='prison',larg=2.8,haut=3.55)
+    k.ent('spot',-113.6,-0+16.2,-18.2,0,id='rep_souterrain',nom='Le vieux souterrain',type='repaire');k.ent('eclat',-98,21.2,-12.6,0,id='souterrain');k.ent('carnet',-116.2,18.1,-17.35,0,id='souterrain');k.zone('souterrain','Le vieux souterrain',-144,25.5,-60,13,-23,-3,1,'a_tunnel');k.ent('raccord',-60,20,-7,90,id='prison',larg=2.8,haut=3.55)
     livrer(k,1024)
 if __name__=='__main__':
     for f in sys.argv[1:] or('barrage','labo'): globals()[f]()

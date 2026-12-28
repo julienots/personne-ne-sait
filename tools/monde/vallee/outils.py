@@ -145,7 +145,13 @@ def relais(k,x,z,y,yaw,id):
     for i in range(3):
         a=math.radians(90+i*120);c,q=math.cos(a),math.sin(a);p.tube([(c*1.55,q*1.55,.6),(c*1.15,q*1.15,2.2),(c*.78,q*.78,4.2),(c*.98,q*.98,5.4),(c*.80,q*.80,6.5),(c*.12,q*.12,6.95)],[.13,.11,.09,.07,.055,.05],PETL,m=6)
     p.tor(.95,.05,0,0,5.3,PETD,n=22,m=5);p.tor(.86,.045,0,0,6.35,PETD,n=22,m=5);p.lathe([(.30,0),(.24,.12),(.05,.2),(.03,.75),(0,.8)],0,0,6.85,PETD,n=12);p.box(.6,.3,.8,0,-.95,.98,PETL,b=.05,seg=1);p.cyl(.06,.05,.12,-1.1,1.55,SOD,axis='y',n=8,b=0,emit=.8);p.cyl(.06,.05,-.12,-1.1,1.55,RED,axis='y',n=8,b=0,emit=.6)
-    s.ccyl(0,0,2.2,-1.5,.3);s.ccyl(0,0,1.62,.3,.95);s.ccyl(0,0,.6,.95,5.15);s.ccyl(0,0,.95,5.15,6.9);X,Y=s.w(0,0);s.ent('relais',0,0,0,id=id,lent=[round(X,2),round(y+5.85,2),round(-Y,2)]);s.lampe(0,0,5.85,260,'#ff9a3c',0,r=.6);s.fin()
+    s.ccyl(0,0,2.2,-1.5,.3);s.ccyl(0,0,1.62,.3,.95);s.ccyl(0,0,.6,.95,5.15);s.ccyl(0,0,.95,5.15,6.9);X,Y=s.w(0,0);s.ent('relais',0,0,0,id=id,hl=5.85,lent=[round(X,2),round(y+5.85,2),round(-Y,2)])
+    for i,t_ in enumerate((-60,-130)): u,v=4.4*math.cos(math.radians(t_)),4.4*math.sin(math.radians(t_));s.ent('spot',u,v,s.sol(u,v),t_+90,id='garde_relais_%s%d'%(id,i),type='garde')
+    pt=[s.w(4.9*math.cos(math.radians(t_)),4.9*math.sin(math.radians(t_))) for t_ in range(0,360,60)];pt=[[round(a,1),round(float(T(a,-b)),2),round(-b,1)] for a,b in pt];pt.append(pt[0]);k.ent('patrouille',pt[0][0],-pt[0][2],pt[0][1],0,id='relais_'+id,pts=pt)
+    s.lampe(0,0,5.85,260,'#ff9a3c',0,r=.6);s.fin()
+def noye(k,x,z,id):
+    """éclat posé 1 m au-dessus du fond"""
+    h=float(T(x,z));assert h<-25.4,(id,h);k.ent('eclat',x,-z,min(h+1,-25),0,id=id)
 _occ=[]
 def cherche(x,z,r,R=30,m=1.):
     """emplacement plat et libre le plus proche de (x,z) (repère carte)"""
@@ -158,6 +164,9 @@ def cherche(x,z,r,R=30,m=1.):
 def dresse(p):
     """couche un relief construit à plat : (u,v,h) -> (u,-h,v) ; la face du dessus devient la façade -y"""
     d=p.data();return [np.stack([d[0][:,0],-d[0][:,2],d[0][:,1]],1),np.stack([d[1][:,0],-d[1][:,2],d[1][:,1]],1),d[2],d[3]]
+def plaque(poly,l,c,layer=METAL,b=.03,emit=0):
+    """polygone extrudé, fermé des deux côtés, centré en épaisseur : renvoie un objet posable (déjà couché par dresse)"""
+    p=P();p.slab(poly,0,l/2,c,layer,b=min(b,l*.4),emit=emit);d=p.data();R=lambda a:np.asarray(a).reshape(-1,3,np.asarray(a).shape[1] if np.asarray(a).ndim>1 else 1)[:,::-1].reshape(np.asarray(a).shape);m=np.array([1,1,-1.]);q=P();q.pos=[d[0],R(d[0]*m)];q.nor=[d[1],R(d[1]*m)];q.col=[d[2],R(d[2])];q.lay=[d[3],R(d[3])];return q
 def ctube(k,pts,r,fl=0,pas=1.6):
     """collision d'un tuyau ou d'un câble : petites boîtes en marches (coordonnées Blender du monde)"""
     for a,b in zip(pts,pts[1:]):
@@ -265,19 +274,45 @@ def bilan(k):
     for l,g in k.g.items():
         if g.pos: print('   ',l,sum(len(a) for a in g.pos)//3,end='')
     print('  col',{c:len(v) for c,v in k.col.items()})
+def alleger(f=.7):
+    """moins de facettes sur les rondeurs d'un lieu trop lourd (cumulable une seule fois)"""
+    if getattr(P,'_al',0): return
+    P._al=1
+    for m,c,lo in(('tor','n',8),('tor','m',3),('sph','n',5),('cyl','n',5),('tube','m',3),('lathe','n',8)):
+        def g(m=m,c=c,lo=lo):
+            o=getattr(P,m)
+            def h(s,*a,**k):
+                if c in k and k[c]>lo: k[c]=max(lo,int(round(k[c]*f)))
+                return o(s,*a,**k)
+            setattr(P,m,h)
+        g()
+def fusion(base,cx=80.,cy=400.):
+    """regroupe les morceaux d'un lot exporté en grandes tuiles (moins d'appels de dessin)"""
+    J=json.load(open(base+'.json'));b=bytearray(open(base+'.bin','rb').read())
+    for l,L in J['lots'].items():
+        I=np.frombuffer(b,'<u4',L['ni'],L['i']).reshape(-1,3).copy();p=np.stack([np.frombuffer(b,'<f4',L['n']*L['stride']//4,L['v']).reshape(L['n'],-1)[:,j] for j in range(3)],1);c=p[I].mean(1);o=c.min(0);ex=np.maximum(np.ceil((c.max(0)-o)/[cx,cy,cx]),1);cell=np.zeros(len(I),int)
+        for j in range(3): cell=cell*64+np.minimum(((c[:,j]-o[j])/max(1e-6,(c[:,j].max()-o[j]))*ex[j]).astype(int),int(ex[j])-1)
+        od=np.argsort(cell,kind='stable');I=I[od];cell=cell[od];cut=np.flatnonzero(np.diff(cell))+1;ch=[]
+        for s0,s1 in zip(np.r_[0,cut],np.r_[cut,len(I)]): q=p[I[s0:s1]].reshape(-1,3);lo,hi=q.min(0),q.max(0);ch.append([int(s0)*3,int(s1-s0)*3,*[round(float(v),2) for v in (lo+hi)/2],round(float(np.linalg.norm(hi-lo)/2),2)])
+        b[L['i']:L['i']+L['ni']*4]=I.astype('<u4').tobytes();L['chunks']=ch
+    open(base+'.bin','wb').write(b);json.dump(J,open(base+'.json','w'),separators=(',',':'),ensure_ascii=False)
+    print('  tuiles',{l:len(L['chunks']) for l,L in J['lots'].items()},'triangles',sum(L['ni'] for L in J['lots'].values())//3)
 QUAL=dict(b=(12,12),n=(28,32),f=(56,56))[os.environ.get('Q','n')]
 def livrer(k,res=1024):
     bilan(k)
     if os.environ.get('SEC')=='1': return
     if os.environ.get('SEC'):      # aperçu géométrique sans cuisson (fichiers x_*)
-        k.UV={l:np.zeros((sum(len(a) for a in k.g[l].pos),2)) for l in('ext','int')};k.VC={(l,p):np.full((sum(len(a) for a in k.g[l].pos),3),v) for l in('gros','petit') for p,v in(('Lamp',0.),('Ciel',.9))};n=k.nom;k.nom='x_'+n;k.export()
+        k.UV={l:np.zeros((sum(len(a) for a in k.g[l].pos),2)) for l in('ext','int')};k.VC={(l,p):np.full((sum(len(a) for a in k.g[l].pos),3),v) for l in('gros','petit') for p,v in(('Lamp',0.),('Ciel',.9))};n=k.nom;k.nom='x_'+n;k.export();import pack as _pk;fusion(_pk.OUT+k.nom)
         if os.environ['SEC']=='3':     # version provisoire publiée : lumière neutre
             import pack,shutil
             Image.new('RGBA',(8,8),(0,0,0,225)).save(pack.OUT+n+'_lm.webp.tmp','WEBP',lossless=True,exact=True);os.replace(pack.OUT+n+'_lm.webp.tmp',pack.OUT+n+'_lm.webp')
             for e in('.bin','.json'): os.replace(pack.OUT+'x_'+n+e,pack.OUT+n+e)
         return
-    import pack;D=pack.OUT;pack.OUT='/tmp/claude-0/s/695267905587/scratchpad/vallee/pub_';k.cuire(res,*QUAL);k.export();pack.OUT=D
+    import pack;D=pack.OUT;pack.OUT='/tmp/claude-0/s/695267905587/scratchpad/vallee/pub_';k.cuire(res,*QUAL);k.export();fusion(pack.OUT+k.nom);pack.OUT=D
     import shutil
     for e in('.bin','_lm.webp','.json'):
         f='/tmp/claude-0/s/695267905587/scratchpad/vallee/pub_'+k.nom+e
         if os.path.exists(f): shutil.copy(f,D+k.nom+e+'.tmp');os.replace(D+k.nom+e+'.tmp',D+k.nom+e)
+    for e in('.bin','.json','_lm.webp'):
+        if os.path.exists(D+'x_'+k.nom+e): os.remove(D+'x_'+k.nom+e)
+    L=sorted(f[:-5] for f in os.listdir(D) if f.endswith('.json') and not f.startswith(('index','terrain','nature','objets','anciens','essai','nav')) and os.path.exists(D+f[:-5]+'.bin'));json.dump(dict(lots=L,nature=os.path.exists(D+'nature.json')),open(D+'index.json.tmp','w'),separators=(',',':'));os.replace(D+'index.json.tmp',D+'index.json')

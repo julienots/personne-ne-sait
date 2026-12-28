@@ -191,11 +191,11 @@ def construire():
     for n,z in enumerate(NIV):
         r=BR+5.2;P_=[[round(pol(r,a)[0],2),z,round(-pol(r,a)[1],2)] for a in range(150,211,10)]+[[round(pol(BR-5.2,a)[0],2),z,round(-pol(BR-5.2,a)[1],2)] for a in range(210,149,-10)];k.ent('patrouille',P_[0][0],-P_[0][2],z,id='ronde_bloc_%d'%n,pts=P_,boucle=1)
     k.spot('garde',*pol(BR-9,180),0,a=0,id='garde_porte_bloc');k.spot('garde',*pf(1,8,77),4,a=150);k.spot('garde',*pf(2,8,142),8,a=210)
-    k.spot('reveil',*pol(38.6,ai(4)+.2),8,a=ai(4),id='reveil_417')
+    k.ent('eclat',*pol(52,160),13.3,id='ec_antenne');k.spot('reveil',*pol(38.6,ai(4)+.2),8,a=ai(4),id='reveil_417')
     for i,(a,r,z) in enumerate(((150,BR+3.7,7.4),(210,BR-3.7,7.4),(178,BR+3.7,3.4),(182,BR-3.7,11.2))): k.ent('camera',*pol(r,a),z,k.cap(*pol(1,180 if a<170 or a>190 else a+90)) if 0 else k.cap(pol(BR,180)[0]-pol(r,a)[0],pol(BR,180)[1]-pol(r,a)[1]) if i<2 else k.cap(*pol(1,a+90)),id='cam_bloc%d'%i)
     k.ent('eclat',*pol(BR,180),TOIT+3.6,id='ec_verriere');k.ent('eclat',*pol(BR+8.2,186),TOIT+4.5,id='ec_reservoir')
     k.ent('carnet',*pol(37.0,ai(4)-1.2),8.8,id='carnet_417')
-    for t,L_ in(('caisse',((165,BR+10.2,0+0),(183.2,BR+7.7,4),(BA0+2,BR+9.4,0))),('baril',((BA1-2,BR+9.8,0),(205,BR-3,0)))):
+    for t,L_ in(('caisse',((165,BR+10.2,0+0),(182.6,BR+7.6,4),(BA0+2,BR+9.4,0))),('baril',((BA1-2,BR+9.8,0),(205,BR-3,0)))):
         for a,r,z in L_:
             if t=='caisse' and a==165: continue
             k.ent(t,*pol(r,a),z)

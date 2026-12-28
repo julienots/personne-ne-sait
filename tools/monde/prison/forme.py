@@ -459,7 +459,7 @@ class K(Pack):
         elif a is not None: yaw=k.cap(math.cos(math.radians(a)),math.sin(math.radians(a)))
         n=sum(1 for e in k.ents if e['k']=='spot' and e.get('type')==type);id=kw.pop('id',f'{k.nom[7:] or "p"}_{type}_{n}');k.ent('spot',x,y,z,yaw,id=id,type=type,**kw)
     def ntri(k): return {l:sum(len(a) for a in k.g[l].pos)//3 for l in k.LOTS}|{'verre':sum(len(a[0]) for a in k.verre)//3}
-    gain=1.
+    flou=0;gain=1.;gain_nuit=1.75;MORC=dict(ext=2,int=3,gros=1,petit=3,verre=1)     # MORC : nombre de morceaux (appels de dessin) par sous-lot
     def plaque(k,poly,z): k.occ.append(np.array([(x,y,z) for x,y in tris(poly)],'f4'))
     def cuire(k,res=1024,spp=16,vspp=24):
         """cuisson de pack.Pack.cuire + débruitage OIDN des cartes et lissage des lumières par sommet"""
@@ -470,7 +470,7 @@ class K(Pack):
         for q in k.occ: bl.mesh('occ',q,np.tile([0,0,1.],(len(q),1)),np.tile([.25,.25,.2,0],(len(q),1)),None,bl.mat(0,'mo'))
         w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];Ls=[]
         for l in k.lamp:
-            c=tuple(pack.hexc(l['c']));e=l['e']*(1. if l['n'] else k.gain)
+            c=tuple(pack.hexc(l['c']));e=l['e']*(k.gain_nuit if l['n'] else k.gain)
             Ls.append(bl.light('SPOT',(l['x'],l['y'],l['z']),e*3.2,c,l['r'],angle=l['s'],blend=.55) if l['s'] else bl.light('POINT',(l['x'],l['y'],l['z']),e*1.5,c,l['r']))
         cy=sc.cycles;cy.max_bounces=5;cy.diffuse_bounces=4;cy.use_adaptive_sampling=False;cy.sample_clamp_indirect=3;cy.caustics_reflective=False;cy.caustics_refractive=False
         img=bpy.data.images.new('lm',res,res,float_buffer=True,alpha=True)
@@ -492,7 +492,9 @@ class K(Pack):
             if S:
                 do(S,{'DIRECT'},spp,'IMAGE_TEXTURES');D=grab();do(S,{'INDIRECT'},spp,'IMAGE_TEXTURES');I=grab();m=D[...,3]>.5
                 ix=distance_transform_edt(~m,return_distances=False,return_indices=True);f=lambda a:debruite(np.clip(a[...,:3][ix[0],ix[1]],0,60))
-                L=np.minimum(f(D),12)+f(I);k.B[ps]=L[ix[0],ix[1]]
+                I=f(I)
+                if k.flou: w_=np.maximum(gaussian_filter(m.astype('f4'),k.flou),1e-4);I=np.stack([gaussian_filter(np.where(m,I[...,j],0),k.flou)/w_ for j in range(3)],-1)
+                L=np.minimum(f(D),12)+I;k.B[ps]=L[ix[0],ix[1]]
             t1=time.time()
             for l in V:
                 me=ob[l].data;a=me.color_attributes[ps];me.color_attributes.active_color=a;me.attributes.active_color=a;me.color_attributes.render_color_index=me.color_attributes.find(ps)
@@ -526,7 +528,7 @@ class K(Pack):
         for i in range(n):
             q=[pol(r,a0+(a1-a0)*(i+f)/n,cx,cy) for r in(r0,r1) for f in(0,.5,1)];x=sorted(p[0] for p in q);y=sorted(p[1] for p in q);k.zone(id,nom,(x[0]+x[1])/2,(y[0]+y[1])/2,(x[-1]+x[-2])/2,(y[-1]+y[-2])/2,z0,z1,int_,amb)
     def export(k):
-        n=k.nom;k.nom=n+'~';super().export();add_verre(k);k.nom=n
+        n=k.nom;k.nom=n+'~';super().export();add_verre(k);fusionne(OUT+k.nom,k.MORC);k.nom=n
         for x in('.bin','_lm.webp','.json'):
             if os.path.exists(OUT+n+'~'+x): os.replace(OUT+n+'~'+x,OUT+n+x)
 def add_verre(k):
@@ -541,6 +543,24 @@ def add_verre(k):
         while len(blob)%4: blob.append(0)
         v=len(blob);blob.extend(A.tobytes());i=len(blob);blob.extend(tri.astype('<u4').ravel().tobytes());J['lots']['verre']=dict(n=len(A),v=v,i=i,ni=int(tri.size),stride=28,chunks=ch);open(f+'.bin.tmp','wb').write(blob);os.replace(f+'.bin.tmp',f+'.bin')
     json.dump(J,open(f+'.json.tmp','w'),separators=(',',':'),ensure_ascii=False);os.replace(f+'.json.tmp',f+'.json')
+def fusionne(f,MORC):
+    """regroupe les triangles en peu de morceaux compacts (k-moyennes) : un morceau = un appel de dessin"""
+    from scipy.cluster.vq import kmeans2
+    J=json.load(open(f+'.json'));B=bytearray(open(f+'.bin','rb').read())
+    for l,S in J['lots'].items():
+        nb=MORC.get(l,1);T=np.frombuffer(B,'<u4',S['ni'],S['i']).reshape(-1,3).copy();p=np.ndarray((S['n'],3),'<f4',B,S['v'],(28,4)).copy();c=p[T].mean(1)
+        if nb>1:
+            u=c*[1,.6,1];g=np.random.default_rng(2).choice(len(u),min(len(u),6000),False);best=None
+            for sd in range(6):
+                C_,_=kmeans2(u[g],nb,minit='++',seed=sd);q=((u[:,None]-C_)**2).sum(-1);e=q.min(1).mean()
+                if best is None or e<best[0]: best=(e,q.argmin(1))
+            lab=best[1]
+        else: lab=np.zeros(len(T),int)
+        o=np.argsort(lab,kind='stable');T=T[o];lab=lab[o];cut=np.flatnonzero(np.diff(lab))+1;ch=[]
+        for a,b in zip(np.r_[0,cut],np.r_[cut,len(T)]):
+            q=p[T[a:b]].reshape(-1,3);m=(q.min(0)+q.max(0))/2;ch.append([int(a)*3,int(b-a)*3,*[round(float(w),2) for w in m],round(float(np.linalg.norm(q-m,axis=1).max())+.02,2)])
+        B[S['i']:S['i']+S['ni']*4]=T.astype('<u4').tobytes();S['chunks']=ch
+    open(f+'.bin.tmp','wb').write(B);os.replace(f+'.bin.tmp',f+'.bin');json.dump(J,open(f+'.json.tmp','w'),separators=(',',':'),ensure_ascii=False);os.replace(f+'.json.tmp',f+'.json')
 def brut(k):
     """export sans cuisson (aperçu géométrique) dans un dossier à part"""
     k.res=4;k.UV={};k.VC={}

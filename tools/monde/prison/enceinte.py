@@ -80,6 +80,7 @@ def construire():
     porte_sud(k)
     # poterne : auvent, lampe
     q=v.coupe(U(45)-1.9,U(45)+1.9);k.balaye(q,[(1.5,3.15),(2.6,3.35),(2.62,3.5),(1.5,3.6)],OCR,METAL,'ext',bouts=True);k.applique(*pol(RW-1.52,46.6),3.1,45+180,110,SOD,1,'gros',1.4);k.applique(*pol(RW+1.52,46.6),3.1,45,110,SOD,1,'gros',1.4);panneau(k,*pol(RW-1.52,43.3),2.3,225,1.6,.5,PETD,t='SERVICE',th=.24)
+    eclairage(k)
     cour(k,cc,lc)
     ents(k)
     return k
@@ -142,7 +143,7 @@ def porte_sud(k):
         k.enseigne(v,1,.6,'LA PUPILLE',6,6.35,.62,PETD,'ext')
         k.lampe(0,Y+n*2.2,ZW-.4,160,SOD,1)
     # plafond du sas / tablier du chemin de ronde
-    p=rect(-6,-114.7,6,-105.3).difference(pas.buffer(-.1));k.dalle(p,ZW-1.6,ZW,'#7d8a84',PLATE,CRMD,CONC,PIE,'ext');k.box(0,-110,3.0,4.7,ZW-1.6,ZW);[k.box(s*4.2,-110+t*3.9,1.8,.9,ZW-1.6,ZW) for s in(1,-1) for t in(1,-1)]
+    p=rect(-6,-114.5,6,-105.5).difference(pas.buffer(-.1));k.dalle(p,ZW-1.6,ZW,'#7d8a84',PLATE,CRMD,CONC,PIE,'ext');k.box(0,-110,3.0,4.7,ZW-1.6,ZW);[k.box(s*4.2,-110+t*3.9,1.8,.9,ZW-1.6,ZW) for s in(1,-1) for t in(1,-1)]
     for y in(-107.5,-110,-112.5): k.neon(0,y,ZW-1.6,0,110,NEO)
     for x in(-2.4,2.4): k.tige('petit',[(x,-114,ZW-1.75),(x,-106,ZW-1.75)],.07,OCR,5)
     for y in(-107.6,-112.4):
@@ -161,7 +162,9 @@ def cour(k,cc,lc):
         for i in range(4): r0=89+i*.95;k.mur_v(Voie([pol(r0,a),pol(r0+.95,a)][::s]) if 0 else Voie([pol(r0,a),pol(r0+.95,a)] if s<0 else [pol(r0+.95,a),pol(r0,a)]),0,.42*(i+1),.02,[],[(2,PETD,PEEL)],[(2,PETD,PEEL)],'gros','gros',col=False,haut=False)
     # muscu
     mx,my=pol(84,-13)
-    for r,a,n,ro in((3.6,30,'banc_muscu',50),(3.4,150,'banc_muscu',170),(3.6,270,'banc_muscu',290),(5.2,90,'barre_traction',90+90),(5.1,205,'barre_traction',205+90),(5.0,330,'barres_dips',60)): k.prop('petit',n,*pol(r,a,mx,my),0,ro)
+    for r,a,n,ro in((3.6,30,'banc_muscu',50),(3.4,150,'banc_muscu',170),(3.6,270,'banc_muscu',290),(5.2,90,'barre_traction',90+90),(5.1,205,'barre_traction',205+90),(5.0,330,'barres_dips',60)):
+        k.prop('petit',n,*pol(r,a,mx,my),0,ro,solide=n!='barre_traction')
+        if n=='barre_traction': x_,y_=pol(r,a,mx,my);k.box(x_,y_,1.25,.04,2.42,2.5,ro,1);[k.cyl(*pol(d,ro,x_,y_),.06,0,2.5,1) for d in(-1.2,0,1.2)]
     for i in range(7): x_,y_=pol(1.4+.2*(i%3),i*51,mx,my);p=L();p.cyl(.035,.5,0,0,.16,STL,axis='x',n=8);p.cyl(.15,.12,-.24,0,.16,DRK,axis='x',n=14);p.cyl(.15,.12,.24,0,.16,DRK,axis='x',n=14);k.put('petit',p,x_,y_,0,i*40)
     k.prop('petit','miroir',*pol(6.6,-13,mx,my),0,-13-90);lampadaire(k,*pol(7.6,167,mx,my),0,167+180,6,240,1)
     # coin des vieux : grand arbre, banc circulaire, échiquiers
@@ -176,7 +179,7 @@ def cour(k,cc,lc):
     for i,a in enumerate((10,130,250)): x_,y_=pol(4.6,a,ox,oy);k.prop('petit','table_ronde',x_,y_,0,a,.9);k.dalle(affinity.rotate(rect(x_-.24,y_-.24,x_+.24,y_+.24),a),.71,.725,CRM,CHECK,le='petit',dessous=False)
     k.put('petit',k.modele('radio'),*pol(2.4,190,ox,oy),.48,100);lampadaire(k,*pol(6.9,231,ox,oy),0,51,5.2,200,1)
     # bras de fer sous parasol
-    x_,y_=pol(72,-22);k.prop('petit','table_ronde',x_,y_,0,10,.92,fl=2);k.tour('gros',[(2.3,2.7),(2.35,2.72),(1.2,3.3),(.1,3.7),(0,3.72)],x_,y_,0,OCR,CLOTH,16);k.tour('gros',[(0,3.55),(2.3,2.7)],x_,y_,0,CRMD,CLOTH,16);k.tige('gros',[(x_,y_,.7),(x_,y_,3.7)],.04,STL,5)
+    x_,y_=pol(72,-22);table_bras(k,x_,y_,10);xp,yp=pol(1.25,100,x_,y_);k.cyl(xp,yp,.08,0,3,1);k.tour('gros',[(2.3,2.7),(2.35,2.72),(1.2,3.3),(.1,3.7),(0,3.72)],xp,yp,0,OCR,CLOTH,16);k.tour('gros',[(0,3.55),(2.3,2.7)],xp,yp,0,CRMD,CLOTH,16);k.tige('gros',[(xp,yp,0),(xp,yp,3.7)],.04,STL,5)
     for i in range(3): k.prop('petit','caisse',*pol(3.0,100+i*50,x_,y_),0,i*25,.85)
     # descente de la chaufferie : murets et auvent courbe
     r0,r1,a0,a1=T_CHA
@@ -230,12 +233,29 @@ def fourgon(k,x,y,z,a,c):
     p.cyl(.16,.1,.9,0,2.45,RED,n=12,emit=.6)
     for sy in(-.7,.7): p.cyl(.15,.06,3.6,sy,.85,'#ffe9c4',axis='x',n=12,emit=.7)
     k.put('petit',p,x,y,z,a);c_,s=math.cos(math.radians(a)),math.sin(math.radians(a));k.box(x-.5*c_,y-.5*s,2.7,1.05,z,z+2.45,a);k.box(x+2.75*c_,y+2.75*s,.85,1.,z,z+1.6,a)
+def table_bras(k,x,y,a):
+    """petite table ronde à deux tabourets, pour le bras de fer"""
+    p=L();p.cyl(.4,.05,0,0,.71,WOD,WOOD,n=34);p.cyl(.415,.03,0,0,.69,STL,n=34);p.lathe([(.26,0),(.24,.05),(.08,.1),(.06,.69)],c=PETD,n=16)
+    for s in(-1,1): p.box(.16,.16,.03,s*.2,s*.1,.76,OCRD,CLOTH,b=0);p.lathe([(.17,0),(.15,.03),(.035,.06),(.035,.4)],s*.62,0,0,PETD,n=14);p.lathe([(.17,.4),(.18,.43),(.15,.46),(0,.46)],s*.62,0,0,OCR,CLOTH,n=16)
+    k.put('petit',p,x,y,0,a);k.cyl(x,y,.24,0,.76,2)
+def eclairage(k):
+    """rempart la nuit : réglettes sodium au pied du mur (deux faces) et veilleuses au ras du chemin de ronde"""
+    k.flou=1.6;k.MORC=dict(ext=4,int=1,gros=2,petit=4,verre=1)
+    def reglette(x,y,z,a,lar,c,e,d,lot='petit'):
+        p=L();p.box(lar,.12,.16,0,-.06,0,PETD,b=0);p.box(lar-.1,.04,.09,0,-.13,.03,c,b=0,emit=1);k.put(lot,p,x,y,z,a+90);q=pol(d,a);k.lampe(x+q[0],y+q[1],z+.08,e,c,1,.12)
+    for i in range(8):
+        for a in(45*i,45*i+22.5-7,45*i+22.5+7):
+            if da(a,270)>9 and da(a,45)>3 and da(a,205.5)>2: reglette(*pol(RW-1.5,a),5.4,a+180,.9,SOD,230,.7)
+            if da(a,270)>9 and da(a,45)>3: reglette(*pol(RW+1.5,a),5.4,a,.9,SOD,230,.7)
+    for i in range(24):
+        a=i*15+7.5
+        if da(a,270)>6 and min(da(a,m) for m in MIR)>4: reglette(*pol(RW+1.2,a),ZW+.55,a+180,.6,SOD,60,.35)
 def ents(k):
     k.zone('cour','La grande cour',36,-50,97,82,-.5,40,0,'a_yard');k.zone('place','La place de l\'Œil',-29,-29,29,29,-.5,60,0,'a_rotunda');k.zone('enceinte','La Pupille',-112,-116,112,112,-.5,80,0,'a_yard');k.zone('porte_sud','La porte sud',-13,-116,13,-104,-.5,14,0,'a_yard')
     S=[(62,3,95),(62,12,250),(60,8,20),(65,6,190),(58.5,10,300),(79,-15.5,120),(78.6,-9.5,300),(90.4,-12.2,180),(84,-17.3,90),(50,41.8,60),(44.2,49,20),(42.6,54.5,350),(57.8,49,230),(88,4,188),(88,9,188),(88,14,190),(40,0,0),(41,-22,30),(55,-24,10),(78,23,200),(72,33,220),(60,35,250),(48,12,90),(86,28,180)]
     for r,a,d in S: k.spot('cour',*pol(r,a),0,a=d)
-    x_,y_=pol(72,-22);k.spot('bras_de_fer',*pol(1.35,10,x_,y_),0,vers=(x_,y_),id='bras_de_fer_joueur');k.spot('bras_de_fer',*pol(1.35,190,x_,y_),0,vers=(x_,y_),id='bras_de_fer_adversaire')
-    mx,my=pol(84,-13);k.spot('traction',*pol(4.2,90,mx,my),0,vers=pol(5.2,90,mx,my),id='traction_1');k.spot('traction',*pol(4.1,205,mx,my),0,vers=pol(5.1,205,mx,my),id='traction_2')
+    x_,y_=pol(72,-22);k.spot('bras_de_fer',*pol(.62,190,x_,y_),0,vers=(x_,y_),id='bras_de_fer_louis',tabouret=.46);k.spot('bras_de_fer',*pol(.62,10,x_,y_),0,vers=(x_,y_),id='bras_de_fer_joueur',tabouret=.46)
+    k.ent('eclat',*pol(RW,300),ZW+1.2,id='ec_ronde');mx,my=pol(84,-13);[k.spot('traction',*pol(.6,a+90,*pol(r,a,mx,my)),0,a=a,id='traction_%d'%(i+1),barre=2.45) for i,(r,a) in enumerate(((5.2,90),(5.1,205)))]
     for r,a,d in((38,15,0),(87,-3.5,180),(94,45,225),(30.5,0,0),(56,-26.5,60)): k.spot('garde',*pol(r,a),0,a=d)
     c=lambda r,L_,z=0:[[round(pol(r,a)[0],2),z,round(-pol(r,a)[1],2)] for a in L_]
     k.ent('patrouille',*pol(103.8,0),0,id='ronde_route',pts=c(103.8,range(0,360,15)),boucle=1);k.ent('patrouille',*pol(17,0),0,id='ronde_place',pts=c(17,range(0,360,30)),boucle=1);k.ent('patrouille',*pol(RW-.6,290),ZW,id='ronde_mur_est',pts=[p for a in range(284,403,7) for p in c(RW-.6,[a],ZW) if min(da(a,m) for m in MIR)>3],boucle=0);k.ent('patrouille',*pol(RW-.6,60),ZW,id='ronde_mur_nord',pts=[p for a in range(48,172,7) for p in c(RW-.6,[a],ZW) if min(da(a,m) for m in MIR)>3],boucle=0);k.ent('patrouille',*pol(RW-.6,250),ZW,id='ronde_mur_ouest',pts=[p for a in range(172,257,7) for p in c(RW-.6,[a],ZW) if min(da(a,m) for m in MIR)>3],boucle=0);k.ent('patrouille',*pol(42,-10),0,id='ronde_cour',pts=c(42,(-24,-10,4))+c(54,(-14,-22))+c(78,(-6,12,24))+c(94,(30,40))+c(66,(40,24)),boucle=1)

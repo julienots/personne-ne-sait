@@ -61,6 +61,7 @@ print('ENT',cnt);print('SPOTS',{a:b for a,b in nb.items() if b})
 ids=[e['id'] for n,e in sp if e.get('id')];dup={a for a in ids if ids.count(a)>1};print('identifiants en double',dup)
 L=[near(e) for _,e in sp];lb=[lab[w] for w in L if w>=0];main=max(set(lb),key=lb.count);print('composante principale',(lab==main).sum(),'cases sur',M)
 for (n,e),w in zip(sp,L):
+    if e.get('type')=='objet': continue
     if e['k'] in('spot','porte','caisse','baril'):
         g,ob=exact(e)
         if e['k']!='porte' and (abs(g-e['y'])>.12 or ob): print('  SPOT',n,e['k'],e.get('id'),(e['x'],e['y'],e['z']),'sol',round(g,2),'gêne',[(a,o_[:7]) for a,o_ in ob[:2]])
@@ -69,6 +70,9 @@ for (n,e),w in zip(sp,L):
     if e['k'] in('patrouille','course'):
         for p in e['pts']:
             w=near(dict(x=p[0],y=p[1],z=p[2]))
+            if e['k']=='course':
+                g,ob=exact(dict(x=p[0],y=p[1],z=p[2]))
+                if abs(g-p[1])>.06 or ob: print('  COURSE',e['id'],p,'sol',round(g,2),len(ob),'gênes')
             if w<0 or lab[w]!=main and e['k']=='patrouille': print('  POINT',n,e['id'],p,'sans case' if w<0 else 'isolé')
 # fuites : cases accessibles en dessous du sol prévu (trous) et bords
 m=(lab==main)&(sz<-7.2);print('cases sous -7,2 :',m.sum(),'; sous -8,6 :',((lab==main)&(sz<-8.6)).sum())
@@ -76,3 +80,5 @@ if len(sys.argv)>2:
     from PIL import Image
     for nm,a,b in(('ss',-9,-5),('rdc',-1,1.5),('n1',3,6),('n2',7,9.3),('toit',9.4,16),('haut',18,45)):
         im=np.zeros((N,N,3),'u1');s=(sz>a)&(sz<b);im[sk[s]%N,sk[s]//N]=np.where((lab[s]==main)[:,None],[90,200,170],[230,80,60]);Image.fromarray(im).resize((944,944),0).save(sys.argv[2]+'/col_'+nm+'.png')
+
+print('morceaux',{n:{l:len(o['chunks']) for l,o in j['lots'].items()} for n,j in J.items()});print('courses',{e['id']:len(e['pts']) for _,e in sp if e['k']=='course'})

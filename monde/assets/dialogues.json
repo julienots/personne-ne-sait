@@ -51,11 +51,11 @@
   "soline_loin": [
    [
     "soline",
-    "Ilan ? Je t'entends. Je sais pas comment, mais je t'entends."
+    "Ilan ? Je t'entends. Je sais pas comment, mais je t'entends."
    ],
    [
     "ilan",
-    "Où es-tu ?"
+    "Où es-tu ?"
    ],
    [
     "soline",
@@ -63,7 +63,7 @@
    ],
    [
     "soline",
-    "Fais ce que tu veux. Mais reste pas trop longtemps sans venir, d'accord ?"
+    "Fais ce que tu veux. Mais reste pas trop longtemps sans venir, d'accord ?"
    ]
   ],
   "relais_barrage": [
@@ -183,7 +183,7 @@
   "carnet_9": [
    [
     "basile",
-    "Basile, si tu lis ça : je n'ai pas eu mal. Range-moi à la lettre A."
+    "Basile, si tu lis ça : je n'ai pas eu mal. Range-moi à la lettre A."
    ]
   ],
   "carnets_fin": [
@@ -213,7 +213,7 @@
   "photos_f": [
    [
     "milo",
-    "C'est elle, là, avec le chien. Comment t'as fait ? Non. Dis rien."
+    "C'est elle, là, avec le chien. Comment t'as fait ? Non. Dis rien."
    ]
   ],
   "colis_d": [
@@ -229,7 +229,7 @@
   "colis_f": [
    [
     "milo",
-    "Des sablés ! Attends. Attends, le hameau, c'est dehors. T'es sorti ?"
+    "Des sablés ! Attends. Attends, le hameau, c'est dehors. T'es sorti ?"
    ],
    [
     "ilan",
@@ -263,7 +263,7 @@
   "jeep_d": [
    [
     "louis",
-    "Tu sais ce qui me ferait plaisir ? La jeep de Brack. Au fond du lac."
+    "Tu sais ce qui me ferait plaisir ? La jeep de Brack. Au fond du lac."
    ],
    [
     "louis",
@@ -309,7 +309,7 @@
   "bobines_f": [
    [
     "nour",
-    "Quarante kilos pièce. Tu les as portées sous le bras ?"
+    "Quarante kilos pièce. Tu les as portées sous le bras ?"
    ],
    [
     "ilan",
@@ -323,7 +323,7 @@
    ],
    [
     "basile",
-    "Je n'y suis jamais allé. Tu poserais quelque chose pour moi ? Des fleurs, ça ira."
+    "Je n'y suis jamais allé. Tu poserais quelque chose pour moi ? Des fleurs, ça ira."
    ]
   ],
   "fleurs_f": [
@@ -359,7 +359,7 @@
    ],
    [
     "brack",
-    "Tu te couches au bout d'une minute. Pas avant, pas après. Compris ?"
+    "Tu te couches au bout d'une minute. Pas avant, pas après. Compris ?"
    ]
   ],
   "truque_f": [
@@ -395,7 +395,7 @@
   "boite_d": [
    [
     "soline",
-    "Ma boîte à musique est restée dans la cabane, dans la forêt. Tu te souviens de l'air ?"
+    "Ma boîte à musique est restée dans la cabane, dans la forêt. Tu te souviens de l'air ?"
    ],
    [
     "ilan",
@@ -415,7 +415,7 @@
   "revanche_d": [
    [
     "louis",
-    "Dis-moi un truc. Depuis tout ce temps, tu perds exprès ?"
+    "Dis-moi un truc. Depuis tout ce temps, tu perds exprès ?"
    ],
    [
     "ilan",
@@ -439,7 +439,7 @@
    ],
    [
     "basile",
-    "Les vrais costauds, on ne les remarque jamais. Tu me suis ?"
+    "Les vrais costauds, on ne les remarque jamais. Tu me suis ?"
    ],
    [
     "ilan",
@@ -463,13 +463,13 @@
   "r_milo": [
    [
     "milo",
-    "Eh, t'es nouveau toi aussi ? Moi c'est Milo. Reste à côté de moi à la cantine, à deux on a l'air plus nombreux."
+    "Eh, t'es nouveau toi aussi ? Moi c'est Milo. Reste à côté de moi à la cantine, à deux on a l'air plus nombreux."
    ]
   ],
   "r_louis": [
    [
     "louis",
-    "Encore toi, le Mou ? T'aimes ça, perdre ?"
+    "Encore toi, le Mou ? T'aimes ça, perdre ?"
    ],
    [
     "louis",
@@ -479,7 +479,7 @@
   "r_soline": [
    [
     "soline",
-    "Ilan ? T'es complètement idiot. T'as fait exprès de te faire arrêter ?"
+    "Ilan ? T'es complètement idiot. T'as fait exprès de te faire arrêter ?"
    ],
    [
     "ilan",
@@ -533,13 +533,13 @@
   "m_brack": [
    [
     "brack",
-    "En rang ! Le premier qui parle passe la journée debout !"
+    "En rang ! Le premier qui parle passe la journée debout !"
    ]
   ],
   "pris_1": [
    [
     "brack",
-    "Alors, on se promène ? Le mitard, ça calme."
+    "Alors, on se promène ? Le mitard, ça calme."
    ]
   ],
   "pris_2": [
@@ -557,11 +557,11 @@
   "evade_i": [
    [
     "milo",
-    "Hé ! Psst ! J'ai sauté du camion ! Je sais pas ce qui m'a pris !"
+    "Hé ! Psst ! J'ai sauté du camion ! Je sais pas ce qui m'a pris !"
    ],
    [
     "milo",
-    "Je veux rentrer. Enfin, non. Enfin, tu m'accompagnes ?"
+    "Je veux rentrer. Enfin, non. Enfin, tu m'accompagnes ?"
    ]
   ],
   "traq_1": [
@@ -629,13 +629,13 @@
   "tour_mi": [
    [
     "soline",
-    "Ilan ! Il ne supporte pas de se voir ! Casse ses vitres !"
+    "Ilan ! Il ne supporte pas de se voir ! Casse ses vitres !"
    ]
   ],
   "tour_fin": [
    [
     "carrel",
-    "Et maintenant ? Tu vas faire quoi, Ilan ? Le dire à tout le monde ?"
+    "Et maintenant ? Tu vas faire quoi, Ilan ? Le dire à tout le monde ?"
    ]
   ],
   "pont": [
@@ -655,7 +655,7 @@
    ],
    [
     "soline",
-    "Ilan ? Je t'entends moins bien. Tu es loin ?"
+    "Ilan ? Je t'entends moins bien. Tu es loin ?"
    ],
    [
     "ilan",
@@ -673,7 +673,7 @@
    ],
    [
     "milo",
-    "C'est lui ! C'est le Mou ! Enfin non, c'est Ilan !"
+    "C'est lui ! C'est le Mou ! Enfin non, c'est Ilan !"
    ],
    [
     "soline",
@@ -691,7 +691,7 @@
    ],
    [
     "soline",
-    "Dans le coin ? Ici ?"
+    "Dans le coin ? Ici ?"
    ],
    [
     "ilan",
@@ -706,56 +706,56 @@
  "barks": {
   "suspect": {
    "a": [
-    "C'était quoi, ça ?",
-    "Y a quelqu'un ?",
+    "C'était quoi, ça ?",
+    "Y a quelqu'un ?",
     "J'ai entendu un truc.",
-    "Montre-toi !"
+    "Montre-toi !"
    ],
    "b": [
-    "C'était quoi, ça ?",
-    "Y a quelqu'un ?",
+    "C'était quoi, ça ?",
+    "Y a quelqu'un ?",
     "J'ai entendu un truc.",
-    "Montre-toi !"
+    "Montre-toi !"
    ],
    "c": [
-    "C'était quoi, ça ?",
-    "Y a quelqu'un ?",
+    "C'était quoi, ça ?",
+    "Y a quelqu'un ?",
     "J'ai entendu un truc.",
-    "Montre-toi !"
+    "Montre-toi !"
    ]
   },
   "alerte": {
    "a": [
-    "Détenu dehors !",
-    "Toi ! Bouge plus !",
-    "Je le vois !",
-    "Le Fantôme ! Il est là !"
+    "Détenu dehors !",
+    "Toi ! Bouge plus !",
+    "Je le vois !",
+    "Le Fantôme ! Il est là !"
    ],
    "b": [
-    "Détenu dehors !",
-    "Toi ! Bouge plus !",
-    "Je le vois !",
-    "Le Fantôme ! Il est là !"
+    "Détenu dehors !",
+    "Toi ! Bouge plus !",
+    "Je le vois !",
+    "Le Fantôme ! Il est là !"
    ],
    "c": [
-    "Détenu dehors !",
-    "Toi ! Bouge plus !",
-    "Je le vois !",
-    "Le Fantôme ! Il est là !"
+    "Détenu dehors !",
+    "Toi ! Bouge plus !",
+    "Je le vois !",
+    "Le Fantôme ! Il est là !"
    ]
   },
   "evade": {
    "a": [
-    "Un détenu, ici ? Mais comment il est sorti ?",
-    "Le 417 ! Il est dehors !"
+    "Un détenu, ici ? Mais comment il est sorti ?",
+    "Le 417 ! Il est dehors !"
    ],
    "b": [
-    "Un détenu, ici ? Mais comment il est sorti ?",
-    "Le 417 ! Il est dehors !"
+    "Un détenu, ici ? Mais comment il est sorti ?",
+    "Le 417 ! Il est dehors !"
    ],
    "c": [
-    "Un détenu, ici ? Mais comment il est sorti ?",
-    "Le 417 ! Il est dehors !"
+    "Un détenu, ici ? Mais comment il est sorti ?",
+    "Le 417 ! Il est dehors !"
    ]
   },
   "perdu": {
@@ -763,52 +763,52 @@
     "Il a filé.",
     "Je l'ai perdu.",
     "Il peut pas être loin.",
-    "Il a sauté par-dessus le mur. Le mur !"
+    "Il a sauté par-dessus le mur. Le mur !"
    ],
    "b": [
     "Il a filé.",
     "Je l'ai perdu.",
     "Il peut pas être loin.",
-    "Il a sauté par-dessus le mur. Le mur !"
+    "Il a sauté par-dessus le mur. Le mur !"
    ],
    "c": [
     "Il a filé.",
     "Je l'ai perdu.",
     "Il peut pas être loin.",
-    "Il a sauté par-dessus le mur. Le mur !"
+    "Il a sauté par-dessus le mur. Le mur !"
    ]
   },
   "temoin": {
    "a": [
-    "Il a... t'as vu ça ?",
-    "C'est pas humain !",
-    "Central ! C'est lui, c'est lui !"
+    "Il a... t'as vu ça ?",
+    "C'est pas humain !",
+    "Central ! C'est lui, c'est lui !"
    ],
    "b": [
-    "Il a... t'as vu ça ?",
-    "C'est pas humain !",
-    "Central ! C'est lui, c'est lui !"
+    "Il a... t'as vu ça ?",
+    "C'est pas humain !",
+    "Central ! C'est lui, c'est lui !"
    ],
    "c": [
-    "Il a... t'as vu ça ?",
-    "C'est pas humain !",
-    "Central ! C'est lui, c'est lui !"
+    "Il a... t'as vu ça ?",
+    "C'est pas humain !",
+    "Central ! C'est lui, c'est lui !"
    ]
   },
   "oubli": {
    "a": [
-    "Euh... je faisais quoi, moi ?",
-    "Tiens. Je suis où, là ?",
+    "Euh... je faisais quoi, moi ?",
+    "Tiens. Je suis où, là ?",
     "J'ai un trou, d'un coup."
    ],
    "b": [
-    "Euh... je faisais quoi, moi ?",
-    "Tiens. Je suis où, là ?",
+    "Euh... je faisais quoi, moi ?",
+    "Tiens. Je suis où, là ?",
     "J'ai un trou, d'un coup."
    ],
    "c": [
-    "Euh... je faisais quoi, moi ?",
-    "Tiens. Je suis où, là ?",
+    "Euh... je faisais quoi, moi ?",
+    "Tiens. Je suis où, là ?",
     "J'ai un trou, d'un coup."
    ]
   },
@@ -817,53 +817,53 @@
     "Encore quatre heures. Quatre.",
     "Il fait un froid, cette nuit.",
     "Ma femme m'a encore laissé des lentilles.",
-    "On garde quoi, au juste ? Personne me le dit.",
-    "Tu crois au Fantôme, toi ?"
+    "On garde quoi, au juste ? Personne me le dit.",
+    "Tu crois au Fantôme, toi ?"
    ],
    "b": [
     "Encore quatre heures. Quatre.",
     "Il fait un froid, cette nuit.",
     "Ma femme m'a encore laissé des lentilles.",
-    "On garde quoi, au juste ? Personne me le dit.",
-    "Tu crois au Fantôme, toi ?"
+    "On garde quoi, au juste ? Personne me le dit.",
+    "Tu crois au Fantôme, toi ?"
    ],
    "c": [
     "Encore quatre heures. Quatre.",
     "Il fait un froid, cette nuit.",
     "Ma femme m'a encore laissé des lentilles.",
-    "On garde quoi, au juste ? Personne me le dit.",
-    "Tu crois au Fantôme, toi ?"
+    "On garde quoi, au juste ? Personne me le dit.",
+    "Tu crois au Fantôme, toi ?"
    ]
   },
   "rentre": {
    "a": [
-    "Qu'est-ce que tu fais là, toi ? Rentre en cellule.",
+    "Qu'est-ce que tu fais là, toi ? Rentre en cellule.",
     "C'est interdit, ici. Dégage."
    ],
    "b": [
-    "Qu'est-ce que tu fais là, toi ? Rentre en cellule.",
+    "Qu'est-ce que tu fais là, toi ? Rentre en cellule.",
     "C'est interdit, ici. Dégage."
    ],
    "c": [
-    "Qu'est-ce que tu fais là, toi ? Rentre en cellule.",
+    "Qu'est-ce que tu fais là, toi ? Rentre en cellule.",
     "C'est interdit, ici. Dégage."
    ]
   },
   "renfort": {
    "a": [
-    "Envoyez les renforts !",
-    "Il nous faut les lourds !",
-    "L'hélico, vite !"
+    "Envoyez les renforts !",
+    "Il nous faut les lourds !",
+    "L'hélico, vite !"
    ],
    "b": [
-    "Envoyez les renforts !",
-    "Il nous faut les lourds !",
-    "L'hélico, vite !"
+    "Envoyez les renforts !",
+    "Il nous faut les lourds !",
+    "L'hélico, vite !"
    ],
    "c": [
-    "Envoyez les renforts !",
-    "Il nous faut les lourds !",
-    "L'hélico, vite !"
+    "Envoyez les renforts !",
+    "Il nous faut les lourds !",
+    "L'hélico, vite !"
    ]
   },
   "detenu": {
@@ -873,25 +873,25 @@
     "T'as une sale mine."
    ],
    "milo": [
-    "T'as entendu, cette nuit ? Sur les toits ?",
+    "T'as entendu, cette nuit ? Sur les toits ?",
     "Moi je crois que c'est un oiseau. Un gros.",
     "Il paraît qu'il soulève des camions."
    ]
   },
   "detenu_fan": {
    "louis": [
-    "Vas-y, le Fantôme !",
-    "Mets-leur la misère !"
+    "Vas-y, le Fantôme !",
+    "Mets-leur la misère !"
    ],
    "milo": [
-    "C'est lui ! C'est le Fantôme !",
-    "Oh la vache. Oh la vache !"
+    "C'est lui ! C'est le Fantôme !",
+    "Oh la vache. Oh la vache !"
    ]
   },
   "village": {
    "nour": [
     "Encore cette sirène.",
-    "Rentrez les enfants !"
+    "Rentrez les enfants !"
    ],
    "basile": [
     "Belle journée. Trop calme.",

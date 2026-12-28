@@ -60,7 +60,7 @@ def construire():
     clo(Voie([pol(47.8,264),pol(57.5,264)]),[]);clo(Voie([pol(47.8,257),pol(57.5,257)]),[O(5.,1.6,0,2.7,'porte',YEL)])
     q=Voie([pol(45.4,275.6),pol(54.8,275.6)]);d=O(4.6,2.,0,2.8,'porte',YEL);clo(q,[d]);k.porte('porte_ecrans',q,d,H1,'badge');q=Voie(arcpts(0,0,45.4,275.6,289.6));d=O(q.L*.72,1.7,0,2.8,'porte',YEL);clo(q,[d]);k.porte('porte_ecrans_2',q,d,H1,'badge')
     # mobilier : rotonde de Carrel
-    k.prop('petit','bureau_dir',cx,cy+2.2,H1,180);k.prop('petit','fauteuil',cx,cy+4.1,H1,0,solide=False)
+    k.prop('petit','bureau_dir',cx,cy+2.2,H1,180);k.spot('objet',cx+.35,cy+2.1,H1+.83,a=270,id='dossier_carrel');k.prop('petit','fauteuil',cx,cy+4.1,H1,0,solide=False)
     for a in(-14,194): k.prop('petit','rayon',*pol(6.75,a,cx,cy),H1,a-90)
     for a in(212,328): k.prop('petit','rayon',*pol(6.7,a,cx,cy),H1,a-90)
     for s in(-1,1): k.prop('petit','fauteuil',cx+s*1.6,cy-1.6,H1,180+s*20)
@@ -113,7 +113,7 @@ def construire():
     for x,y,z,d,i in((*pol(57,267),HT-.8,90,0),(*pol(45.8,288.9),HT-.8,250,1),(*pol(57.1,264.8),4.,120,2),(3.4,-56.5,4.2,140,3)): k.ent('camera',x,y,z,k.cap(*pol(1,d)),id='cam_admin%d'%i)
     k.ent('eclat',cx,cy,HT+6,id='ec_coupole');k.ent('eclat',bx,by,9.3,id='ec_biblio');k.ent('carnet',*pol(56.4,252.2),H1+.1,id='carnet_admin') if 0 else None
     P3=lambda r,a,z:[round(pol(r,a)[0],2),z,round(-pol(r,a)[1],2)]
-    k.ent('course',*pol(55,288),HT,id='course_sud',nom='La voix du directeur',pts=[P3(55,287.5,HT),P3(50,278,HT),P3(51.5,270,HT),P3(51.5,258,HT),P3(47,252,HT),P3(47,237,8.5),P3(47.5,216,12.),P3(55,200,12.)]);k.ent('course',*pol(56,205),12.,id='course_bloc',nom='Au-dessus des dormeurs',pts=[P3(56,205,12.),P3(54,190,12.),P3(54,172,12.),P3(52.5,155,12.),P3(43,143,12.),P3(40.6,150,12.),P3(40.6,165,12.),P3(38,180,12.),P3(24,180,15.8),P3(9.5,180,20.)])
+    k.ent('course',*pol(55,288),HT,id='course_sud',nom='La voix du directeur',pts=[P3(55,287.5,HT),P3(52.5,282,HT),P3(50,276,HT),P3(51.5,270,HT),P3(51.5,263,HT),P3(51.5,257,HT),P3(47,252,HT),P3(47,237,8.5),P3(47.5,216,12.),P3(55,200,12.)]);k.ent('course',*pol(56,205),12.,id='course_bloc',nom='Au-dessus des dormeurs',pts=[P3(55.2,205.3,12.),P3(54,190,12.),P3(54,172,12.),P3(52.5,155,12.),P3(43.3,144.4,12.),P3(40.6,150,12.),P3(40.6,165,12.),P3(38,180,12.),P3(24,180,15.8),P3(9.5,180,20.)])
     for t,L_ in(('caisse',((60,262),(60.4,276),(56,288.6))),('baril',((59.8,284),))):
         for r,a in L_: k.ent(t,*pol(r,a),0)
     return k

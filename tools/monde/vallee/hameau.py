@@ -119,7 +119,7 @@ def linge(k,x,z,a,L=6):
     for y in(-.4,.4):
         p.tube([(-L/2+L*t,y,f(t)) for t in np.linspace(0,1,7)],.012,CRM,CLOTH,m=3);t=.1
         while t<.85:
-            w=r.uniform(.6,1.5)/L;h=r.uniform(.7,1.4);c=r.choice([WHT,CRM,OCR,PETL,'#8b9d7a']);G=np.array([[(-L/2+L*(t+w*i/4),y+.10*j*math.sin(i*1.7+t*9)*.6,f(t+w*i/4)-h*j/3) for i in range(5)] for j in range(4)]);nappe(p,G,c,CLOTH);nappe(p,G+[0,.012,0],c,CLOTH,flip=True);t+=w+.05
+            w=r.uniform(.6,1.5)/L;h=r.uniform(.7,1.4);c=r.choice([WHT,CRM,OCR,PETL,'#8b9d7a']);G=np.array([[(-L/2+L*(t+w*i/4),y+.10*j*math.sin(i*1.7+t*9)*.6,f(t+w*i/4)-h*j/3) for i in range(5)] for j in range(4)]);nappe(p,G,c,CLOTH);nappe(p,G-[0,.012,0],c,CLOTH,flip=True);t+=w+.05
     s.fin()
 def chapelle(k):
     x,z,_,y,_=PADS['chapelle'];s=Site(k,x,z+2,y,face(x,z)+0);w,d,H=8.4,13.5,5.6;cm='#cfc3a6';ct='#4b5a5e';y0=2.2  # nef centrée en y0 (fond), clocher en façade
@@ -176,7 +176,7 @@ def garages(k):
     # trois voûtes de tôle
     for i in(-1,0,1):
         t=np.linspace(0,math.pi,11);R=w/6+.08;G=np.array([[(i*w/3-R*math.cos(a),yy,H-.05+R*.62*math.sin(a)) for a in t] for yy in np.linspace(-d/2-.55,d/2+.35,6)]);nappe(s.ext,G,var('#6f8f8a',G,.18,i),PLATE);nappe(s.int,G-[0,0,.1],'#5d6f6c',PLATE,flip=True);
-        for yy,sg_ in((-d/2-.55,-1),(d/2+.35,1)): E=np.array([[(i*w/3-R*math.cos(a),yy,H-.05+R*.62*math.sin(a)-dz) for a in t] for dz in(0,.1)]);nappe(s.ext,E,PETD,METAL,flip=sg_>0)
+        for yy,sg_ in((-d/2-.55,-1),(d/2+.35,1)): E=np.array([[(i*w/3-R*math.cos(a),yy,H-.05+R*.62*math.sin(a)-dz) for a in t] for dz in(0,.1)]);nappe(s.ext,E,PETD,METAL,flip=sg_<0)
         for yy,sg_ in((-d/2+.05,-1),(d/2-.05,1)): Q=[(i*w/3-R*math.cos(a),yy,H-.05+R*.6*math.sin(a)) for a in t];tri(s.ext,[q for j in range(10) for q in((Q[0],Q[j+1],Q[j]) if sg_>0 else (Q[0],Q[j],Q[j+1]))],'#c9b58a',CONC);tri(s.int,[q for j in range(10) for q in((Q[0],Q[j+1],Q[j]) if sg_<0 else (Q[0],Q[j],Q[j+1]))],'#a89a78',CONC)
         for a0,a1 in((0,3),(3,7),(7,10)):
             xa,xb=i*w/3-R*math.cos(t[a0]),i*w/3-R*math.cos(t[a1]);za,zb=H-.05+R*.62*math.sin(t[a0]),H-.05+R*.62*math.sin(t[a1])
@@ -203,7 +203,7 @@ def vie(k,lot):
         linge(k,28,378,-30,7);potager(k,96,385,10);c=Site(k,60,366,float(T(60,366)),0);muret(c,[(-17,-1),(-12,7),(-12,14)]);muret(c,[(8,-12),(6,-3)]);c.fin()
         # cimetière en terrasse derrière la chapelle
         s=Site(k,72,402,float(T(72,402)),8);r=random.Random(4)
-        for i in range(8): x,y=-2+(i%4)*1.8,-1.4+(i//4)*2.6;z=s.sol(x,y);q=P();q.slab(sa.translate(sg.box(-.32,-.3,.32,.4).union(sg.Point(0,.4).buffer(.32)),0,0),0,.14,PIERRE,ROCHE,b=.03);d=q.data();d[0]=np.stack([d[0][:,0],d[0][:,2],d[0][:,1]+.3],1);d[1]=np.stack([d[1][:,0],d[1][:,2],d[1][:,1]],1);d[0]=d[0].reshape(-1,3,3)[:,::-1].reshape(-1,3);d[1]=d[1].reshape(-1,3,3)[:,::-1].reshape(-1,3);coller(s,'petit',d,x,y,z-.05,r.uniform(-8,8));s.cbox(x,y+.07,.32,.1,z-.2,z+1.0,0,2)
+        for i in range(8): x,y=-2+(i%4)*1.8,-1.4+(i//4)*2.6;z=s.sol(x,y);q=P();q.slab(sa.translate(sg.box(-.32,-.3,.32,.4).union(sg.Point(0,.4).buffer(.32)),0,0),0,.07,PIERRE,ROCHE,b=.03);d=q.data();d[0]=np.stack([d[0][:,0],d[0][:,2],d[0][:,1]+.3],1);d[1]=np.stack([d[1][:,0],d[1][:,2],d[1][:,1]],1);d[0]=d[0].reshape(-1,3,3)[:,::-1].reshape(-1,3);d[1]=d[1].reshape(-1,3,3)[:,::-1].reshape(-1,3);w=r.uniform(-8,8);coller(s,'petit',d,x,y+.07,z-.05,w);coller(s,'petit',d,x,y+.07,z-.05,w+180);s.cbox(x,y+.07,.32,.1,z-.2,z+1.0,0,2)
         s.ent('spot',0,-3,s.sol(0,-3),0,id='tombes',type='villageois');s.fin()
 def main(l):
     alleger(.72);k=Pack('vallee_hameau'+l)
@@ -218,7 +218,7 @@ def main(l):
         terrain_occ(k,0,335,156,424);maison(k,'m3',8.0,7.2,2,'#cdb68a','#94503a',3,luc=1,balcon=1,vol=RED);maison(k,'m4',9.0,7.2,1,'#b9a585','#7d4636',4,entre=3,luc=2,vol=PET,appentis=1);maison(k,'m5',7.4,7.0,2,'#d8b27a','#a8543a',5,luc=0,appentis=1,vol=PETD);maison(k,'m9',7.8,6.6,1,'#8fa8a0','#9a4a30',10,luc=1,tour=1,vol=RST)
         s=epicerie(k)
         # devanture : store rayé, étals, enseigne
-        p=s.gros;G=np.array([[(-1.9+6.2*i/12-1.5,-3.86-1.75*j/3,3.0-.75*j/3-.10*(j==3)*(i%2)) for i in range(13)] for j in range(4)]);cc=np.array([[hexc(RED if i%2 else CRM) for i in range(13)] for j in range(4)]);nappe(p,G,cc,CLOTH);nappe(p,G-[0,0,.03],cc*.6,CLOTH,flip=True)
+        p=s.gros;G=np.array([[(-1.9+6.2*i/12-1.5,-3.86-1.75*j/3,3.0-.75*j/3-.10*(j==3)*(i%2)) for i in range(13)] for j in range(4)]);cc=np.array([[hexc(RED if i%2 else CRM) for i in range(13)] for j in range(4)]);nappe(p,G,cc,CLOTH,flip=True);nappe(p,G-[0,0,.03],cc*.6,CLOTH)
         for i,x_ in enumerate((-3.2,-2.1,-1.0)):
             p.box(1.0,.8,.5,x_,-4.5,.1,WOD,PLANCHE,b=.02,seg=1,rot=(12,0,0));r=random.Random(i);[p.sph(.10,x_-.36+(j%4)*.24,-4.75+(j//4)*.24,.66+(j//4)*.05,[OCR,'#7d9a46',RED][i],CLOTH,n=6) for j in range(12)]
         s.cbox(-2.1,-4.5,1.65,.42,0,.7,0,2);p.box(3.4,.12,.7,1.9,-4.02,3.0,PETD,PLANCHE,b=.05,seg=1)

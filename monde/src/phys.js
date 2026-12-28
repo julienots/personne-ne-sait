@@ -21,7 +21,7 @@ export class Phys{
   top(c,x,z,r=0){const dx=x-c.x,dz=z-c.z;if(c.t===1){const m=c.hx+r;return dx*dx+dz*dz<=m*m?c.y1:-Infinity;}const lx=dx*c.c-dz*c.s,lz=dx*c.s+dz*c.c;if(Math.abs(lx)>c.hx+r||Math.abs(lz)>c.hz+r)return-Infinity;if(c.t===0)return c.y1;return c.y0+(c.y1-c.y0)*clamp((lz+c.hz)/(2*c.hz));}
   /** sol sous un corps dont les pieds sont à y : cherche au plus haut y+step. b.under = sous le relief */
   ground(x,z,y,r=.2,b=null,step=STEP){const o=this.o;let best=-1e4,C=null,ty=0;this.near(x,z,r,c=>{if(c.y0>y+step)return;const t=this.top(c,x,z,r);if(t>best&&t<=y+step){best=t;C=c;}});
-    if(!this.sans(x,z)){const h=this.terr(x,z);if(b&&b.under){if(y>=h-.3)b.under=false;}if(!(b&&b.under)){if(h>best){best=h;C=null;ty=1;}}}else if(b)b.under=y<-1.2;
+    if(!this.sans(x,z)){const h=this.terr(x,z);if(b&&b.under){if(y>=h-.3)b.under=false;}if(!(b&&b.under)&&(b||h<y+step+1.6||best<y-6)){if(h>best){best=h;C=null;ty=1;}}}else if(b)b.under=y<this.terr(x,z)-1.2;
     o.y=best;o.c=C;o.t=ty;const n=o.n;if(ty)this.norm(x,z,n);else if(C&&C.t===2){const k=(C.y1-C.y0)/(2*C.hz),l=Math.hypot(1,k);n[0]=-k*C.s/l;n[1]=1/l;n[2]=-k*C.c/l;}else{n[0]=n[2]=0;n[1]=1;}return o;}
   ceil(x,z,y,r=.2){let b=1e4;this.near(x,z,r,c=>{if(c.y0<y||c.y0>b)return;if(this.top(c,x,z,r)>-1e9)b=c.y0;});return b;}
   /** pousse un cylindre (rayon r, de y+step à y+h) hors des volumes */

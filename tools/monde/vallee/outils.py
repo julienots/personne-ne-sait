@@ -55,9 +55,9 @@ def toit(p,w,d,z0,h,c='#9a4a30',over=.55,sag=.22,x=0,y=0,layer=TUILE,axe='x',see
         U,V=np.meshgrid(u,v);X=U*L*f;Y=s_*V*D*f;z=z0+h-(z0+h-zb)*V+kick*(V**4-V)*1.-sag*(1-U**2)*(1-.55*V)+.10*np.abs(U)**3-dz;return np.stack([X,Y,z],-1)
     for s_ in(-1,1):
         A=surf(s_,0);B=surf(s_,ep);mv=lambda G:(np.stack([G[...,1]*0+x+G[...,0],y+G[...,1],G[...,2]],-1) if axe=='x' else np.stack([x-G[...,1],y+G[...,0],G[...,2]],-1))
-        nappe(p,mv(A),var(c,A,.20,seed+s_,mousse),layer,flip=s_>0);nappe(p,mv(B),sous,WOOD,flip=s_<0)
-        E=np.stack([A[-1],B[-1]]);nappe(p,mv(E),sous,WOOD,flip=s_>0)
-        for q in(0,-1): E=np.stack([A[:,q],B[:,q]]);nappe(p,mv(E),sous,WOOD,flip=(s_>0)^(q==0)^True)
+        nappe(p,mv(A),var(c,A,.20,seed+s_,mousse),layer,flip=s_<0);nappe(p,mv(B),sous,WOOD,flip=s_>0)
+        E=np.stack([A[-1],B[-1]]);nappe(p,mv(E),sous,WOOD,flip=s_<0)
+        for q in(0,-1): E=np.stack([A[:,q],B[:,q]]);nappe(p,mv(E),sous,WOOD,flip=(s_>0)^(q==0))
     if faite:
         n=max(6,int(w*1.6));pts=[];r=[]
         for i in range(n*2+1): U=-1+i/n;q=(U*(L+.04),0,z0+h-sag*(1-U**2)+.10*abs(U)**3+.02);pts.append((x+q[0],y+q[1],q[2]) if axe=='x' else (x,y+q[0],q[2]));r.append(.17 if i%2 else .125)
@@ -95,7 +95,7 @@ def coller(s,lot,p,x=0,y=0,z=0,a=0,sc=1):
     d=placer(p.data() if isinstance(p,P) else p,x,y,z,a,sc);g=s.g[lot];[l.append(v) for l,v in zip((g.pos,g.nor,g.col,g.lay),d)]
 def porte(s,x,y,z=0,a=0,w=1.15,h=2.25,c='#8a4a2c',lot='gros',lampe=1,marche=True):
     p=P();W=w/2;p.box(w,.09,h*.86,0,-.03,z,c,PLANCHE,b=.02,seg=1)
-    k=6;arc=[(W*math.cos(t),-.075,z+h*.86+h*.16*math.sin(t)) for t in np.linspace(0,math.pi,k+1)];tri(p,[q for i in range(k) for q in((0,-.075,z+h*.86),arc[i+1],arc[i])],c,PLANCHE)
+    k=6;arc=[(W*math.cos(t),-.075,z+h*.86+h*.16*math.sin(t)) for t in np.linspace(0,math.pi,k+1)];tri(p,[q for i in range(k) for q in((0,-.075,z+h*.86),arc[i],arc[i+1])],c,PLANCHE)
     p.tube([(-W-.06,-.06,z),(-W-.06,-.06,z+h*.86)]+[(-(W+.06)*math.cos(t),-.06,z+h*.86+(h*.16+.05)*math.sin(t)) for t in np.linspace(.35,math.pi-.35,5)]+[(W+.06,-.06,z+h*.86),(W+.06,-.06,z)],.10,PIERRE,ROCHE,m=5)
     p.sph(.05,W*.7,-.11,z+1.02,YEL,METAL,n=6)
     for q in(.35,1.45): p.box(w*.75,.03,.09,-.08,-.085,z+q,DRK,METAL,b=0)
@@ -130,7 +130,7 @@ def muret(s,pts,h=.9,e=.5,c=PIERRE,lot='ext',fl=2):
     p=s.g[lot]
     for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
         L=math.hypot(x1-x0,y1-y0);n=max(2,int(L/1.6));u=np.linspace(0,1,n+1);X=x0+(x1-x0)*u;Y=y0+(y1-y0)*u;nx,ny=-(y1-y0)/L,(x1-x0)/L;Z=np.array([s.sol(a,b) for a,b in zip(X,Y)]);zz=Z+h+.06*np.sin(u*L*1.7)
-        pr=[(-e/2*1.15,None),(-e/2,-.12),(-e*.28,0.),(e*.28,0.),(e/2,-.12),(e/2*1.15,None)];G=np.stack([np.stack([X+nx*o,Y+ny*o,(Z-.4 if dz is None else zz+dz)],-1) for o,dz in pr]);nappe(p,G,var(c,G,.2,x0),ROCHE,flip=True)
+        pr=[(-e/2*1.15,None),(-e/2,-.12),(-e*.28,0.),(e*.28,0.),(e/2,-.12),(e/2*1.15,None)];G=np.stack([np.stack([X+nx*o,Y+ny*o,(Z-.4 if dz is None else zz+dz)],-1) for o,dz in pr]);nappe(p,G,var(c,G,.2,x0),ROCHE)
         for q in(0,-1): E=G[:,q];tri(p,[v for i in range(1,5) for v in((E[0],E[i],E[i+1]) if q==0 else (E[0],E[i+1],E[i]))],c,ROCHE)
         s.cbox((x0+x1)/2,(y0+y1)/2,L/2,e/2,min(Z)-.3,float(zz.mean()),math.degrees(math.atan2(y1-y0,x1-x0)),fl)
 def lampadaire(k,x,z,yaw=0,y=None,force=170,lot='gros'):

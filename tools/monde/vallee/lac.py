@@ -15,7 +15,7 @@ def barrage():
     G=np.array([[(CX+ri(z)*math.cos(a),CY+ri(z)*math.sin(a),z) for a in an] for z in zs]);nappe(k.ext,G,tache(G,0),CONC)
     # tablier de crête, corniches, parapets arrondis
     for rr,zz,f,c,l in(([59.1,64.9],[7.,7.],0,'#8d938c',ROUTE),([59.1,59.1],[7.,6.4],0,CON,CONC),([64.9,64.9],[6.4,7.],0,CON,CONC),([60.,59.1],[5.9,6.4],0,CON,CONC),([64.9,63.8],[6.4,5.9],0,CON,CONC)):
-        G=np.array([[(CX+r*math.cos(a),CY+r*math.sin(a),z) for a in an] for r,z in zip(rr,zz)]);nappe(k.ext,G,var(c,G,.08),l,flip=l==ROUTE or True) if l==ROUTE else nappe(k.ext,G,c,l,flip=rr[0]==rr[1] and rr[0]<60)
+        G=np.array([[(CX+r*math.cos(a),CY+r*math.sin(a),z) for a in an] for r,z in zip(rr,zz)]);nappe(k.ext,G,var(c,G,.08),l,flip=l==ROUTE or True) if l==ROUTE else nappe(k.ext,G,c,l,flip=rr[0]!=rr[1])
     for r in(59.35,64.65):
         pr=[(-.22,7.),(-.22,7.85),(-.14,8.),(.14,8.),(.22,7.85),(.22,7.)];G=np.array([[(CX+(r+o)*math.cos(a),CY+(r+o)*math.sin(a),z) for a in an] for o,z in pr]);nappe(k.ext,G,var('#a9b0a6',G,.1),CONC,flip=True);k.arc_col(CX,CY,r-.22,r+.22,A0,A1,6.9,8.0,2,6)
     k.arc_col(CX,CY,59.1,64.9,A0-3,A1+3,6.2,7.,0,6)
@@ -41,7 +41,7 @@ def barrage():
         J=[];n=9
         for q in range(n+1):
             u=q/n;d=1.+15*u;z=-13-11.2*u**1.9;w=1.0+1.5*u;J.append([(CX+(r-d)*c-s_*w*math.cos(v),CY+(r-d)*s_+c*w*math.cos(v),z+w*.55*math.sin(v)*(1-.4*u)) for v in np.linspace(0,math.pi,7)])
-        J=np.array(J);C=np.array([[hexc('#dff1ee')*(.75+.35*abs(math.sin(j*1.9+i))) for j in range(7)] for q in range(n+1)]);nappe(k.gros,J,C,CLOTH,emit=.18);nappe(k.gros,J-[0,0,.05],C,CLOTH,flip=True,emit=.18)
+        J=np.array(J);C=np.array([[hexc('#dff1ee')*(.75+.35*abs(math.sin(j*1.9+i))) for j in range(7)] for q in range(n+1)]);nappe(k.gros,J,C,CLOTH,flip=True,emit=.18);nappe(k.gros,J-[0,0,.05],C,CLOTH,emit=.18)
         for q in range(7): aa=q*.9;k.gros.sph(1.0,CX+(r-16)*c+1.9*math.cos(aa),CY+(r-16)*s_+1.9*math.sin(aa),-24.2,'#e6f3f0',CLOTH,sc=(1.2,1.2,.42),n=7,emit=.12)
     # ---- salle des turbines
     x,z,_,y,_=PADS['turbines'];s=Site(k,x,z,y,0);w,d,H=13.,22.,7.;BR='#9a5a40'
@@ -51,9 +51,9 @@ def barrage():
     X=w/2-.3;Y=d/2-.3;mur_(X,-d/2,X,d/2,0,H);mur_(-w/2,Y,w/2,Y,0,H);mur_(-X,-d/2,-X,-7.7,0,3.9);mur_(-X,-4.3,-X,d/2,0,3.9);mur_(-X,-d/2,-X,d/2,3.9,H);mur_(-w/2,-Y,-1.7,-Y,0,3.9);mur_(1.7,-Y,w/2,-Y,0,3.9);mur_(-w/2,-Y,w/2,-Y,3.9,H)
     s.int.slab(sg.box(-w/2+.3,-d/2+.3,w/2-.3,d/2-.3),.0,.14,'#7f8f88',CHECK,b=0)
     t=np.linspace(0,math.pi,13);R=w/2+.5;G=np.array([[(-R*math.cos(a),yy,H-.1+R*.5*math.sin(a)) for a in t] for yy in np.linspace(-d/2-.6,d/2+.6,9)]);nappe(s.ext,G,var('#3f7a72',G,.2),PLATE);nappe(s.int,G-[0,0,.14],'#6d8781',PLATE,flip=True)
-    for yy,f in((-d/2-.6,False),(d/2+.6,True)): E=np.array([[(-R*math.cos(a),yy,H-.1+R*.5*math.sin(a)-dz) for a in t] for dz in(0,.14)]);nappe(s.ext,E,PETD,METAL,flip=f)
+    for yy,f in((-d/2-.6,True),(d/2+.6,False)): E=np.array([[(-R*math.cos(a),yy,H-.1+R*.5*math.sin(a)-dz) for a in t] for dz in(0,.14)]);nappe(s.ext,E,PETD,METAL,flip=f)
     for yy,sg_ in((-d/2+.05,-1),(d/2-.05,1)):
-        Q=[(-R*.97*math.cos(a),yy,H-.12+R*.49*math.sin(a)) for a in t];tri(s.ext,[q for j in range(12) for q in((Q[0],Q[j+1],Q[j]) if sg_>0 else (Q[0],Q[j],Q[j+1]))],BR,BRICK);Q=[(q[0],q[1]-sg_*.6,q[2]) for q in Q];tri(s.int,[q for j in range(12) for q in((Q[0],Q[j+1],Q[j]) if sg_<0 else (Q[0],Q[j],Q[j+1]))],'#8fa39b',CONC)
+        Q=[(-R*.97*math.cos(a),yy,H-.12+R*.49*math.sin(a)) for a in t];tri(s.ext,[q for j in range(12) for q in((Q[0],Q[j+1],Q[j]) if sg_<0 else (Q[0],Q[j],Q[j+1]))],BR,BRICK);Q=[(q[0],q[1]-sg_*.6,q[2]) for q in Q];tri(s.int,[q for j in range(12) for q in((Q[0],Q[j+1],Q[j]) if sg_>0 else (Q[0],Q[j],Q[j+1]))],'#8fa39b',CONC)
         q=P();q.cyl(1.35,.08,0,-.03,H+1.35,'#ffcf8a',axis='y',n=20,b=0,emit=.6);q.tor(1.42,.14,0,-.05,H+1.35,PIERRE,ROCHE,rot=(90,0,0),n=20,m=5);[q.tube([(1.35*math.cos(a),-.10,H+1.35+1.35*math.sin(a)),(-1.35*math.cos(a),-.10,H+1.35-1.35*math.sin(a))],.045,PETD,m=3) for a in(0,.785,1.571,2.356)];coller(s,'gros',q,0,yy+sg_*.02,0,0 if sg_<0 else 180)
     for a0,a1 in((0,4),(4,8),(8,12)):
         xa,xb=-R*math.cos(t[a0]),-R*math.cos(t[a1]);za,zb=H-.1+R*.5*math.sin(t[a0]),H-.1+R*.5*math.sin(t[a1])

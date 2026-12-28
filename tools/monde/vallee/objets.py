@@ -77,11 +77,45 @@ def corbeau():
     q=P();B='#23262b';carre(q,[(.20,.012,.135,.155),(.14,.045,.10,.19),(.04,.075,.06,.20),(-.08,.065,.06,.17),(-.20,.03,.08,.12),(-.32,.045,.07,.085)],B,CLOTH,n=10,pw=1.);q.sph(.052,.17,0,.215,B,CLOTH,n=9);q.tube([(.20,0,.212),(.275,0,.198)],[.02,.002],'#3b3a36',METAL,m=5)
     for s in(-1,1): q.sph(.009,.195,s*.036,.23,'#ffd6a0',n=4,emit=.8);G=np.array([[(.08-.32*u,s*(.074-.03*u+.004),.17-.05*u+v*(.03-.01*u)-.045*(v<0)) for u in(0,.4,.75,1.)] for v in(1,-1)]);nappe(q,G,'#2d323b',CLOTH,flip=s>0);q.tube([(.02,s*.03,.07),(.03,s*.035,.0),(.06,s*.038,.0)],.006,'#3b3a36',METAL,m=3)
     return tourne(q,-90)
+def corbeau_vol():
+    """ailes ouvertes en V : le jeu fait battre en écrasant la hauteur ; corps symétrique haut/bas"""
+    q=P();B='#23262b';carre(q,[(.24,.012,-.012,.012),(.17,.045,-.045,.045),(.06,.072,-.07,.07),(-.08,.062,-.06,.06),(-.20,.03,-.03,.03)],B,CLOTH,n=10,pw=1.);q.tube([(.23,0,0),(.31,0,-.008)],[.02,.002],'#3b3a36',METAL,m=5)
+    T_=[(-.17,.02,0),(-.36,.10,0),(-.39,0,0),(-.17,.02,0),(-.39,0,0),(-.36,-.10,0),(-.17,.02,0),(-.36,-.10,0),(-.17,-.02,0)];tri(q,T_,B,CLOTH);tri(q,T_[::-1],B,CLOTH)
+    for s in(-1,1):
+        U=(0,.3,.62,1.);G=np.array([[((.12-.05*u-.16*u*u) if v else (-.10-.03*u-.10*u*u+.03*(i%2)),s*(.05+.47*u),.02+.22*u+.03*math.sin(3*u)) for i,u in enumerate(U)] for v in(1,0)]);nappe(q,G,'#2d323b',CLOTH);nappe(q,G,'#262a32',CLOTH,flip=True)
+    return tourne(q,-90)
+def bobine():
+    """bobine de film : deux flasques ajourés, la pellicule autour du moyeu, une amorce qui pend"""
+    q=P();R=.24
+    for s in(-1,1):
+        z=s*.028;q.tor(R,.012,0,0,z,'#c9c3b2',METAL,n=26,m=5);q.tor(.075,.010,0,0,z,'#c9c3b2',METAL,n=16,m=4)
+        for i in range(5): a=i*2*math.pi/5;q.tube([(.065*math.cos(a),.065*math.sin(a),z),(R*math.cos(a),R*math.sin(a),z)],.016,'#b8b1a0',METAL,m=6)
+    q.lathe([(.055,-.026),(.19,-.024),(.196,0),(.19,.024),(.055,.026)],0,0,0,'#3a2418',CLOTH,n=26);q.lathe([(.03,-.045),(.055,-.045),(.055,.045),(.03,.045)],0,0,0,'#8a8375',METAL,n=14)
+    pt=[(.19*math.cos(a),.19*math.sin(a)) for a in(.2,-.1)]+[(.25,-.08),(.29,-.15),(.30,-.22),(.34,-.245)];G=np.array([[(x,y,z) for x,y in pt] for z in(-.02,.02)]);nappe(q,G,'#5a3a24',CLOTH);nappe(q,G,'#5a3a24',CLOTH,flip=True)
+    d=placer(q.data(),0,0,0,0);p_=d[0].copy();n_=d[1].copy();d=list(d);d[0]=np.stack([p_[:,0],p_[:,2],p_[:,1]+.252],1);d[1]=np.stack([n_[:,0],n_[:,2],n_[:,1]],1)
+    o=np.arange(len(d[0])).reshape(-1,3)[:,::-1].ravel();return type('D',(),dict(data=lambda s:[v[o] for v in d]))()
+def boite():
+    """boîte à musique ouverte : le cylindre à picots, le peigne, la manivelle"""
+    q=P();q.box(.30,.20,.11,0,0,0,'#7a4a2c',WOOD,b=.012,seg=2);q.box(.27,.17,.012,0,0,.105,'#a33f3a',CLOTH,b=0);q.box(.30,.022,.20,0,.108,.11,'#6b3f26',WOOD,b=.008,seg=2,rot=(-14,0,0));q.box(.25,.004,.15,0,.095,.13,'#e9dcc0',CLOTH,b=0,rot=(-14,0,0))
+    q.cyl(.032,.17,-.02,-.01,.148,'#d9a441',METAL,axis='x',n=16,b=.003)
+    for i in range(14): a=i*2.4;q.sph(.0055,-.095+.0115*i,-.01+.034*math.cos(a),.148+.034*math.sin(a),'#fff0c0',METAL,n=4)
+    q.box(.16,.045,.008,-.02,-.062,.135,'#c9c3b2',METAL,b=.002);q.tube([(.08,-.01,.148),(.175,-.01,.148),(.185,-.01,.10),(.215,-.01,.10)],.007,'#c9c3b2',METAL,m=6);q.sph(.016,.22,-.01,.10,'#7a3226',n=8);[q.cyl(.014,.02,x,y,-.018,'#d9a441',METAL,n=8,b=.002) for x in(-.13,.13) for y in(-.08,.08)];return q
+def colis():
+    q=P();q.box(.42,.30,.24,0,0,0,'#a9814f',CLOTH,b=.018,seg=2);q.tube([(-.215,0,.0),(-.215,0,.245),(.215,0,.245),(.215,0,.0)],.008,CRM,CLOTH,m=5);q.tube([(0,-.155,.0),(0,-.155,.246),(0,.155,.246),(0,.155,.0)],.008,CRM,CLOTH,m=5)
+    for s in(-1,1): q.tube([(0,0,.25),(s*.05,.03,.285),(s*.10,.02,.275),(s*.07,-.02,.255),(0,0,.25)],.007,CRM,CLOTH,m=5)
+    q.box(.13,.08,.003,.11,-.07,.24,'#efe6cf',CLOTH,b=0,rot=(0,0,8));return q
+def bouquet():
+    q=P();rng=np.random.default_rng(4);C=('#f2e9d2','#e9b44c','#c9574a','#8fb8c9')
+    for i in range(11):
+        a=i*2.4;r=.04+.10*(i/11)**.6;x,y=r*math.cos(a),r*math.sin(a);h=.34-.10*r/.14+.03*rng.random();q.tube([(0,0,.02),(x*.3,y*.3,.14),(x,y,h)],.005,'#4f6b3a',CLOTH,m=4);c=C[i%4]
+        for k in range(6): b=k*math.pi/3+i;q.sph(.017,x+.022*math.cos(b),y+.022*math.sin(b),h+.004,c,n=5)
+        q.sph(.013,x,y,h+.012,'#f0c65a',n=5)
+    q.lathe([(.05,.10),(.028,.13),(.05,.17)],0,0,0,'#d8c9a4',CLOTH,n=10);return q
 def balise():
     q=P();q.lathe([(0,-.4),(.55,-.36),(.66,-.05),(.58,.22),(.2,.36),(.13,1.3),(0,1.35)],0,0,0,RED,PLATE,n=16);q.tor(.65,.06,0,0,.0,CRM,n=18,m=5);q.lathe([(.135,.8),(.137,1.0)],0,0,0,CRM,METAL,n=12);q.sph(.14,0,0,1.45,'#ffb066',CLOTH,n=10,emit=1);return q
 def wag(): q=P();wagonnet(q,0,0,0,0,False);return q
 def bq(): q=P();barque(q);return tourne(q,-90)
-OBJ=dict(jeep_caisse=jeep,jeep_roue=roue_jeep,helico_corps=helico,helico_pale=pale,helico_rotor=pale,helico_queue=queue_,lentille_relais=lentille,carnet=carnet,vieux_coffre=coffre,cerf=cerf,corbeau=corbeau,balise=balise,wagonnet=wag,barque=bq)
+OBJ=dict(jeep_caisse=jeep,jeep_roue=roue_jeep,helico_corps=helico,helico_pale=pale,helico_rotor=pale,helico_queue=queue_,lentille_relais=lentille,carnet=carnet,vieux_coffre=coffre,cerf=cerf,corbeau=corbeau,balise=balise,wagonnet=wag,barque=bq,corbeau_vol=corbeau_vol,bobine=bobine,boite_musique=boite,colis=colis,bouquet=bouquet)
 if __name__=='__main__':
     SC=2000.;blob=bytearray();J={}
     def put(a):

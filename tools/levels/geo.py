@@ -101,6 +101,8 @@ class P:
                 elif len(B)==1: bm.faces.new((A[j],A[k],B[0]))
                 else: bm.faces.new((A[j],A[k],B[k],B[j]))
         bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
+        # forme ouverte : le recalcul peut choisir l'intérieur ; la paroi la plus grande doit regarder dehors
+        if sum(f.calc_area()*(f.normal.x*f.calc_center_median().x+f.normal.y*f.calc_center_median().y) for f in bm.faces)<0: bmesh.ops.reverse_faces(bm,faces=bm.faces[:])
         return s._add(bm,c,layer,P._M(x,y,z,rot),emit,smooth=smooth)
     def slab(s,poly,z0,z1,c,layer,b=.03,emit=0,ctop=None,laytop=None):
         """Extrusion d'un polygone shapely, arête haute chanfreinée."""

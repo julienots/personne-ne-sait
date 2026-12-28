@@ -1,1 +1,1 @@
-{"etat":"cuisson finale en cours, fichiers complets et praticables","lots":["admin","bloc","enceinte","nord","sous_sol","sudest","tour"]}
+{"etat":"final","lots":["prison_admin","prison_bloc","prison_enceinte","prison_nord","prison_sous_sol","prison_sudest","prison_tour"]}

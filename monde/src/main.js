@@ -2,6 +2,7 @@ import {Monde} from './monde.js';
 import {Joueur} from './joueur.js';
 import {Jeu} from './jeu.js';
 import {Hud} from './hud.js';
+import {Faune} from './faune.js';
 import {carte,charge as chargeCarte} from './carte.js';
 import * as Jx from './jeux.js';
 import {LIB} from './fig.js';
@@ -31,7 +32,7 @@ class App{
   async assets(){const W={det:2,rel:2,lots:5,ch:5,an:2,dyn:1,sfx:3,ui:1,mise:2},P={};const upd=(k,v)=>{P[k]=v;let s=0,t=0;for(const q in W){t+=W[q];s+=W[q]*(P[q]||0);}this.prog(s/t);};
     const M=this.M=new Monde($('#cv'));window.__M=M;this.hud=new Hud(this);this.applyQ();M.gfx.size(innerWidth,innerHeight);
     const st=async()=>{this.dial=M.dial=await(await fetch('assets/dialogues.json')).json();};const au=async()=>{await A.init();await A.preload(v=>upd('sfx',v));upd('sfx',1);};const ui=async()=>{await Promise.all([document.fonts.load('800 20px Bric'),document.fonts.load('400 16px Atk'),document.fonts.load('700 16px Atk'),chargeCarte().catch(()=>{})]);upd('ui',1);};
-    await Promise.all([M.prepare(upd),st(),au(),ui()]);await wait(20);const J=M.jeu=new Jeu(M,this);M.P=new Joueur(M,0,1,0,0);M.hud=this.hud;M.pris=()=>this.pris();this.diff();J.init();upd('mise',.5);await wait(10);M.vie.peuple(M.terre.ents,M.terre.J);this.place();M.ciel.set(S.d.h);upd('mise',.8);await wait(10);this.chauffe();upd('mise',1);this.last=performance.now();requestAnimationFrame(t=>this.loop(t));}
+    await Promise.all([M.prepare(upd),st(),au(),ui()]);await wait(20);const J=M.jeu=new Jeu(M,this);M.faune=new Faune(M);M.P=new Joueur(M,0,1,0,0);M.hud=this.hud;M.pris=()=>this.pris();this.diff();J.init();upd('mise',.5);await wait(10);M.vie.peuple(M.terre.ents,M.terre.J);this.place();M.ciel.set(S.d.h);upd('mise',.8);await wait(10);this.chauffe();upd('mise',1);this.last=performance.now();requestAnimationFrame(t=>this.loop(t));}
   /** compile les matériaux avant le premier vrai affichage */
   chauffe(){const M=this.M;try{M.maj(1/60,{m:0,a:0,x:0,y:0,dx:0,dy:0});M.gfx.render(.016);}catch(e){console.error(e.stack||e);window.__ko=1;}}
   place(){const M=this.M,P=M.P,s=S.d,l=M.jeu.lit,p=s.pos;if(p&&p.length>=4&&p.every(Number.isFinite)&&Math.abs(p[0])<505&&Math.abs(p[2])<505)P.pos(p[0],p[1]+.05,p[2],p[3]);else P.pos(l.x,l.y,l.z,(l.yaw||0)*Math.PI/180);P.sol=true;P.set('sol');P.hpM=s.achats.ration?125:100;P.hp=P.hpM;P.en=100;if(P.cap!==!!s.cap){P.cap=!!s.cap;P.tenue(P.cap&&LIB.chars.ilan_capuche?'ilan_capuche':s.uni?'garde':'ilan');}M.cam.yaw=P.h+Math.PI;M.cam.saute();this.hud.capuche(P.cap);this.hud.soupcon(s.sus,0);this.hud.alerte(0);}

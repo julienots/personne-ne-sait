@@ -36,7 +36,7 @@ function stat(lm,ext,tex){
   void main(){vW=position;vN=normal.xyz;vC=color.rgb*color.rgb;vE=color.a;vU=uv/256.;vLay=floor(normal.w*127.+.5);vL=${lm?'uv1':'light'};gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`,
   fragmentShader:HEAD+COM+DET+`in vec3 vW,vN,vC;in float vE;in vec2 vU;flat in float vLay;in ${lm?'vec2':'vec4'} vL;uniform float uK;${lm?'uniform sampler2D uLM;':''}out vec4 o;
   void main(){vec4 t=texture(uDet,vec3(vU,vLay));vec3 a=vC*mix(vec3(1.),t.rgb*t.rgb*2.,.78);vec3 n=normalize(vN);vec4 l=${lm?'texture(uLM,vL)':'vL'};
-  vec3 T=abs(n.y)>.7?vec3(1.,0.,0.):normalize(vec3(n.z,0.,-n.x)),B=cross(n,T);vec2 g=vec2(dFdx(t.a),dFdy(t.a));vec3 nb=normalize(n+(T*g.x+B*g.y)*1.1);
+  vec3 T=abs(n.y)>.7?vec3(1.,0.,0.):normalize(vec3(n.z,0.,-n.x)),B=cross(n,T);vec2 g=vec2(dFdx(t.a),dFdy(t.a));g*=min(1.,.32/max(length(g),1e-4));vec3 nb=normalize(n+(T*g.x+B*g.y)*1.1);
   vec3 lamp=l.rgb*l.rgb*4.*mix(1.,.12+.88*uNight,uK);float s=l.a>.02?shad(vW,n):0.;s*=uK>.5?nuage(vW):1.;
   float up=smoothstep(.55,.95,n.y)*l.a;float wet=uWet*up;a*=1.-.38*wet;
   vec3 L=lamp+jour(nb,l.a,s)+vec3(.007,.011,.013);vec3 v=normalize(uCam-vW);
@@ -46,6 +46,11 @@ function stat(lm,ext,tex){
   float em=vE*mix(1.,.15+.85*uNight,uK);c=mix(c,vC*vC*4.5+vC*1.5,em);o=vec4(fin(fog(c,vW)),1.);}`});
 }
 export const matStat=(lot,lm)=>stat(lot==='ext'||lot==='int',lot==='ext'||lot==='gros',lm);
+// vitres : reflet du ciel qui monte aux angles rasants, lueur intérieure la nuit
+export const matVerre=()=>new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{...U},
+  vertexShader:HEAD+`in vec3 position;in vec4 normal;in vec4 light;uniform mat4 viewMatrix,projectionMatrix;out vec3 vW,vN;out vec4 vL;void main(){vW=position;vN=normal.xyz;vL=light;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`,
+  fragmentShader:HEAD+COM+`in vec3 vW,vN;in vec4 vL;out vec4 o;void main(){vec3 n=normalize(vN);vec3 v=normalize(uCam-vW);if(dot(n,v)<0.)n=-n;float f=pow(1.-max(0.,dot(n,v)),4.);vec3 r=reflect(-v,n+vec3(sin(vW.y*2.1+vW.x)*.012,cos(vW.x*1.7+vW.z*1.3)*.012,0.));
+  vec3 c=mix(uSkyB,uSkyT,smoothstep(-.1,.5,r.y))*vL.a;float s=vL.a>.02?shad(vW,n):0.;float g=pow(max(0.,dot(r,uSun)),180.)*s;c+=uSunC*g*2.;o=vec4(fin(fog(c,vW)),clamp(.10+.62*f*vL.a+g,0.,.9));}`});
 // objets mobiles (géométrie quantifiée 1/2000)
 export function dynMat(o={}){
   return new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,transparent:!!o.transparent,side:o.double?THREE.DoubleSide:THREE.FrontSide,uniforms:{...U,uL:v3(.1,.1,.1),uV:{value:1},uHi:{value:new THREE.Vector4()},uDark:{value:0}},

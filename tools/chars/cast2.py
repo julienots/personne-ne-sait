@@ -3,7 +3,7 @@ from cast import *
 from cast import CAST
 def yw(s,V):return (V[:,1]-s.O[1])/s.H['scale']
 class IlanCapuche(Ilan):
-    id='ilan_capuche';HANDR=1.18;WR=.034;neckr=.054;ARMR=[.084,.072,.061];cuffL=1.92;HOOD=hexc('#26343E');SCARF=hexc('#2E8C90');topm=.40;zext=(.34,.30)
+    id='ilan_capuche';HANDR=1.26;WR=.042;neckr=.072;ARMR=[.130,.112,.070];cuffL=1.92;HOOD=hexc('#26343E');SCARF=hexc('#2E8C90');topm=.40;zext=(.34,.30)
     def sculpt(s):
         m,J=s.m,s.J;s.bodyskin(.6);s.brows();n=J('neck_01');p=J('pelvis')[1];s3=J('spine_03')[1];B=s.B;w=s.waist=J('spine_01')[1]+.01
         # fringe showing under the hood
@@ -12,13 +12,18 @@ class IlanCapuche(Ilan):
         m.xf=None
         # trousers and hanging sleeves of the jumpsuit
         m.part('suit',.003,.03);m.ell((0,p+.022,-.006),(.156,.105,.121),k=0);seat(m,J,B,.012)
-        for i in(1,-1):trousers(m,J,i,[.095,.086,.073,.073,.078],end=.125,seed=1)
+        for i in(1,-1):trousers(m,J,i,s.LEG,end=.125,seed=1)
         slab(m,J);m.plane((0,p-.012,0),(0,1,0),k=.01)
         kz=.118;ky=p+.048;s.ky=ky-.030;s.kz=kz;m.part('knot',.002,.012)
         m.chain([(-.014,ky-.075,kz-.016),(-.034,ky-.118,kz+.016),(-.048,ky-.180,kz+.012),(-.056,ky-.262,kz-.002)],[.018,.027,.031,.033],n=9,flat=(1,.50),up=(0,0,1),k=0)
         m.chain([(.014,ky-.075,kz-.016),(.038,ky-.116,kz+.016),(.050,ky-.158,kz+.014),(.064,ky-.220,kz+.0)],[.018,.026,.030,.032],n=9,flat=(1,.50),up=(0,0,1),k=.006)
         # hoodie
-        m.part('hoodie',.003,.03);torso(m,J,B,.020);m.ell((0,p+.040,-.006),(B['hw']+.030,.150,B['hd']+.032),k=.05);seat(m,J,B,.027)
+        m.part('hoodie',.003,.03);torso(m,J,B,.016);ua=J('upperarm_l');m.ell((0,w+.035,.004),(B['ww']+.050,.200,B['wd']+.046),k=.05)
+        for i in(1,-1):   # les masses se devinent sous le molleton
+            m.ell((i*B['cw']*.46,s3+.052,B['cd']*.68),(B['cw']*.55,.092,B['cd']*.50),R=rot(0,i*20,i*7),k=.024);m.ell((i*B['cw']*.84,s3-.020,-B['cd']*.32),(B['cw']*.38,.165,B['cd']*.60),R=rot(0,0,-i*15),k=.04)
+            m.cone((i*.040,n[1]+.030,-.034),(i*ua[0]*.80,ua[1]+.044,-.036),.050,.058,k=.04)
+            u,e,h=J('upperarm',i),J('lowerarm',i),J('hand',i);m.ell(lerp(u,e,.10)+V3(0,.016,0),(.118,.124,.136),k=.012);m.ell(lerp(u,e,.62)+V3(0,.014,.036),(.100,.094,.088),k=.022);m.ell(lerp(u,e,.52)+V3(0,-.030,-.046),(.115,.090,.084),k=.022);m.ell(lerp(e,h,.24),(.090,.090,.090),k=.022)
+        m.ell((0,p+.040,-.006),(B['hw']+.030,.150,B['hd']+.032),k=.05);seat(m,J,B,.027)
         for i in(1,-1):t=J('thigh',i);m.ell((t[0],p-.030,.002),(.112,.13,.118),k=.04)
         for i in(1,-1):sleeve(m,J,i,0,s.cuffL-.02,s.ARMR,folds=1.35,seed=3+i)
         m.plane((0,p-.045,0),(0,-1,0),k=.014)

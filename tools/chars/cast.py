@@ -2,33 +2,33 @@
 from cast_base import *
 class Ilan(Suited):
     id='ilan'
-    skelp=dict(shoulder=1.07,neck=.60,arm=.97,leg=.95,hand=1.2,foot=1.18);footp=1.18
-    BD=dict(cw=.170,cd=.114,ww=.122,wd=.092,hw=.142,hd=.106,sh=.060)
+    skelp=dict(shoulder=1.38,neck=.62,arm=.97,leg=.95,hand=1.26,foot=1.20,hip=1.16);footp=1.20;zext=(.34,.34)
+    BD=dict(cw=.218,cd=.144,ww=.130,wd=.098,hw=.150,hd=.110,sh=.074,pec=.040)
     HEAD=dict(skin='#D79B72',hair='#33221B',iris='#4E8A62',stubble=.35,full=.2,jaw=.038,chiny=-.097,chin=.0185,ew=.0192)
-    ARM=dict(dl=.075,bi=.061,tr=.057,el=.043,fa=.051,wr=.034)
+    ARM=dict(dl=.126,bi=.109,tr=.108,el=.056,fa=.084,wr=.042);LEG=[.122,.118,.086,.092,.084]
     def sculpt(s):
-        m,J=s.m,s.J;s.head();neck(m,J,.054)
+        m,J=s.m,s.J;s.head();neck(m,J,.072)
         m.part('skin',.003,.014)
-        torso(m,J,s.B)
+        torso(m,J,s.B);torso_xl(m,J,s.B)
         n=J('neck_01')
         for i in(1,-1):
-            arm(m,J,i,s.ARM);hand(m,J,i,1.18,wr=s.ARM['wr'])
-            m.cone((i*.014,n[1]-.040,.040),(i*.150,n[1]-.020,-.006),.0085,.0075,k=.022)   # clavicle
+            arm_xl(m,J,i,s.ARM);hand(m,J,i,1.26,wr=s.ARM['wr'])
+            m.cone((i*.016,n[1]-.040,.062),(i*.170,n[1]-.014,.020),.0085,.0075,k=.018)   # clavicle
         s.brows();s.hair()
         # tank top
         s3=J('spine_03')[1];ua=J('upperarm_l');p=J('pelvis')[1]
         m.part('tank',.0025,.03);m.ref('skin',.0065);m.box((0,p+.30,0),(ua[0]*.90,.32,.3),r=.02,op=INTER,k=.004)
-        m.ell((0,n[1]+.006,.085),(.082,.110,.11),op=SUB,k=.006);m.ell((0,n[1]+.030,-.10),(.082,.075,.10),op=SUB,k=.006)
+        m.ell((0,n[1]+.004,.120),(.098,.142,.13),op=SUB,k=.006);m.ell((0,n[1]+.030,-.12),(.105,.105,.13),op=SUB,k=.006)
         for i in(1,-1):
-            m.ell((i*(ua[0]+.004),ua[1]+.005,-.03),(.066,.128,.22),op=SUB,k=.006)
-        m.cone((0,n[1]-.02,-.030),(0,n[1]+.3,-.012),.074,.12,op=SUB,k=.006)
-        m.noise(.0036,(.10,.030,.12),(0,J('spine_01')[1]+.02,0),(.2,.10,.2),rot(0,0,14),True,3)
-        m.noise(.0024,(.09,.034,.12),(0,s3-.03,0),(.2,.12,.2),rot(0,0,-22),True,5)
+            m.ell((i*(ua[0]+.004),ua[1]-.004,-.01),(.098,.172,.26),op=SUB,k=.006)
+        m.cone((0,n[1]-.02,-.030),(0,n[1]+.3,-.012),.096,.15,op=SUB,k=.006)
+        m.noise(.0018,(.10,.030,.12),(0,J('spine_01')[1]+.02,0),(.2,.10,.2),rot(0,0,14),True,3)
+        m.noise(.0014,(.09,.034,.12),(0,s3-.03,0),(.2,.12,.2),rot(0,0,-22),True,5)
         # trousers
         m.part('suit',.003,.03)
         p=J('pelvis')[1]
         m.ell((0,p+.022,-.006),(.156,.105,.121),k=0);seat(m,J,s.B,.012)
-        for i in(1,-1): trousers(m,J,i,[.095,.086,.073,.073,.078],end=.125,seed=1)
+        for i in(1,-1): trousers(m,J,i,s.LEG,end=.125,seed=1)
         slab(m,J)
         m.plane((0,p+.070,0),(0,1,0),k=.01)
         # rolled top + knotted sleeves

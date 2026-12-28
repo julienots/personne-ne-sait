@@ -170,41 +170,43 @@
  },
  "ilan": {
   "file": "ilan.glb",
-  "height": 1.904,
-  "legScale": 0.9751,
-  "eyeHeight": 1.684,
-  "tris": 7589,
-  "verts": 5920,
-  "bytes": 530480,
+  "height": 1.907,
+  "legScale": 0.9774,
+  "eyeHeight": 1.687,
+  "tris": 7595,
+  "verts": 5812,
+  "bytes": 525704,
   "lo": "ilan_lo"
  },
  "ilan_capuche": {
   "file": "ilan_capuche.glb",
-  "height": 1.886,
-  "legScale": 0.9751,
-  "eyeHeight": 1.684,
-  "tris": 7591,
-  "verts": 5793,
-  "bytes": 518628
+  "height": 1.889,
+  "legScale": 0.9774,
+  "eyeHeight": 1.687,
+  "tris": 7595,
+  "verts": 5912,
+  "bytes": 509608,
+  "lo": "ilan_capuche_lo"
  },
  "ilan_capuche_lo": {
+  "height": 1.889,
+  "legScale": 0.9774,
+  "eyeHeight": 1.687,
   "file": "ilan_capuche_lo.glb",
-  "height": 1.883,
-  "legScale": 0.9751,
-  "eyeHeight": 1.684,
+  "lod_of": "ilan_capuche",
   "tris": 1590,
-  "verts": 1402,
-  "bytes": 99128
+  "verts": 1449,
+  "bytes": 105868
  },
  "ilan_lo": {
-  "height": 1.904,
-  "legScale": 0.9751,
-  "eyeHeight": 1.684,
+  "height": 1.907,
+  "legScale": 0.9774,
+  "eyeHeight": 1.687,
   "file": "ilan_lo.glb",
   "lod_of": "ilan",
   "tris": 1590,
-  "verts": 1518,
-  "bytes": 110692
+  "verts": 1478,
+  "bytes": 108788
  },
  "louis": {
   "file": "louis.glb",

@@ -48,6 +48,38 @@ def arm(m,J,s,A,part_k=.02):
     L2=abs(h[0]-e[0])
     m.ell(e+d*L2*.26+V3(0,.006,.010),(L2*.33,A['fa'],A['fa']*.94),k=.02)
     m.ell(e+d*L2*.28+V3(0,-.004,-.010),(L2*.33,A['fa']*.86,A['fa']*.86),k=.02)
+def arm_xl(m,J,s,A):
+    """bras de force : chaque chef musculaire est un volume a part, joints serres pour garder les sillons"""
+    u,e,h=J('upperarm',s),J('lowerarm',s),J('hand',s);L=abs(e[0]-u[0]);L2=abs(h[0]-e[0]);d=V3(s,0,0);D,B,T,F=A['dl'],A['bi'],A['tr'],A['fa']
+    m.cone(u-d*.040,u+d*L*.22,D*.86,D*.70,k=.040)
+    m.ell(u+d*L*.10+V3(0,.022,.002),(L*.36,D*.84,D*.74),k=.014)                 # deltoide moyen
+    m.ell(u+d*L*.05+V3(0,-.004,D*.50),(L*.34,D*.66,D*.56),R=rot(0,0,-14*s),k=.011)   # anterieur
+    m.ell(u+d*L*.05+V3(0,-.002,-D*.50),(L*.34,D*.66,D*.56),R=rot(0,0,-14*s),k=.011)  # posterieur
+    m.cone(u+d*L*.15,e,B*.62,A['el'],k=.016)
+    m.ell(u+d*L*.60+V3(0,.012,B*.40),(L*.33,B*.74,B*.68),k=.010)                    # biceps, chef long
+    m.ell(u+d*L*.62+V3(0,-B*.34,B*.38),(L*.30,B*.56,B*.58),k=.009)                  # biceps, chef court
+    m.ell(u+d*L*.52+V3(0,.010,-T*.48),(L*.38,T*.72,T*.68),k=.010)                   # triceps, vaste externe
+    m.ell(u+d*L*.48+V3(0,-T*.46,-T*.34),(L*.39,T*.62,T*.66),k=.010)                 # triceps, longue portion
+    m.ell(u+d*L*.80+V3(0,.010,.002),(L*.18,B*.60,B*.50),k=.010)                     # brachial
+    m.cone(e-d*.01,h-d*.012,A['el'],A['wr'],k=.018)
+    m.ell(e+d*L2*.18+V3(0,F*.22,F*.34),(L2*.36,F*.66,F*.62),k=.011)                 # long supinateur
+    m.ell(e+d*L2*.27+V3(0,F*.18,-F*.30),(L2*.35,F*.68,F*.64),k=.010)                # extenseurs
+    m.ell(e+d*L2*.27+V3(0,-F*.32,F*.04),(L2*.36,F*.66,F*.76),k=.011)                # flechisseurs
+def torso_xl(m,J,B,abs_=True):
+    """muscles du tronc poses sur torso() : pectoraux, dorsaux, trapezes, lombaires, abdominaux"""
+    s1,s3,n=J('spine_01')[1],J('spine_03')[1],J('neck_01')[1];ua=J('upperarm_l');cw,cd=B['cw'],B['cd'];hy=J('Head')[1]
+    for s in(1,-1):
+        m.ell((s*cw*.46,s3+.050,cd*.66),(cw*.53,.080,cd*.44),R=rot(0,s*20,s*7),k=.013,h=0)               # grand pectoral
+        m.ell((s*cw*.44,s3+.098,cd*.46),(cw*.56,.048,cd*.42),R=rot(0,s*20,s*10),k=.022)                  # faisceau claviculaire
+        m.ell((s*cw*.86,s3-.020,-cd*.34),(cw*.36,.165,cd*.56),R=rot(0,0,-s*15),k=.030)                    # grand dorsal
+        m.ell((s*cw*.44,s3+.066,-cd*.80),(cw*.40,.084,cd*.30),R=rot(0,0,s*16),k=.015)                     # rhomboides, infra-epineux
+        m.ell((s*cw*.24,s1+.060,-cd*.60),(cw*.17,.150,cd*.25),k=.030)                                      # lombaires
+        m.cone((s*.030,hy-.012,-.036),(s*ua[0]*.80,ua[1]+.040,-.040),.040,.046,k=.030)                       # trapeze superieur
+        for q in range(3):m.ell((s*(cw*.70-q*.016),s3-.058-q*.034,cd*(.40-.03*q)),(.030,.019,.036),R=rot(0,s*30,s*28),k=.020)   # dentele
+        if abs_:
+            for q,(y,w,h) in enumerate(((.128,.040,.024),(.080,.041,.025),(.030,.039,.025),(-.030,.034,.034))):
+                m.ell((s*.036,s1+y,B['wd']-.0075-.002*q),(w,h,.021),k=.012)
+            m.ell((s*B['ww']*.80,s1+.040,.030),(.036,.105,.066),R=rot(0,0,s*8),k=.018)                     # obliques
 def hand(m,J,s,r=1.,part_k=.012,wr=.026):
     """open relaxed hand, palm down; r = thickness"""
     h=J('hand',s);k1=J('middle_01',s);i1=J('index_01',s);p1=J('pinky_01',s);d=V3(s,0,0)

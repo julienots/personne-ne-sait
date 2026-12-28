@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"; B=/opt/android/build-tools/35.0.0; P=/opt/android/platforms/android-35/android.jar; O=out
 ../monde/build.sh; rm -rf $O; mkdir -p $O/obj $O/dex $O/stage/assets/www
 cp ../monde/www/{index.html,style.css,game.js} $O/stage/assets/www/; cp -rL ../monde/assets $O/stage/assets/www/assets
+# APERCU=1 : prend la version corrigée non recuite (x_) des lots dont la cuisson finale n'est pas passée
+[ -z "${APERCU:-}" ] || for f in $O/stage/assets/www/assets/pack/x_*; do [ -e "$f" ] && mv "$f" "$(dirname $f)/$(basename $f | sed s/^x_//)"; done
 find $O/stage \( -name '*.txt' -o -name '*.wav' -o -name '*.map' -o -name '*.py' -o -path '*/pack/essai*' -o -path '*/pack/x_*' \) -delete
 $B/aapt2 compile --dir res -o $O/res.zip
 $B/aapt2 link -o $O/base.apk -I $P --manifest AndroidManifest.xml --java $O/gen -A $O/stage/assets -0 ogg -0 webp -0 woff2 -0 jpg $O/res.zip

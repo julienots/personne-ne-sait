@@ -63,6 +63,11 @@ def construire():
     def esc(t,sens,lot='int',c='#8a968f',cx=0,cy=0):
         r0,r1,a0,a1=t;rm=(r0+r1)/2;v=Voie(arcpts(cx,cy,rm,*( (a0,a1) if sens>0 else (a1,a0)),n=max(6,int((a1-a0)*rm/57/1.3))));h=(r1-r0)/2-.01;k.escalier(v,-h,h,SS,0,lot,c,CONC,OCR,plein=SS);return v
     esc(T_TOUR,1);esc(T_INF,1);esc(T_CUI,-1);esc(T_ATE,-1);esc(T_ADM,1);esc(T_CHA,1);esc(trou_c(1),1 if phi(1,162)<phi(1,85) else -1,cx=C1[0],cy=C1[1]);esc(trou_c(2),1 if phi(2,162)<phi(2,85) else -1,cx=C2[0],cy=C2[1])
+    # parois des trémies : du plancher au plafond du sous-sol, tournées vers le vide
+    for g in T.geoms:
+        c_=list(g.exterior.coords)
+        if g.exterior.is_ccw: c_=c_[::-1]
+        k.balaye(Voie(c_,True),[(0,PL),(0,-1.1)],'#6f827c',PEEL,'int');k.balaye(Voie(c_,True),[(0,-1.1),(0,-.98)],OCR,METAL,'int');k.balaye(Voie(c_,True),[(0,-.98),(0,.002)],PIE,CONC,'int')
     # puits de l'égout : échelle dans un cheminée, dalle ouverte dans la cour (grille)
     px,py=pol(75.5,3.5)
     for i in range(24): k.tige('petit',[(px-.3,py-1.1,SS+.3+i*.3),(px+.3,py-1.1,SS+.3+i*.3)],.022,OCR,4)

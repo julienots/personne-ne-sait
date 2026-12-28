@@ -177,7 +177,14 @@ class K(Pack):
             A=[];nn=[];
             for a in range(len(pp)):
                 q0,q1=pp[a],pp[(a+1)%len(pp)]
-                if abs(q0[1]-z0)<1e-3 and abs(q1[1]-z0)<1e-3: continue
+                if abs(q0[1]-z0)<1e-3 and abs(q1[1]-z0)<1e-3:
+                    # seuil : plaque dans l'épaisseur du mur, sinon on voit le vide sous la porte
+                    ua,ub=sorted((q0[0],q1[0]));us=[ua]+[uu for uu in v.u if ua+.02<uu<ub-.02]+[ub];zs=z0+.006;S_=[]
+                    for x0,x1 in zip(us[:-1],us[1:]):
+                        j_=v.seg((x0+x1)/2);g=[(*v.P(x,oo,j_),zs) for x,oo in((x0,-t/2-.07),(x1,-t/2-.07),(x1,t/2+.07),(x0,t/2+.07))]
+                        if np.cross(np.array(g[1])-g[0],np.array(g[2])-g[0])[2]<0: g=g[::-1]
+                        S_+=[g[m] for m in(0,1,2,0,2,3)]
+                    k.tri(FIN.get(lt,lt),S_,(0,0,1),hexv('#4b5a57'),PLATE);continue
                 if q0[1]>z1-1e-3 and q1[1]>z1-1e-3: continue
                 ks=max(1,sum(1 for uu in v.u if min(q0[0],q1[0])+.01<uu<max(q0[0],q1[0])-.01)+1)
                 for h in range(ks):

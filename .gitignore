@@ -8,3 +8,4 @@ __pycache__/
 monde/www/game.js
 monde/www/essai.js
 monde/node_modules
+monde/assets/pack/x_*

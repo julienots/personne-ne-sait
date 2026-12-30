@@ -8,7 +8,7 @@ Tu es le matricule 417, enfermé à La Pupille, une prison perdue au fond d'une 
 |---|---|---|
 | ![](publication/2.0/cour.jpg) | ![](publication/2.0/hameau.jpg) | ![](publication/2.0/jeep.jpg) |
 
-**[Télécharger l'APK 2.0](https://github.com/julienots/personne-ne-sait/raw/main/apk/PersonneNeSait-2.0.apk)** (79 Mo, Android 7 ou plus récent)
+**[Télécharger l'APK 2.0.1](https://github.com/julienots/personne-ne-sait/raw/main/apk/PersonneNeSait-2.0.1.apk)** (79 Mo, Android 7 ou plus récent)
 
 ## Le jeu
 

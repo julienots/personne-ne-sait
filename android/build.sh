@@ -13,5 +13,5 @@ javac -nowarn --release 8 -cp $P -d $O/obj $(find src $O/gen -name '*.java') 2>&
 $B/d8 --release --min-api 24 --lib $P --output $O/dex $(find $O/obj -name '*.class') 2>&1 | grep -v JAVA_TOOL || true
 (cd $O/dex && zip -q ../base.apk classes.dex); $B/zipalign -f -p 4 $O/base.apk $O/aligned.apk
 [ -f cle.jks ] || { head -c 24 /dev/urandom | base64 | tr -d '/+=' > cle.pass; keytool -genkeypair -keystore cle.jks -storepass:file cle.pass -keypass:file cle.pass -alias jeu -keyalg RSA -keysize 3072 -validity 10950 -dname "CN=Super Essence Studio" 2>/dev/null; }
-$B/apksigner sign --ks cle.jks --ks-pass file:cle.pass --ks-key-alias jeu --out $O/PersonneNeSait-2.0.apk $O/aligned.apk 2>&1 | grep -v JAVA_TOOL || true
-$B/apksigner verify --verbose $O/PersonneNeSait-2.0.apk 2>&1 | grep -E "Verifies|v[123] scheme|ERROR"; ls -la $O/PersonneNeSait-2.0.apk
+$B/apksigner sign --ks cle.jks --ks-pass file:cle.pass --ks-key-alias jeu --out $O/PersonneNeSait-2.0.1.apk $O/aligned.apk 2>&1 | grep -v JAVA_TOOL || true
+$B/apksigner verify --verbose $O/PersonneNeSait-2.0.1.apk 2>&1 | grep -E "Verifies|v[123] scheme|ERROR"; ls -la $O/PersonneNeSait-2.0.1.apk
